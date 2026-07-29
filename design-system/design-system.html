@@ -1,0 +1,2156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Santa Rita · Design System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Staatliches&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  /* =============================================
+     SANTA RITA DESIGN SYSTEM — Core Styles
+     Built from santarita-website.html reference
+     Fonts: F37stout (subst. Staatliches) · Mono (subst. Space Mono)
+     ============================================= */
+
+  /* ----- Reset & Base ----- */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { font-size: 62.5%; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+  body {
+    font-family: 'Space Mono', 'Courier New', monospace;
+    font-size: 1.4rem;
+    line-height: 1.6;
+    color: #2d3329;
+    background-color: #fff;
+  }
+  img { display: block; max-width: 100%; }
+  a { color: inherit; text-decoration: none; }
+  ul { list-style: none; }
+  h1, h2, h3, h4, h5, h6 { font-weight: 400; }
+
+  /* ----- Font Classes ----- */
+  .font-display {
+    font-family: 'Staatliches', 'Arial Black', sans-serif;
+    font-weight: 400;
+  }
+  .font-mono {
+    font-family: 'Space Mono', 'Courier New', monospace;
+  }
+
+  /* ----- Layout Container ----- */
+  .ds-page {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* ----- Top Navigation ----- */
+  .ds-nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: #fff;
+    border-bottom: 1px solid #dde2e4;
+    padding: 0 24px;
+  }
+  .ds-nav__inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    height: 56px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .ds-nav__brand {
+    font-size: 1.4rem;
+    font-family: 'Space Mono', 'Courier New', monospace;
+    color: #161b13;
+    white-space: nowrap;
+    letter-spacing: 0.02em;
+  }
+  .ds-nav__brand span { color: #f8b275; }
+  .ds-nav__list {
+    display: flex;
+    gap: 12px;
+    white-space: nowrap;
+  }
+  .ds-nav__link {
+    font-size: 1rem;
+    color: #84907f;
+    transition: color 0.2s ease;
+    padding: 4px 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-family: 'Space Mono', 'Courier New', monospace;
+  }
+  .ds-nav__link:hover { color: #161b13; }
+
+  /* ----- Section Headers ----- */
+  .ds-section {
+    padding: 64px 0 48px;
+    border-bottom: 1px solid #dde2e4;
+  }
+  .ds-section:last-child { border-bottom: none; }
+  .ds-section__title {
+    font-size: 2.4rem;
+    font-family: 'Staatliches', 'Arial Black', sans-serif;
+    color: #161b13;
+    margin-bottom: 4px;
+    line-height: 1.2;
+  }
+  .ds-section__subtitle {
+    font-size: 1rem;
+    color: #84907f;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 40px;
+    font-family: 'Space Mono', 'Courier New', monospace;
+  }
+  .ds-section__desc {
+    font-size: 1.4rem;
+    color: #84907f;
+    margin-bottom: 40px;
+    line-height: 1.6;
+  }
+
+  /* ----- Hero Section ----- */
+  .sr-hero {
+    position: relative;
+    min-height: 100dvh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: #161b13;
+    color: #fff;
+  }
+  .sr-hero__bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+  }
+  .sr-hero__topo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.15;
+  }
+  .sr-hero__gradient {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 50% 80%, rgba(248,178,117,0.08) 0%, transparent 60%),
+      radial-gradient(ellipse at 20% 20%, rgba(226,255,204,0.05) 0%, transparent 50%),
+      linear-gradient(180deg, transparent 50%, rgba(22,27,19,0.8) 100%);
+    z-index: 1;
+  }
+  .sr-hero__content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 48px 24px;
+    max-width: 680px;
+  }
+  .sr-hero__eyebrow {
+    font-size: 1rem;
+    font-family: 'Space Mono', 'Courier New', monospace;
+    color: #f8b275;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    margin-bottom: 16px;
+  }
+  .sr-hero__heading {
+    font-family: 'Staatliches', 'Arial Black', sans-serif;
+    font-size: 5.6rem;
+    line-height: 1.1;
+    color: #fff;
+    margin-bottom: 20px;
+    letter-spacing: -0.01em;
+  }
+  .sr-hero__heading span { color: #f8b275; }
+  .sr-hero__desc {
+    font-size: 1.4rem;
+    line-height: 1.6;
+    color: #dde2e4;
+    margin-bottom: 32px;
+    max-width: 480px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .sr-hero__actions {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  /* ----- Typography Spec Table ----- */
+  .type-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  .type-table th {
+    text-align: left;
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #84907f;
+    font-weight: 400;
+    padding: 12px 16px;
+    border-bottom: 1px solid #dde2e4;
+    font-family: 'Space Mono', 'Courier New', monospace;
+  }
+  .type-table td {
+    padding: 16px;
+    border-bottom: 1px solid #dde2e4;
+    vertical-align: middle;
+  }
+  .type-table tr:last-child td { border-bottom: none; }
+  .type-name {
+    font-size: 1rem;
+    color: #84907f;
+    width: 140px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-family: 'Space Mono', 'Courier New', monospace;
+  }
+  .type-sample { color: #161b13; }
+  .type-spec {
+    font-size: 1rem;
+    color: #84907f;
+    text-align: right;
+    width: 120px;
+    font-family: 'Space Mono', 'Courier New', monospace;
+  }
+
+  /* Typography Class Tokens */
+  .type-display {
+    font-family: 'Staatliches', 'Arial Black', sans-serif;
+    font-size: 5.6rem;
+    line-height: 1.1;
+    color: #161b13;
+  }
+  .type-h1 {
+    font-family: 'Staatliches', 'Arial Black', sans-serif;
+    font-size: 3.6rem;
+    line-height: 1.15;
+    color: #161b13;
+  }
+  .type-h2 {
+    font-family: 'Staatliches', 'Arial Black', sans-serif;
+    font-size: 2.4rem;
+    line-height: 1.2;
+    color: #161b13;
+  }
+  .type-h3 {
+    font-family: 'Staatliches', 'Arial Black', sans-serif;
+    font-size: 1.8rem;
+    line-height: 1.3;
+    color: #161b13;
+  }
+  .type-body-large {
+    font-family: 'Space Mono', 'Courier New', monospace;
+    font-size: 1.6rem;
+    line-height: 1.6;
+    color: #2d3329;
+  }
+  .type-body {
+    font-family: 'Space Mono', 'Courier New', monospace;
+    font-size: 1.4rem;
+    line-height: 1.6;
+    color: #2d3329;
+  }
+  .type-small {
+    font-family: 'Space Mono', 'Courier New', monospace;
+    font-size: 1.2rem;
+    line-height: 1.5;
+    color: #84907f;
+  }
+  .type-eyebrow {
+    font-family: 'Space Mono', 'Courier New', monospace;
+    font-size: 1rem;
+    line-height: 1.4;
+    color: #f8b275;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+  }
+  .type-label {
+    font-family: 'Space Mono', 'Courier New', monospace;
+    font-size: 1rem;
+    line-height: 1.4;
+    color: #84907f;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  /* ----- Color Swatches ----- */
+  .color-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 16px;
+    margin-bottom: 40px;
+  }
+  .color-card {
+    border: 1px solid #dde2e4;
+    overflow: hidden;
+  }
+  .color-card__swatch {
+    height: 100px;
+  }
+  .color-card__info {
+    padding: 12px;
+    background: #fff;
+  }
+  .color-card__name {
+    font-size: 1rem;
+    color: #161b13;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    margin-bottom: 2px;
+    font-family: 'Space Mono', 'Courier New', monospace;
+  }
+  .color-card__value {
+    font-size: 1rem;
+    font-family: 'Space Mono', 'Courier New', monospace;
+    color: #84907f;
+  }
+  .color-actions {
+    display: flex;
+    gap: 4px;
+    margin-top: 6px;
+  }
+
+  /* ----- Surface Cards ----- */
+  .surface-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 16px;
+    margin-bottom: 40px;
+  }
+  .surface-card {
+    padding: 24px;
+    border: 1px solid #dde2e4;
+    min-height: 120px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+  }
+  .surface-card__label {
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-family: 'Space Mono', 'Courier New', monospace;
+  }
+  .surface-card__value {
+    font-size: 1rem;
+    font-family: 'Space Mono', 'Courier New', monospace;
+    margin-top: 4px;
+  }
+
+  .surface-card--white { background: #fff; color: #161b13; }
+  .surface-card--deep { background: #161b13; color: #fff; }
+  .surface-card--olive { background: #2d3329; color: #e2ffcc; }
+  .surface-card--terrain { background: #84907f; color: #fff; }
+  .surface-card--ice { background: #dde2e4; color: #161b13; }
+  .surface-card--forest { background: #e2ffcc; color: #161b13; }
+  .surface-card--yellow { background: #f8b275; color: #161b13; }
+
+  /* ----- Divider Samples ----- */
+  .divider-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    margin-bottom: 40px;
+  }
+  .divider-sample { padding: 12px 0; }
+  .divider-sample__label {
+    font-size: 1rem;
+    color: #84907f;
+    margin-bottom: 8px;
+    font-family: 'Space Mono', 'Courier New', monospace;
+  }
+  .divider-line {
+    border: none;
+    margin: 0;
+  }
+  .divider-line--solid { border-top: 1px solid #dde2e4; }
+  .divider-line--deep { border-top: 1px solid #161b13; }
+  .divider-line--terrain { border-top: 1px solid #84907f; }
+  .divider-line--yellow { border-top: 2px solid #f8b275; }
+  .divider-line--forest { border-top: 1px solid #e2ffcc; }
+
+  /* ----- Component Cards ----- */
+  .component-grid {
+    display: grid;
+    gap: 40px;
+    margin-bottom: 40px;
+  }
+  .component-card {
+    border: 1px solid #dde2e4;
+    padding: 32px;
+  }
+  .component-card__title {
+    font-size: 1.4rem;
+    color: #161b13;
+    margin-bottom: 20px;
+    font-family: 'Space Mono', 'Courier New', monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .component-card__states {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    align-items: center;
+  }
+  .component-card__state {
+    text-align: center;
+  }
+  .component-card__state-label {
+    font-size: 0.9rem;
+    color: #84907f;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 8px;
+    font-family: 'Space Mono', 'Courier New', monospace;
+  }
+  .component-card__css {
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid #dde2e4;
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  /* ----- Santa Rita Button Styles ----- */
+  .sr-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 14px 32px;
+    font-family: 'Space Mono', 'Courier New', monospace;
+    font-size: 1.2rem;
+    line-height: 1;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: all 0.25s ease;
+    text-align: center;
+    white-space: nowrap;
+  }
+  .sr-btn--primary {
+    background: #f8b275;
+    color: #161b13;
+    border-color: #f8b275;
+  }
+  .sr-btn--primary:hover {
+    background: #e5a066;
+    border-color: #e5a066;
+    transform: translateY(-1px);
+  }
+  .sr-btn--primary:focus {
+    outline: 2px solid #e2ffcc;
+    outline-offset: 3px;
+  }
+  .sr-btn--primary:active {
+    background: #d48f52;
+    border-color: #d48f52;
+    transform: translateY(0);
+  }
+  .sr-btn--primary.sr-btn--disabled,
+  .sr-btn--primary:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+    pointer-events: none;
+    transform: none;
+  }
+
+  .sr-btn--secondary {
+    background: transparent;
+    color: #f8b275;
+    border-color: #f8b275;
+  }
+  .sr-btn--secondary:hover {
+    background: rgba(248,178,117,0.1);
+    transform: translateY(-1px);
+  }
+  .sr-btn--secondary:focus {
+    outline: 2px solid #e2ffcc;
+    outline-offset: 3px;
+  }
+  .sr-btn--secondary.sr-btn--disabled,
+  .sr-btn--secondary:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+    pointer-events: none;
+    transform: none;
+  }
+
+  .sr-btn--ghost {
+    background: transparent;
+    color: #84907f;
+    border-color: #dde2e4;
+  }
+  .sr-btn--ghost:hover {
+    background: #dde2e4;
+    color: #161b13;
+    transform: translateY(-1px);
+  }
+  .sr-btn--ghost:focus {
+    outline: 2px solid #f8b275;
+    outline-offset: 3px;
+  }
+  .sr-btn--ghost.sr-btn--disabled,
+  .sr-btn--ghost:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+    pointer-events: none;
+    transform: none;
+  }
+
+  .sr-btn--small {
+    padding: 10px 20px;
+    font-size: 1rem;
+  }
+
+  /* ----- Hotspot Marker (3D marker style) ----- */
+  .hotspot-marker {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #f8b275;
+    color: #161b13;
+    font-family: 'Space Mono', 'Courier New', monospace;
+    font-size: 1.6rem;
+    cursor: pointer;
+    transition: all 0.45s cubic-bezier(.18,.89,.32,1.28);
+    border: none;
+    position: relative;
+  }
+  .hotspot-marker:hover {
+    transform: scale(1.2);
+    box-shadow: 0 0 20px rgba(248,178,117,0.4);
+  }
+  .hotspot-marker__pulse {
+    position: absolute;
+    inset: -4px;
+    border-radius: 50%;
+    border: 2px solid #f8b275;
+    animation: hotspot-pulse 2s ease-out infinite;
+  }
+  @keyframes hotspot-pulse {
+    0% { transform: scale(1); opacity: 0.6; }
+    100% { transform: scale(1.5); opacity: 0; }
+  }
+
+  /* ----- Demo Scene (3D terrain replacement) ----- */
+  .demo-scene {
+    position: relative;
+    width: 100%;
+    min-height: 300px;
+    background: #161b13;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .demo-scene__topo {
+    position: absolute;
+    inset: 0;
+    opacity: 0.1;
+    background:
+      radial-gradient(ellipse at 30% 40%, #2d3329 0%, transparent 50%),
+      radial-gradient(ellipse at 70% 60%, #2d3329 0%, transparent 40%),
+      radial-gradient(ellipse at 50% 30%, #84907f 0%, transparent 30%);
+  }
+  .demo-scene__content {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    gap: 40px;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 24px;
+  }
+  .demo-scene__hotspot {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+  .demo-scene__label {
+    font-family: 'Space Mono', 'Courier New', monospace;
+    font-size: 0.9rem;
+    color: #dde2e4;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  /* ----- Layout Patterns ----- */
+  .layout-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+  }
+  .layout-pattern {
+    border: 1px solid #dde2e4;
+    overflow: hidden;
+  }
+  .layout-pattern__preview {
+    padding: 24px;
+    background: #fafafa;
+  }
+  .layout-pattern__info {
+    padding: 16px 24px;
+    border-top: 1px solid #dde2e4;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .layout-pattern__name {
+    font-size: 1.2rem;
+    color: #161b13;
+    font-family: 'Space Mono', 'Courier New', monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+  .layout-pattern__desc {
+    font-size: 1rem;
+    color: #84907f;
+    font-family: 'Space Mono', 'Courier New', monospace;
+  }
+
+  .demo-grid {
+    display: grid;
+    gap: 12px;
+  }
+  .demo-grid--3col { grid-template-columns: repeat(3, 1fr); }
+  .demo-grid--2col { grid-template-columns: repeat(2, 1fr); }
+  .demo-grid--sidebar { grid-template-columns: 1fr 2fr; }
+  .demo-grid--full { grid-template-columns: 1fr; }
+
+  .demo-cell {
+    padding: 20px;
+    background: #dde2e4;
+    border: 1px solid #84907f;
+    text-align: center;
+    font-size: 1.2rem;
+    color: #2d3329;
+    font-family: 'Space Mono', 'Courier New', monospace;
+  }
+  .demo-cell--deep {
+    background: #161b13;
+    border-color: #161b13;
+    color: #fff;
+  }
+  .demo-cell--yellow {
+    background: #f8b275;
+    border-color: #f8b275;
+    color: #161b13;
+  }
+  .demo-cell--forest {
+    background: #e2ffcc;
+    border-color: #e2ffcc;
+    color: #161b13;
+  }
+
+  /* ----- Spacing Scale ----- */
+  .spacing-scale {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: flex-end;
+    margin-bottom: 40px;
+  }
+  .spacing-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+  .spacing-item__block {
+    min-width: 20px;
+    background: #f8b275;
+    border: 1px solid #e5a066;
+  }
+  .spacing-item__label {
+    font-size: 1rem;
+    font-family: 'Space Mono', 'Courier New', monospace;
+    color: #84907f;
+  }
+
+  /* ----- Motion Gallery ----- */
+  .motion-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 16px;
+    margin-bottom: 40px;
+  }
+  .motion-card {
+    border: 1px solid #dde2e4;
+    padding: 28px 16px;
+    text-align: center;
+    cursor: pointer;
+    background: #fff;
+    transition: all 0.3s ease;
+  }
+  .motion-card__icon {
+    font-size: 2.4rem;
+    color: #f8b275;
+    margin-bottom: 8px;
+  }
+  .motion-card__title {
+    font-size: 1rem;
+    color: #161b13;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 4px;
+    font-family: 'Space Mono', 'Courier New', monospace;
+  }
+  .motion-card__desc {
+    font-size: 0.9rem;
+    color: #84907f;
+    font-family: 'Space Mono', 'Courier New', monospace;
+  }
+
+  .motion-card--lift:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(22,27,19,0.1);
+  }
+  .motion-card--glow:hover {
+    box-shadow: 0 0 24px rgba(248,178,117,0.25);
+    border-color: #f8b275;
+  }
+  .motion-card--scale:hover {
+    transform: scale(1.06);
+  }
+  .motion-card--spin:hover .motion-card__icon {
+    transform: rotate(360deg);
+    transition: transform 0.6s ease;
+  }
+
+  .fade-in-demo {
+    opacity: 0;
+    animation: sr-fade-in 0.6s ease-out forwards;
+  }
+  .fade-in-demo--d1 { animation-delay: 0.15s; }
+  .fade-in-demo--d2 { animation-delay: 0.3s; }
+  .fade-in-demo--d3 { animation-delay: 0.45s; }
+
+  /* ----- Scroll Reveal Pattern ----- */
+  .reveal-demo {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal-demo--visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .reveal-demo.is-visible .reveal-demo__inner {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .reveal-demo__inner {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  /* ----- Icons ----- */
+  .icon-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+    gap: 16px;
+    margin-bottom: 40px;
+  }
+  .icon-demo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 20px 8px;
+    border: 1px solid #dde2e4;
+    transition: border-color 0.2s ease;
+  }
+  .icon-demo:hover { border-color: #84907f; }
+  .icon-demo svg {
+    width: 24px;
+    height: 24px;
+    fill: #161b13;
+    transition: fill 0.2s ease;
+  }
+  .icon-demo__label {
+    font-size: 0.9rem;
+    color: #84907f;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    font-family: 'Space Mono', 'Courier New', monospace;
+  }
+
+  .icon-variants {
+    display: flex;
+    gap: 32px;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    margin-bottom: 40px;
+  }
+  .icon-variant {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+  }
+  .icon-variant svg {
+    fill: currentcolor;
+    transition: fill 0.2s ease;
+  }
+  .icon-variant__label {
+    font-size: 0.9rem;
+    color: #84907f;
+    font-family: 'Space Mono', 'Courier New', monospace;
+  }
+  .icon-color--deep { color: #161b13; }
+  .icon-color--terrain { color: #84907f; }
+  .icon-color--yellow { color: #f8b275; }
+  .icon-color--forest { color: #e2ffcc; }
+  .icon-color--ice { color: #dde2e4; }
+
+  /* ----- Keyframes ----- */
+  @keyframes sr-fade-in {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes sr-slide-up {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes sr-spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+  @keyframes sr-ping {
+    0% { transform: scale(1); opacity: 0.6; }
+    100% { transform: scale(1.5); opacity: 0; }
+  }
+  @keyframes sr-pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+  }
+  @keyframes sr-float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+
+  /* ----- Spinner Demo ----- */
+  .spinner-demo {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border: 2px solid #dde2e4;
+    border-top-color: #f8b275;
+    border-radius: 50%;
+    animation: sr-spin 0.7s linear infinite;
+  }
+
+  /* ----- Copy Toast ----- */
+  .copy-toast {
+    position: fixed;
+    bottom: 32px;
+    left: 50%;
+    transform: translateX(-50%) translateY(80px);
+    background: #161b13;
+    color: #fff;
+    padding: 12px 24px;
+    font-size: 1.2rem;
+    z-index: 999;
+    opacity: 0;
+    transition: all 0.3s ease;
+    pointer-events: none;
+    font-family: 'Space Mono', 'Courier New', monospace;
+  }
+  .copy-toast--visible {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  /* ----- Copy Button ----- */
+  .copy-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 3px 10px;
+    font-size: 0.85rem;
+    font-family: 'Space Mono', 'Courier New', monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #84907f;
+    background: #dde2e4;
+    border: 1px solid #84907f;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    line-height: 1.6;
+    white-space: nowrap;
+  }
+  .copy-btn:hover {
+    background: #f8b275;
+    color: #161b13;
+    border-color: #f8b275;
+  }
+  .copy-btn.copied {
+    background: #f8b275;
+    color: #161b13;
+    border-color: #f8b275;
+  }
+
+  /* ----- Code Block ----- */
+  .code-block {
+    background: #f5f5f0;
+    padding: 16px 20px;
+    font-family: 'Space Mono', 'Courier New', monospace;
+    font-size: 1rem;
+    color: #2d3329;
+    overflow-x: auto;
+    margin-bottom: 20px;
+    line-height: 1.6;
+  }
+
+  /* ----- Spec Value ----- */
+  .spec-value {
+    font-family: 'Space Mono', 'Courier New', monospace;
+    font-size: 1rem;
+    color: #84907f;
+  }
+
+  /* ----- Section Sub-heading ----- */
+  .ds-subheading {
+    font-size: 1.2rem;
+    color: #161b13;
+    margin-bottom: 16px;
+    font-family: 'Space Mono', 'Courier New', monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  /* ----- Action row / flex group ----- */
+  .demo-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 40px;
+  }
+
+  /* ----- Typography action cell ----- */
+  .type-action {
+    width: 60px;
+    text-align: right;
+  }
+
+  /* ----- Demo Section Flush variant ----- */
+  .ds-section--flush {
+    padding-top: 0 !important;
+    border-bottom: none !important;
+  }
+
+  /* ----- Hero Bleed variant ----- */
+  .sr-hero--bleed {
+    margin: 0 -24px;
+    width: calc(100% + 48px);
+    min-height: 90dvh;
+  }
+
+  /* ----- Demo Dark Background Wrapper ----- */
+  .demo-dark {
+    background: #161b13;
+    padding: 20px;
+    display: inline-block;
+  }
+
+  /* ----- Keywords highlight ----- */
+  .kw { color: #f8b275; }
+  .token-comment { color: #84907f; font-style: italic; }
+
+  /* ----- Responsive ----- */
+  @media (max-width: 768px) {
+    .ds-page { padding: 0 16px; }
+    .ds-nav { padding: 0 16px; }
+    .ds-nav__inner { gap: 16px; }
+    .ds-nav__list { gap: 8px; }
+    .sr-hero__heading { font-size: 3.2rem; }
+    .sr-hero__desc { font-size: 1.2rem; }
+    .type-display { font-size: 3.2rem; }
+    .type-h1 { font-size: 2.4rem; }
+    .type-h2 { font-size: 1.8rem; }
+    .color-grid { grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); }
+    .demo-grid--3col { grid-template-columns: 1fr; }
+    .demo-grid--sidebar { grid-template-columns: 1fr; }
+    .ds-section { padding: 48px 0 32px; }
+    .component-card { padding: 20px; }
+    .motion-grid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============================================= -->
+<!-- TOP NAVIGATION -->
+<!-- ============================================= -->
+<nav class="ds-nav">
+  <div class="ds-nav__inner">
+    <span class="ds-nav__brand">Santa Rita <span>DS</span></span>
+    <div class="ds-nav__list">
+      <a href="#hero" class="ds-nav__link">Hero</a>
+      <a href="#typography" class="ds-nav__link">Typography</a>
+      <a href="#colors" class="ds-nav__link">Colors</a>
+      <a href="#components" class="ds-nav__link">Components</a>
+      <a href="#layout" class="ds-nav__link">Layout</a>
+      <a href="#icons" class="ds-nav__link">Icons</a>
+      <a href="#motion" class="ds-nav__link">Motion</a>
+    </div>
+  </div>
+</nav>
+
+<div class="ds-page">
+
+<!-- ============================================= -->
+<!-- 0) HERO — Exact Clone (Text Adapted) -->
+<!-- ============================================= -->
+<section id="hero" class="ds-section ds-section--flush">
+  <div class="sr-hero sr-hero--bleed">
+    <div class="sr-hero__bg">
+      <div class="sr-hero__topo"></div>
+      <div class="sr-hero__gradient"></div>
+    </div>
+    <div class="sr-hero__content">
+      <div class="sr-hero__eyebrow">Design System · v1.0</div>
+      <h1 class="sr-hero__heading">Santa&nbsp;Rita <span>Design&nbsp;System</span></h1>
+      <p class="sr-hero__desc">Tokens, components, and interaction patterns for building immersive adventure experiences.</p>
+      <div class="sr-hero__actions">
+        <a href="#typography" class="sr-btn sr-btn--primary">Explorar o sistema</a>
+        <a href="#components" class="sr-btn sr-btn--secondary">Ver componentes</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================= -->
+<!-- 1) TYPOGRAPHY -->
+<!-- ============================================= -->
+<section id="typography" class="ds-section">
+  <h2 class="ds-section__title">Typography</h2>
+  <p class="ds-section__subtitle">Scale · F37stout (Display) · Mono · Baseline: 1.6</p>
+
+  <table class="type-table">
+    <thead>
+      <tr>
+        <th>Style</th>
+        <th>Sample</th>
+        <th>Spec</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="type-name">Display</td>
+        <td class="type-sample"><span class="type-display">Aventura à espera</span></td>
+        <td class="type-spec">56px / 62px</td>
+        <td class="type-action">
+          <button class="copy-btn spec-copy" data-copy="font-family: 'Staatliches', 'Arial Black', sans-serif; font-size: 5.6rem; line-height: 1.1;">CSS</button>
+        </td>
+      </tr>
+      <tr>
+        <td class="type-name">Heading 1</td>
+        <td class="type-sample"><span class="type-h1">Descobre a natureza</span></td>
+        <td class="type-spec">36px / 41px</td>
+        <td class="type-action">
+          <button class="copy-btn spec-copy" data-copy="font-family: 'Staatliches', 'Arial Black', sans-serif; font-size: 3.6rem; line-height: 1.15;">CSS</button>
+        </td>
+      </tr>
+      <tr>
+        <td class="type-name">Heading 2</td>
+        <td class="type-sample"><span class="type-h2">No coração do terreno</span></td>
+        <td class="type-spec">24px / 29px</td>
+        <td class="type-action">
+          <button class="copy-btn spec-copy" data-copy="font-family: 'Staatliches', 'Arial Black', sans-serif; font-size: 2.4rem; line-height: 1.2;">CSS</button>
+        </td>
+      </tr>
+      <tr>
+        <td class="type-name">Heading 3</td>
+        <td class="type-sample"><span class="type-h3">Trilhos que contam histórias</span></td>
+        <td class="type-spec">18px / 23px</td>
+        <td class="type-action">
+          <button class="copy-btn spec-copy" data-copy="font-family: 'Staatliches', 'Arial Black', sans-serif; font-size: 1.8rem; line-height: 1.3;">CSS</button>
+        </td>
+      </tr>
+      <tr>
+        <td class="type-name">Body Large</td>
+        <td class="type-sample"><span class="type-body-large">Cada curva revela uma nova paisagem. A natureza espera por si.</span></td>
+        <td class="type-spec">16px / 26px</td>
+        <td class="type-action">
+          <button class="copy-btn spec-copy" data-copy="font-family: 'Space Mono', monospace; font-size: 1.6rem; line-height: 1.6;">CSS</button>
+        </td>
+      </tr>
+      <tr>
+        <td class="type-name">Body</td>
+        <td class="type-sample"><span class="type-body">Explore trilhos selvagens, descubra paisagens remotas e viva o momento.</span></td>
+        <td class="type-spec">14px / 22px</td>
+        <td class="type-action">
+          <button class="copy-btn spec-copy" data-copy="font-family: 'Space Mono', monospace; font-size: 1.4rem; line-height: 1.6;">CSS</button>
+        </td>
+      </tr>
+      <tr>
+        <td class="type-name">Small / Meta</td>
+        <td class="type-sample"><span class="type-small">Distância: 12 km · Duração: 4h · Dificuldade: Moderada</span></td>
+        <td class="type-spec">12px / 18px</td>
+        <td class="type-action">
+          <button class="copy-btn spec-copy" data-copy="font-family: 'Space Mono', monospace; font-size: 1.2rem; line-height: 1.5;">CSS</button>
+        </td>
+      </tr>
+      <tr>
+        <td class="type-name">Eyebrow</td>
+        <td class="type-sample"><span class="type-eyebrow">trilho · paisagem · descoberta</span></td>
+        <td class="type-spec">10px / 14px</td>
+        <td class="type-action">
+          <button class="copy-btn spec-copy" data-copy="font-family: 'Space Mono', monospace; font-size: 1rem; line-height: 1.4; text-transform: uppercase; letter-spacing: 0.12em;">CSS</button>
+        </td>
+      </tr>
+      <tr>
+        <td class="type-name">Label / Tag</td>
+        <td class="type-sample"><span class="type-label">natureza · aventura · exploração</span></td>
+        <td class="type-spec">10px / 14px</td>
+        <td class="type-action">
+          <button class="copy-btn spec-copy" data-copy="font-family: 'Space Mono', monospace; font-size: 1rem; line-height: 1.4; text-transform: uppercase; letter-spacing: 0.08em;">CSS</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ============================================= -->
+<!-- 2) COLORS & SURFACES -->
+<!-- ============================================= -->
+<section id="colors" class="ds-section">
+  <h2 class="ds-section__title">Colors &amp; Surfaces</h2>
+  <p class="ds-section__subtitle">Brand palette · Backgrounds · Borders · Accents</p>
+
+  <h3 class="ds-subheading">Core Palette</h3>
+  <div class="color-grid">
+    <div class="color-card">
+      <div class="color-card__swatch" style="background: #161b13;"></div>
+      <div class="color-card__info">
+        <div class="color-card__name">Deep Green</div>
+        <div class="color-card__value">#161b13</div>
+        <div class="color-actions">
+          <button class="copy-btn" data-copy="#161b13">Hex</button>
+          <button class="copy-btn" data-copy="background: #161b13; color: #fff;">Token</button>
+        </div>
+      </div>
+    </div>
+    <div class="color-card">
+      <div class="color-card__swatch" style="background: #2d3329;"></div>
+      <div class="color-card__info">
+        <div class="color-card__name">Dark Olive</div>
+        <div class="color-card__value">#2d3329</div>
+        <div class="color-actions">
+          <button class="copy-btn" data-copy="#2d3329">Hex</button>
+          <button class="copy-btn" data-copy="color: #2d3329;">Token</button>
+        </div>
+      </div>
+    </div>
+    <div class="color-card">
+      <div class="color-card__swatch" style="background: #84907f;"></div>
+      <div class="color-card__info">
+        <div class="color-card__name">Terrain Grey</div>
+        <div class="color-card__value">#84907f</div>
+        <div class="color-actions">
+          <button class="copy-btn" data-copy="#84907f">Hex</button>
+          <button class="copy-btn" data-copy="color: #84907f;">Token</button>
+        </div>
+      </div>
+    </div>
+    <div class="color-card">
+      <div class="color-card__swatch" style="background: #dde2e4;"></div>
+      <div class="color-card__info">
+        <div class="color-card__name">Icy Blue</div>
+        <div class="color-card__value">#dde2e4</div>
+        <div class="color-actions">
+          <button class="copy-btn" data-copy="#dde2e4">Hex</button>
+          <button class="copy-btn" data-copy="border-color: #dde2e4;">Token</button>
+        </div>
+      </div>
+    </div>
+    <div class="color-card">
+      <div class="color-card__swatch" style="background: #fff;"></div>
+      <div class="color-card__info">
+        <div class="color-card__name">White</div>
+        <div class="color-card__value">#fff</div>
+        <div class="color-actions">
+          <button class="copy-btn" data-copy="#fff">Hex</button>
+          <button class="copy-btn" data-copy="background: #fff;">Token</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h3 class="ds-subheading">Accent Colors</h3>
+  <div class="color-grid">
+    <div class="color-card">
+      <div class="color-card__swatch" style="background: #f8b275;"></div>
+      <div class="color-card__info">
+        <div class="color-card__name">Adventure Yellow</div>
+        <div class="color-card__value">#f8b275</div>
+        <div class="color-actions">
+          <button class="copy-btn" data-copy="#f8b275">Hex</button>
+          <button class="copy-btn" data-copy="background: #f8b275;">Token</button>
+        </div>
+      </div>
+    </div>
+    <div class="color-card">
+      <div class="color-card__swatch" style="background: #e2ffcc;"></div>
+      <div class="color-card__info">
+        <div class="color-card__name">Forest Green</div>
+        <div class="color-card__value">#e2ffcc</div>
+        <div class="color-actions">
+          <button class="copy-btn" data-copy="#e2ffcc">Hex</button>
+          <button class="copy-btn" data-copy="background: #e2ffcc;">Token</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h3 class="ds-subheading">Surfaces</h3>
+  <div class="surface-grid">
+    <div class="surface-card surface-card--white">
+      <div class="surface-card__label">Page Background</div>
+      <div class="surface-card__value">bg-white / #fff</div>
+      <button class="copy-btn" data-copy="background: #fff;" style="margin-top: 8px;">Copy</button>
+    </div>
+    <div class="surface-card surface-card--ice">
+      <div class="surface-card__label">Section / Card</div>
+      <div class="surface-card__value">bg-icy-blue / #dde2e4</div>
+      <button class="copy-btn" data-copy="background: #dde2e4;" style="margin-top: 8px;">Copy</button>
+    </div>
+    <div class="surface-card surface-card--terrain">
+      <div class="surface-card__label">Muted Surface</div>
+      <div class="surface-card__value">bg-terrain-grey / #84907f</div>
+      <button class="copy-btn" data-copy="background: #84907f;" style="margin-top: 8px;">Copy</button>
+    </div>
+    <div class="surface-card surface-card--deep">
+      <div class="surface-card__label">Dark Surface</div>
+      <div class="surface-card__value">bg-deep-green / #161b13</div>
+      <button class="copy-btn" data-copy="background: #161b13;" style="margin-top: 8px;">Copy</button>
+    </div>
+    <div class="surface-card surface-card--olive">
+      <div class="surface-card__label">Dark Olive</div>
+      <div class="surface-card__value">#2d3329</div>
+      <button class="copy-btn" data-copy="background: #2d3329;" style="margin-top: 8px;">Copy</button>
+    </div>
+    <div class="surface-card surface-card--forest">
+      <div class="surface-card__label">Accent Surface</div>
+      <div class="surface-card__value">bg-forest-green / #e2ffcc</div>
+      <button class="copy-btn" data-copy="background: #e2ffcc;" style="margin-top: 8px;">Copy</button>
+    </div>
+    <div class="surface-card surface-card--yellow">
+      <div class="surface-card__label">Highlight Surface</div>
+      <div class="surface-card__value">bg-adventure-yellow / #f8b275</div>
+      <button class="copy-btn" data-copy="background: #f8b275;" style="margin-top: 8px;">Copy</button>
+    </div>
+  </div>
+
+  <h3 class="ds-subheading">Utility Class Tokens</h3>
+  <p style="font-size: 1.2rem; color: #84907f; margin-bottom: 24px; line-height: 1.5; font-family: 'Space Mono', monospace;">
+    The original site uses Tailwind CSS utility classes mapped to the brand palette. Below are the exact class-to-hex mappings extracted from the reference.
+  </p>
+  <div class="code-block" style="margin-bottom: 32px;">
+    <span class="kw">.text-terrain-grey</span> { color: #84907f; }<br>
+    <span class="kw">.text-eyebrow</span> { font-size: .625rem; font-family: var(--next-font-mono); }<br>
+    <span class="kw">.text-forest-green</span> { color: #e2ffcc; }<br>
+    <span class="kw">.text-adventure-yellow</span> { color: #f8b275; }<br>
+    <span class="kw">.text-icy-blue</span> { color: #dde2e4; }<br>
+    <span class="kw">.text-deep-green</span> { color: #161b13; }<br><br>
+    <span class="kw">.bg-forest-green</span> { background: #e2ffcc; }<br>
+    <span class="kw">.bg-adventure-yellow</span> { background: #f8b275; }<br>
+    <span class="kw">.bg-icy-blue</span> { background: #dde2e4; }<br>
+    <span class="kw">.bg-terrain-grey</span> { background: #84907f; }<br>
+    <span class="kw">.bg-deep-green</span> { background: #161b13; }<br><br>
+    <span class="kw">.fill-adventure-yellow</span> { fill: #f8b275; }<br>
+    <span class="kw">.fill-forest-green</span> { fill: #e2ffcc; }<br>
+    <span class="kw">.fill-terrain-grey</span> { fill: #84907f; }<br>
+    <span class="kw">.fill-icy-blue</span> { fill: #dde2e4; }<br><br>
+    <span class="kw">.stroke-forest-green</span> { stroke: #e2ffcc; }<br>
+    <span class="kw">.stroke-adventure-yellow</span> { stroke: #f8b275; }<br>
+    <span class="kw">.stroke-icy-blue</span> { stroke: #dde2e4; }<br>
+    <span class="kw">.stroke-deep-green</span> { stroke: #161b13; }
+  </div>
+  <button class="copy-btn" data-copy=".text-terrain-grey { color: #84907f; }
+.text-forest-green { color: #e2ffcc; }
+.text-adventure-yellow { color: #f8b275; }
+.text-icy-blue { color: #dde2e4; }
+.text-deep-green { color: #161b13; }
+.bg-forest-green { background: #e2ffcc; }
+.bg-adventure-yellow { background: #f8b275; }
+.bg-icy-blue { background: #dde2e4; }
+.bg-terrain-grey { background: #84907f; }
+.bg-deep-green { background: #161b13; }
+.fill-adventure-yellow { fill: #f8b275; }
+.fill-forest-green { fill: #e2ffcc; }
+.fill-terrain-grey { fill: #84907f; }
+.fill-icy-blue { fill: #dde2e4; }
+.stroke-forest-green { stroke: #e2ffcc; }
+.stroke-adventure-yellow { stroke: #f8b275; }
+.stroke-icy-blue { stroke: #dde2e4; }
+.stroke-deep-green { stroke: #161b13; }" style="margin-bottom: 32px;">Copy all utility tokens</button>
+
+  <h3 class="ds-subheading">Borders &amp; Dividers</h3>
+  <div class="divider-grid">
+    <div class="divider-sample">
+      <div class="divider-sample__label">Icy Border</div>
+      <hr class="divider-line divider-line--solid">
+      <div style="display: flex; gap: 8px; margin-top: 8px;">
+        <span class="spec-value">border: 1px solid #dde2e4</span>
+        <button class="copy-btn" data-copy="border: 1px solid #dde2e4;">Copy</button>
+      </div>
+    </div>
+    <div class="divider-sample">
+      <div class="divider-sample__label">Deep Border</div>
+      <hr class="divider-line divider-line--deep">
+      <div style="display: flex; gap: 8px; margin-top: 8px;">
+        <span class="spec-value">border: 1px solid #161b13</span>
+        <button class="copy-btn" data-copy="border: 1px solid #161b13;">Copy</button>
+      </div>
+    </div>
+    <div class="divider-sample">
+      <div class="divider-sample__label">Terrain Border</div>
+      <hr class="divider-line divider-line--terrain">
+      <div style="display: flex; gap: 8px; margin-top: 8px;">
+        <span class="spec-value">border: 1px solid #84907f</span>
+        <button class="copy-btn" data-copy="border: 1px solid #84907f;">Copy</button>
+      </div>
+    </div>
+    <div class="divider-sample">
+      <div class="divider-sample__label">Accent Border</div>
+      <hr class="divider-line divider-line--yellow">
+      <div style="display: flex; gap: 8px; margin-top: 8px;">
+        <span class="spec-value">border: 2px solid #f8b275</span>
+        <button class="copy-btn" data-copy="border: 2px solid #f8b275;">Copy</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================= -->
+<!-- 3) UI COMPONENTS -->
+<!-- ============================================= -->
+<section id="components" class="ds-section">
+  <h2 class="ds-section__title">UI Components</h2>
+  <p class="ds-section__subtitle">Buttons · Hotspots · Navigation · Interactive Markers</p>
+
+  <!-- Primary Button -->
+  <div class="component-card">
+    <h3 class="component-card__title">Button — Primary</h3>
+    <div class="component-card__states">
+      <div class="component-card__state">
+        <div class="component-card__state-label">Default</div>
+        <button class="sr-btn sr-btn--primary">Explorar</button>
+      </div>
+      <div class="component-card__state">
+        <div class="component-card__state-label">Hover</div>
+        <button class="sr-btn sr-btn--primary" style="background: #e5a066; border-color: #e5a066;">Explorar</button>
+      </div>
+      <div class="component-card__state">
+        <div class="component-card__state-label">Focus</div>
+        <button class="sr-btn sr-btn--primary" style="outline: 2px solid #e2ffcc; outline-offset: 3px;">Explorar</button>
+      </div>
+      <div class="component-card__state">
+        <div class="component-card__state-label">Active</div>
+        <button class="sr-btn sr-btn--primary" style="background: #d48f52; border-color: #d48f52;">Explorar</button>
+      </div>
+      <div class="component-card__state">
+        <div class="component-card__state-label">Disabled</div>
+        <button class="sr-btn sr-btn--primary sr-btn--disabled" disabled>Explorar</button>
+      </div>
+    </div>
+    <div class="component-card__css">
+      <button class="copy-btn" data-copy=".sr-btn--primary {
+  background: #f8b275;
+  color: #161b13;
+  border-color: #f8b275;
+  padding: 14px 32px;
+  font-family: 'Space Mono', monospace;
+  font-size: 1.2rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: all 0.25s ease;
+}
+.sr-btn--primary:hover {
+  background: #e5a066;
+  border-color: #e5a066;
+  transform: translateY(-1px);
+}
+.sr-btn--primary:focus {
+  outline: 2px solid #e2ffcc;
+  outline-offset: 3px;
+}
+.sr-btn--primary:active {
+  background: #d48f52;
+  border-color: #d48f52;
+}
+.sr-btn--primary:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  pointer-events: none;
+}">Copy CSS</button>
+    </div>
+  </div>
+
+  <!-- Secondary Button -->
+  <div class="component-card">
+    <h3 class="component-card__title">Button — Secondary</h3>
+    <div class="component-card__states">
+      <div class="component-card__state">
+        <div class="component-card__state-label">Default</div>
+        <button class="sr-btn sr-btn--secondary">Saber mais</button>
+      </div>
+      <div class="component-card__state">
+        <div class="component-card__state-label">Hover</div>
+        <button class="sr-btn sr-btn--secondary" style="background: rgba(248,178,117,0.1);">Saber mais</button>
+      </div>
+      <div class="component-card__state">
+        <div class="component-card__state-label">Focus</div>
+        <button class="sr-btn sr-btn--secondary" style="outline: 2px solid #e2ffcc; outline-offset: 3px;">Saber mais</button>
+      </div>
+      <div class="component-card__state">
+        <div class="component-card__state-label">Disabled</div>
+        <button class="sr-btn sr-btn--secondary sr-btn--disabled" disabled>Saber mais</button>
+      </div>
+    </div>
+    <div class="component-card__css">
+      <button class="copy-btn" data-copy=".sr-btn--secondary {
+  background: transparent;
+  color: #f8b275;
+  border-color: #f8b275;
+  padding: 14px 32px;
+  font-family: 'Space Mono', monospace;
+  font-size: 1.2rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  transition: all 0.25s ease;
+}
+.sr-btn--secondary:hover {
+  background: rgba(248,178,117,0.1);
+  transform: translateY(-1px);
+}
+.sr-btn--secondary:focus {
+  outline: 2px solid #e2ffcc;
+  outline-offset: 3px;
+}
+.sr-btn--secondary:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  pointer-events: none;
+}">Copy CSS</button>
+    </div>
+  </div>
+
+  <!-- Ghost Button -->
+  <div class="component-card">
+    <h3 class="component-card__title">Button — Ghost</h3>
+    <div class="component-card__states">
+      <div class="component-card__state">
+        <div class="component-card__state-label">Default</div>
+        <button class="sr-btn sr-btn--ghost">Detalhes</button>
+      </div>
+      <div class="component-card__state">
+        <div class="component-card__state-label">Hover</div>
+        <button class="sr-btn sr-btn--ghost" style="background: #dde2e4; color: #161b13;">Detalhes</button>
+      </div>
+      <div class="component-card__state">
+        <div class="component-card__state-label">Focus</div>
+        <button class="sr-btn sr-btn--ghost" style="outline: 2px solid #f8b275; outline-offset: 3px;">Detalhes</button>
+      </div>
+      <div class="component-card__state">
+        <div class="component-card__state-label">Disabled</div>
+        <button class="sr-btn sr-btn--ghost sr-btn--disabled" disabled>Detalhes</button>
+      </div>
+    </div>
+    <div class="component-card__css">
+      <button class="copy-btn" data-copy=".sr-btn--ghost {
+  background: transparent;
+  color: #84907f;
+  border-color: #dde2e4;
+  padding: 14px 32px;
+  font-family: 'Space Mono', monospace;
+  font-size: 1.2rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  transition: all 0.25s ease;
+}
+.sr-btn--ghost:hover {
+  background: #dde2e4;
+  color: #161b13;
+  transform: translateY(-1px);
+}
+.sr-btn--ghost:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  pointer-events: none;
+}">Copy CSS</button>
+    </div>
+  </div>
+
+  <!-- Button Sizes -->
+  <div class="component-card">
+    <h3 class="component-card__title">Button Sizes</h3>
+    <div class="component-card__states">
+      <div class="component-card__state">
+        <div class="component-card__state-label">Default</div>
+        <button class="sr-btn sr-btn--primary">Explorar</button>
+      </div>
+      <div class="component-card__state">
+        <div class="component-card__state-label">Small</div>
+        <button class="sr-btn sr-btn--primary sr-btn--small">Explorar</button>
+      </div>
+      <div class="component-card__state">
+        <div class="component-card__state-label">On Dark</div>
+        <div class="demo-dark">
+          <button class="sr-btn sr-btn--secondary">Explorar</button>
+        </div>
+      </div>
+    </div>
+    <div class="component-card__css">
+      <button class="copy-btn" data-copy=".sr-btn--small { padding: 10px 20px; font-size: 1rem; }
+.demo-dark { background: #161b13; padding: 20px; display: inline-block; }">Copy CSS</button>
+    </div>
+  </div>
+
+  <!-- 3D Hotspot Marker -->
+  <div class="component-card">
+    <h3 class="component-card__title">3D Hotspot Marker</h3>
+    <p style="font-size: 1.2rem; color: #84907f; margin-bottom: 20px; line-height: 1.5; font-family: 'Space Mono', monospace;">
+      Interactive markers used in the 3D scene. Each hotspot reveals content on click (images, videos, info cards).
+    </p>
+    <div class="component-card__states">
+      <div class="component-card__state">
+        <div class="component-card__state-label">Default</div>
+        <button class="hotspot-marker" aria-label="Hotspot">
+          <span class="hotspot-marker__pulse"></span>
+          <span>✦</span>
+        </button>
+      </div>
+      <div class="component-card__state">
+        <div class="component-card__state-label">Hover</div>
+        <button class="hotspot-marker" style="transform: scale(1.2); box-shadow: 0 0 20px rgba(248,178,117,0.4);" aria-label="Hotspot">
+          <span>✦</span>
+        </button>
+      </div>
+      <div class="component-card__state">
+        <div class="component-card__state-label">Active</div>
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 8px;">
+          <button class="hotspot-marker" style="background: #e2ffcc; color: #161b13;" aria-label="Hotspot">
+            <span>✦</span>
+          </button>
+          <span style="font-size: 0.8rem; color: #84907f; font-family: 'Space Mono', monospace;">hotspot-eyeglass-1</span>
+        </div>
+      </div>
+    </div>
+    <div class="component-card__css">
+      <button class="copy-btn" data-copy=".hotspot-marker {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 40px; height: 40px; border-radius: 50%;
+  background: #f8b275; color: #161b13;
+  font-size: 1.6rem; cursor: pointer; border: none;
+  transition: all 0.45s cubic-bezier(.18,.89,.32,1.28);
+}
+.hotspot-marker:hover {
+  transform: scale(1.2);
+  box-shadow: 0 0 20px rgba(248,178,117,0.4);
+}
+.hotspot-marker__pulse {
+  position: absolute; inset: -4px; border-radius: 50%;
+  border: 2px solid #f8b275;
+  animation: hotspot-pulse 2s ease-out infinite;
+}
+@keyframes hotspot-pulse {
+  0% { transform: scale(1); opacity: 0.6; }
+  100% { transform: scale(1.5); opacity: 0; }
+}">Copy CSS</button>
+    </div>
+  </div>
+
+  <!-- 3D Scene Pattern -->
+  <div class="component-card">
+    <h3 class="component-card__title">3D Scene Container</h3>
+    <p style="font-size: 1.2rem; color: #84907f; margin-bottom: 20px; line-height: 1.5; font-family: 'Space Mono', monospace;">
+      Full-viewport Three.js scene with topography, hotspots, and scroll-triggered animations.
+    </p>
+    <div class="demo-scene" style="min-height: 220px;">
+      <div class="demo-scene__topo"></div>
+      <div class="demo-scene__content">
+        <div class="demo-scene__hotspot">
+          <button class="hotspot-marker" aria-label="Hotspot 1"><span>✦</span></button>
+          <span class="demo-scene__label">eyeglass</span>
+        </div>
+        <div class="demo-scene__hotspot">
+          <button class="hotspot-marker" aria-label="Hotspot 2" style="animation-delay: 0.5s;"><span>✦</span></button>
+          <span class="demo-scene__label">fishhook</span>
+        </div>
+        <div class="demo-scene__hotspot">
+          <button class="hotspot-marker" aria-label="Hotspot 3" style="animation-delay: 1s;"><span>✦</span></button>
+          <span class="demo-scene__label">summit</span>
+        </div>
+      </div>
+    </div>
+    <div class="component-card__css" style="margin-top: 16px;">
+      <button class="copy-btn" data-copy=".c-r3f-hotspots { position: fixed; top: 0; left: 0; pointer-events: none; }
+/* Hotspot containers use CSS custom properties for dynamic positioning: */
+/* --x, --y, --image-width, --image-height, --image-aspect-ratio */
+/* Active state: .c-r3f-hotspots > div.-active { opacity: 1; scale: 1; } */">Copy CSS</button>
+    </div>
+  </div>
+
+  <!-- Navigation Bar -->
+  <div class="component-card">
+    <h3 class="component-card__title">Navigation</h3>
+    <div style="border: 1px solid #dde2e4; background: #fff;">
+      <div style="display: flex; align-items: center; gap: 24px; padding: 12px 24px; border-bottom: 1px solid #dde2e4;">
+        <span style="font-family: 'Space Mono', monospace; font-size: 1.2rem; color: #161b13; letter-spacing: 0.02em;">Santa Rita</span>
+        <a href="#" style="font-family: 'Space Mono', monospace; font-size: 0.9rem; color: #161b13; text-transform: uppercase; letter-spacing: 0.08em; transition: color 0.2s ease;">Explorar</a>
+        <a href="#" style="font-family: 'Space Mono', monospace; font-size: 0.9rem; color: #84907f; text-transform: uppercase; letter-spacing: 0.08em; transition: color 0.2s ease;">Trilhos</a>
+        <a href="#" style="font-family: 'Space Mono', monospace; font-size: 0.9rem; color: #84907f; text-transform: uppercase; letter-spacing: 0.08em; transition: color 0.2s ease;">Sobre</a>
+        <div style="margin-left: auto; display: flex; gap: 8px;">
+          <button class="hotspot-marker" style="width: 32px; height: 32px; font-size: 1.2rem;" aria-label="Search">
+            <span>⌕</span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="component-card__css" style="margin-top: 16px;">
+      <button class="copy-btn" data-copy="/* Navigation uses flex layout with uppercase mono links */
+.nav-item { font-family: 'Space Mono', monospace; font-size: 0.9rem; color: #84907f; text-transform: uppercase; letter-spacing: 0.08em; transition: color 0.2s ease; }
+.nav-item:hover { color: #161b13; }
+.nav-item--active { color: #161b13; }">Copy CSS</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================= -->
+<!-- 4) LAYOUT & SPACING -->
+<!-- ============================================= -->
+<section id="layout" class="ds-section">
+  <h2 class="ds-section__title">Layout &amp; Spacing</h2>
+  <p class="ds-section__subtitle">Grid · Containers · Section Patterns</p>
+
+  <div class="layout-grid">
+    <!-- Hero Layout -->
+    <div class="layout-pattern">
+      <div class="layout-pattern__preview" style="min-height: 180px; background: #161b13; display: flex; align-items: center; justify-content: center; padding: 0;">
+        <div style="text-align: center; padding: 32px 24px;">
+          <div style="font-family: 'Space Mono', monospace; font-size: 0.9rem; color: #f8b275; text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 12px;">eyebrow label</div>
+          <div style="font-family: 'Staatliches', 'Arial Black', sans-serif; font-size: 2.8rem; color: #fff; margin-bottom: 12px;">Full-screen Hero</div>
+          <div style="font-family: 'Space Mono', monospace; font-size: 1rem; color: #dde2e4; margin-bottom: 20px;">3D scene · Centered content · CTA buttons</div>
+          <div style="display: flex; gap: 12px; justify-content: center;">
+            <span style="display: inline-block; padding: 10px 24px; background: #f8b275; color: #161b13; font-family: 'Space Mono', monospace; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.08em;">Primary</span>
+            <span style="display: inline-block; padding: 10px 24px; border: 1px solid #f8b275; color: #f8b275; font-family: 'Space Mono', monospace; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.08em;">Secondary</span>
+          </div>
+        </div>
+      </div>
+      <div class="layout-pattern__info">
+        <div>
+          <div class="layout-pattern__name">Hero Scene</div>
+          <div class="layout-pattern__desc">min-h-dvh · place-content-center · 3D background</div>
+        </div>
+        <button class="copy-btn" data-copy=".sr-hero { min-height: 100dvh; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; background: #161b13; }
+.sr-hero__content { text-align: center; max-width: 680px; padding: 48px 24px; position: relative; z-index: 2; }">Copy CSS</button>
+      </div>
+    </div>
+
+    <!-- Full Grid -->
+    <div class="layout-pattern">
+      <div class="layout-pattern__preview">
+        <div class="demo-grid demo-grid--full" style="gap: 2px;">
+          <div class="demo-cell demo-cell--deep">Full-width</div>
+        </div>
+      </div>
+      <div class="layout-pattern__info">
+        <div>
+          <div class="layout-pattern__name">Full-width Container</div>
+          <div class="layout-pattern__desc">w-full · max-w-container · px-24</div>
+        </div>
+        <button class="copy-btn" data-copy=".container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }">Copy CSS</button>
+      </div>
+    </div>
+
+    <!-- 3-Column Grid -->
+    <div class="layout-pattern">
+      <div class="layout-pattern__preview">
+        <div class="demo-grid demo-grid--3col">
+          <div class="demo-cell">Trilho</div>
+          <div class="demo-cell">Paisagem</div>
+          <div class="demo-cell">Aventura</div>
+          <div class="demo-cell">Natureza</div>
+          <div class="demo-cell demo-cell--yellow">Exploração</div>
+          <div class="demo-cell">Descoberta</div>
+        </div>
+      </div>
+      <div class="layout-pattern__info">
+        <div>
+          <div class="layout-pattern__name">3-Column Grid</div>
+          <div class="layout-pattern__desc">grid-template-columns: repeat(3, 1fr); gap: 12px</div>
+        </div>
+        <button class="copy-btn" data-copy=".grid-cols-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }">Copy CSS</button>
+      </div>
+    </div>
+
+    <!-- Sidebar Split -->
+    <div class="layout-pattern">
+      <div class="layout-pattern__preview">
+        <div class="demo-grid demo-grid--sidebar">
+          <div class="demo-cell demo-cell--forest" style="text-align: left;">Sidebar / Map</div>
+          <div class="demo-cell" style="text-align: left;">Content / Details</div>
+        </div>
+      </div>
+      <div class="layout-pattern__info">
+        <div>
+          <div class="layout-pattern__name">Sidebar Split</div>
+          <div class="layout-pattern__desc">grid-template-columns: 1fr 2fr</div>
+        </div>
+        <button class="copy-btn" data-copy=".grid-cols-sidebar { display: grid; grid-template-columns: 1fr 2fr; gap: 12px; }">Copy CSS</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Spacing Scale -->
+  <h3 class="ds-subheading" style="margin-top: 40px;">Spacing Scale</h3>
+  <div class="spacing-scale">
+    <div class="spacing-item">
+      <div class="spacing-item__block" style="width: 4px; height: 4px;"></div>
+      <span class="spacing-item__label">4px</span>
+      <button class="copy-btn" data-copy="4px">Copy</button>
+    </div>
+    <div class="spacing-item">
+      <div class="spacing-item__block" style="width: 8px; height: 8px;"></div>
+      <span class="spacing-item__label">8px</span>
+      <button class="copy-btn" data-copy="8px">Copy</button>
+    </div>
+    <div class="spacing-item">
+      <div class="spacing-item__block" style="width: 12px; height: 12px;"></div>
+      <span class="spacing-item__label">12px</span>
+      <button class="copy-btn" data-copy="12px">Copy</button>
+    </div>
+    <div class="spacing-item">
+      <div class="spacing-item__block" style="width: 16px; height: 16px;"></div>
+      <span class="spacing-item__label">16px</span>
+      <button class="copy-btn" data-copy="16px">Copy</button>
+    </div>
+    <div class="spacing-item">
+      <div class="spacing-item__block" style="width: 24px; height: 24px;"></div>
+      <span class="spacing-item__label">24px</span>
+      <button class="copy-btn" data-copy="24px">Copy</button>
+    </div>
+    <div class="spacing-item">
+      <div class="spacing-item__block" style="width: 32px; height: 32px;"></div>
+      <span class="spacing-item__label">32px</span>
+      <button class="copy-btn" data-copy="32px">Copy</button>
+    </div>
+    <div class="spacing-item">
+      <div class="spacing-item__block" style="width: 48px; height: 48px;"></div>
+      <span class="spacing-item__label">48px</span>
+      <button class="copy-btn" data-copy="48px">Copy</button>
+    </div>
+    <div class="spacing-item">
+      <div class="spacing-item__block" style="width: 64px; height: 64px;"></div>
+      <span class="spacing-item__label">64px</span>
+      <button class="copy-btn" data-copy="64px">Copy</button>
+    </div>
+    <div class="spacing-item">
+      <div class="spacing-item__block" style="width: 80px; height: 80px;"></div>
+      <span class="spacing-item__label">80px</span>
+      <button class="copy-btn" data-copy="80px">Copy</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================= -->
+<!-- 5) ICONS -->
+<!-- ============================================= -->
+<section id="icons" class="ds-section">
+  <h2 class="ds-section__title">Icons</h2>
+  <p class="ds-section__subtitle">SVG Sprite · Fill &amp; Stroke · Color Inheritance</p>
+  <p class="ds-section__desc">
+    Icons use inline SVG with <code>fill: currentcolor</code> for seamless color inheritance. The brand provides fill-*, stroke-* utility classes for applying palette colors to icons.
+  </p>
+
+  <div class="icon-grid">
+    <div class="icon-demo">
+      <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+      <span class="icon-demo__label">Location</span>
+      <button class="copy-btn" data-copy='<svg viewBox="0 0 24 24"><use href="#sprite-location"/></svg>'>SVG</button>
+    </div>
+    <div class="icon-demo">
+      <svg viewBox="0 0 24 24"><path d="M20 8h-3V4H3c-1.1 0-2 .9-2 2v11h2c0 1.66 1.34 3 3 3s3-1.34 3-3h6c0 1.66 1.34 3 3 3s3-1.34 3-3h2v-5l-3-4z"/></svg>
+      <span class="icon-demo__label">Transport</span>
+      <button class="copy-btn" data-copy='<svg viewBox="0 0 24 24"><use href="#sprite-transport"/></svg>'>SVG</button>
+    </div>
+    <div class="icon-demo">
+      <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      <span class="icon-demo__label">Star</span>
+      <button class="copy-btn" data-copy='<svg viewBox="0 0 24 24"><use href="#sprite-star"/></svg>'>SVG</button>
+    </div>
+    <div class="icon-demo">
+      <svg viewBox="0 0 24 24"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/></svg>
+      <span class="icon-demo__label">Menu</span>
+      <button class="copy-btn" data-copy='<svg viewBox="0 0 24 24"><use href="#sprite-menu"/></svg>'>SVG</button>
+    </div>
+    <div class="icon-demo">
+      <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+      <span class="icon-demo__label">Search</span>
+      <button class="copy-btn" data-copy='<svg viewBox="0 0 24 24"><use href="#sprite-search"/></svg>'>SVG</button>
+    </div>
+    <div class="icon-demo">
+      <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+      <span class="icon-demo__label">Account</span>
+      <button class="copy-btn" data-copy='<svg viewBox="0 0 24 24"><use href="#sprite-account"/></svg>'>SVG</button>
+    </div>
+    <div class="icon-demo">
+      <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+      <span class="icon-demo__label">Info</span>
+      <button class="copy-btn" data-copy='<svg viewBox="0 0 24 24"><use href="#sprite-info"/></svg>'>SVG</button>
+    </div>
+    <div class="icon-demo">
+      <svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+      <span class="icon-demo__label">Close</span>
+      <button class="copy-btn" data-copy='<svg viewBox="0 0 24 24"><use href="#sprite-close"/></svg>'>SVG</button>
+    </div>
+    <div class="icon-demo">
+      <svg viewBox="0 0 24 24"><path d="M12 4V2A10 10 0 0 0 2 12h2a8 8 0 0 1 8-8z"/></svg>
+      <span class="icon-demo__label">Loader</span>
+      <button class="copy-btn" data-copy='<svg viewBox="0 0 24 24"><use href="#sprite-loader"/></svg>'>SVG</button>
+    </div>
+  </div>
+
+  <h3 class="ds-subheading">Color Variants</h3>
+  <div class="icon-variants">
+    <div class="icon-variant icon-color--deep">
+      <svg viewBox="0 0 24 24" style="width: 24px; height: 24px;"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg>
+      <span class="icon-variant__label">fill-deep-green</span>
+    </div>
+    <div class="icon-variant icon-color--terrain">
+      <svg viewBox="0 0 24 24" style="width: 24px; height: 24px;"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg>
+      <span class="icon-variant__label">fill-terrain-grey</span>
+    </div>
+    <div class="icon-variant icon-color--yellow">
+      <svg viewBox="0 0 24 24" style="width: 24px; height: 24px;"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg>
+      <span class="icon-variant__label">fill-adventure-yellow</span>
+    </div>
+    <div class="icon-variant icon-color--forest">
+      <svg viewBox="0 0 24 24" style="width: 24px; height: 24px;"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg>
+      <span class="icon-variant__label">fill-forest-green</span>
+    </div>
+    <div class="icon-variant icon-color--ice">
+      <svg viewBox="0 0 24 24" style="width: 24px; height: 24px;"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg>
+      <span class="icon-variant__label">fill-icy-blue</span>
+    </div>
+  </div>
+
+  <h3 class="ds-subheading">Stroke Variants</h3>
+  <div class="icon-variants">
+    <div class="icon-variant icon-color--deep">
+      <svg viewBox="0 0 24 24" style="width: 24px; height: 24px; fill: none; stroke: currentcolor; stroke-width: 1.5;"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg>
+      <span class="icon-variant__label">stroke-deep-green</span>
+    </div>
+    <div class="icon-variant icon-color--yellow">
+      <svg viewBox="0 0 24 24" style="width: 24px; height: 24px; fill: none; stroke: currentcolor; stroke-width: 1.5;"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg>
+      <span class="icon-variant__label">stroke-adventure-yellow</span>
+    </div>
+    <div class="icon-variant icon-color--forest">
+      <svg viewBox="0 0 24 24" style="width: 24px; height: 24px; fill: none; stroke: currentcolor; stroke-width: 1.5;"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg>
+      <span class="icon-variant__label">stroke-forest-green</span>
+    </div>
+    <div class="icon-variant icon-color--ice">
+      <svg viewBox="0 0 24 24" style="width: 24px; height: 24px; fill: none; stroke: currentcolor; stroke-width: 1.5;"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg>
+      <span class="icon-variant__label">stroke-icy-blue</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================= -->
+<!-- 6) MOTION & INTERACTION -->
+<!-- ============================================= -->
+<section id="motion" class="ds-section">
+  <h2 class="ds-section__title">Motion &amp; Interaction</h2>
+  <p class="ds-section__subtitle">Animations · Hover Effects · Scroll Reveal · Keyframes</p>
+
+  <h3 class="ds-subheading">Motion Gallery</h3>
+  <p style="font-size: 1.2rem; color: #84907f; margin-bottom: 24px; line-height: 1.5; font-family: 'Space Mono', monospace;">Hover over each card to preview the effect.</p>
+
+  <div class="motion-grid">
+    <div class="motion-card motion-card--lift">
+      <div class="motion-card__icon">↑</div>
+      <div class="motion-card__title">Hover Lift</div>
+      <div class="motion-card__desc">translateY(-4px) · box-shadow</div>
+      <button class="copy-btn" data-copy=".motion-card--lift:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(22,27,19,0.1); }" style="margin-top: 12px;">Copy CSS</button>
+    </div>
+    <div class="motion-card motion-card--glow">
+      <div class="motion-card__icon">✦</div>
+      <div class="motion-card__title">Hover Glow</div>
+      <div class="motion-card__desc">box-shadow · border highlight</div>
+      <button class="copy-btn" data-copy=".motion-card--glow:hover { box-shadow: 0 0 24px rgba(248,178,117,0.25); border-color: #f8b275; }" style="margin-top: 12px;">Copy CSS</button>
+    </div>
+    <div class="motion-card motion-card--scale">
+      <div class="motion-card__icon">⊕</div>
+      <div class="motion-card__title">Hover Scale</div>
+      <div class="motion-card__desc">scale(1.06)</div>
+      <button class="copy-btn" data-copy=".motion-card--scale:hover { transform: scale(1.06); }" style="margin-top: 12px;">Copy CSS</button>
+    </div>
+    <div class="motion-card motion-card--spin">
+      <div class="motion-card__icon">↻</div>
+      <div class="motion-card__title">Icon Spin</div>
+      <div class="motion-card__desc">rotate(360deg) · 0.6s</div>
+      <button class="copy-btn" data-copy=".motion-card--spin:hover .motion-card__icon { transform: rotate(360deg); transition: transform 0.6s ease; }" style="margin-top: 12px;">Copy CSS</button>
+    </div>
+  </div>
+
+  <h3 class="ds-subheading" style="margin-top: 40px;">Entrance Animations</h3>
+  <p style="font-size: 1.2rem; color: #84907f; margin-bottom: 24px; line-height: 1.5; font-family: 'Space Mono', monospace;">Cards fade in sequentially with staggered animation delay.</p>
+  <div style="display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 24px;">
+    <div class="motion-card fade-in-demo fade-in-demo--d1">
+      <div class="motion-card__icon">▶</div>
+      <div class="motion-card__title">0.15s delay</div>
+      <div class="motion-card__desc">fade-in 0.6s</div>
+    </div>
+    <div class="motion-card fade-in-demo fade-in-demo--d2">
+      <div class="motion-card__icon">▶</div>
+      <div class="motion-card__title">0.3s delay</div>
+      <div class="motion-card__desc">fade-in 0.6s</div>
+    </div>
+    <div class="motion-card fade-in-demo fade-in-demo--d3">
+      <div class="motion-card__icon">▶</div>
+      <div class="motion-card__title">0.45s delay</div>
+      <div class="motion-card__desc">fade-in 0.6s</div>
+    </div>
+  </div>
+  <div class="demo-actions">
+    <button class="copy-btn" data-copy=".fade-in-demo { opacity: 0; animation: sr-fade-in 0.6s ease-out forwards; }
+.fade-in-demo--d1 { animation-delay: 0.15s; }
+.fade-in-demo--d2 { animation-delay: 0.3s; }
+.fade-in-demo--d3 { animation-delay: 0.45s; }
+@keyframes sr-fade-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}">Copy entrance CSS</button>
+  </div>
+
+  <h3 class="ds-subheading" style="margin-top: 40px;">Scroll Reveal Pattern</h3>
+  <p style="font-size: 1.2rem; color: #84907f; margin-bottom: 24px; line-height: 1.5; font-family: 'Space Mono', monospace;">
+    GSAP-powered scroll-triggered reveal. Elements fade and slide up as they enter the viewport (<code>.reveal-scroll-content</code>).
+  </p>
+  <div style="display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 40px;">
+    <div class="motion-card" style="border-color: #84907f;">
+      <div class="motion-card__icon">▽</div>
+      <div class="motion-card__title">Scroll Reveal</div>
+      <div class="motion-card__desc">opacity · translateY · 0.8s</div>
+    </div>
+    <div class="motion-card" style="border-color: #84907f;">
+      <div class="motion-card__icon">◇</div>
+      <div class="motion-card__title">Stagger Children</div>
+      <div class="motion-card__desc">Sequential reveal · 0.1s delay</div>
+    </div>
+    <div class="motion-card" style="border-color: #84907f;">
+      <div class="motion-card__icon">○</div>
+      <div class="motion-card__title">GSAP Timeline</div>
+      <div class="motion-card__desc">cubic-bezier · scrub</div>
+    </div>
+  </div>
+
+  <h3 class="ds-subheading" style="margin-top: 40px;">Keyframes</h3>
+  <div class="code-block" style="margin-bottom: 24px;">
+    @keyframes sr-fade-in {<br>
+    &nbsp;&nbsp;from { opacity: 0; transform: translateY(12px); }<br>
+    &nbsp;&nbsp;to { opacity: 1; transform: translateY(0); }<br>
+    }<br><br>
+    @keyframes sr-spin {<br>
+    &nbsp;&nbsp;0% { transform: rotate(0deg); }<br>
+    &nbsp;&nbsp;100% { transform: rotate(360deg); }<br>
+    }<br><br>
+    @keyframes hotspot-pulse {<br>
+    &nbsp;&nbsp;0% { transform: scale(1); opacity: 0.6; }<br>
+    &nbsp;&nbsp;100% { transform: scale(1.5); opacity: 0; }<br>
+    }<br><br>
+    @keyframes sr-slide-up {<br>
+    &nbsp;&nbsp;from { opacity: 0; transform: translateY(30px); }<br>
+    &nbsp;&nbsp;to { opacity: 1; transform: translateY(0); }<br>
+    }<br><br>
+    @keyframes sr-float {<br>
+    &nbsp;&nbsp;0%, 100% { transform: translateY(0); }<br>
+    &nbsp;&nbsp;50% { transform: translateY(-8px); }<br>
+    }
+  </div>
+
+  <div class="demo-actions">
+    <button class="copy-btn" data-copy="@keyframes sr-fade-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes sr-spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+@keyframes hotspot-pulse { 0% { transform: scale(1); opacity: 0.6; } 100% { transform: scale(1.5); opacity: 0; } }
+@keyframes sr-slide-up { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes sr-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }">Copy all keyframes</button>
+  </div>
+
+  <h3 class="ds-subheading" style="margin-top: 40px;">Loading Spinner</h3>
+  <div style="display: flex; gap: 24px; align-items: center; margin-bottom: 16px;">
+    <div class="spinner-demo"></div>
+    <span style="font-size: 1.2rem; color: #84907f; font-family: 'Space Mono', monospace;">Loading state indicator</span>
+  </div>
+  <div class="demo-actions">
+    <button class="copy-btn" data-copy=".spinner-demo { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border: 2px solid #dde2e4; border-top-color: #f8b275; border-radius: 50%; animation: sr-spin 0.7s linear infinite; }">Copy spinner CSS</button>
+  </div>
+
+  <h3 class="ds-subheading" style="margin-top: 40px;">Interaction Tokens</h3>
+  <table class="type-table">
+    <thead>
+      <tr>
+        <th>Element</th>
+        <th>Property</th>
+        <th>Duration</th>
+        <th>Easing</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="type-name">Button hover</td>
+        <td class="type-sample"><span class="spec-value">all (bg, transform)</span></td>
+        <td class="type-spec">0.25s</td>
+        <td class="type-spec">ease</td>
+        <td class="type-action">
+          <button class="copy-btn" data-copy="transition: all 0.25s ease;">CSS</button>
+        </td>
+      </tr>
+      <tr>
+        <td class="type-name">Hotspot active</td>
+        <td class="type-sample"><span class="spec-value">transform, box-shadow</span></td>
+        <td class="type-spec">0.45s</td>
+        <td class="type-spec">cubic-bezier(.18,.89,.32,1.28)</td>
+        <td class="type-action">
+          <button class="copy-btn" data-copy="transition: all 0.45s cubic-bezier(.18,.89,.32,1.28);">CSS</button>
+        </td>
+      </tr>
+      <tr>
+        <td class="type-name">Nav link hover</td>
+        <td class="type-sample"><span class="spec-value">color</span></td>
+        <td class="type-spec">0.2s</td>
+        <td class="type-spec">ease</td>
+        <td class="type-action">
+          <button class="copy-btn" data-copy="transition: color 0.2s ease;">CSS</button>
+        </td>
+      </tr>
+      <tr>
+        <td class="type-name">Fade in (entrance)</td>
+        <td class="type-sample"><span class="spec-value">opacity, transform</span></td>
+        <td class="type-spec">0.6s</td>
+        <td class="type-spec">ease-out</td>
+        <td class="type-action">
+          <button class="copy-btn" data-copy="animation: sr-fade-in 0.6s ease-out forwards;">CSS</button>
+        </td>
+      </tr>
+      <tr>
+        <td class="type-name">Scroll reveal</td>
+        <td class="type-sample"><span class="spec-value">opacity, transform</span></td>
+        <td class="type-spec">0.8s</td>
+        <td class="type-spec">ease</td>
+        <td class="type-action">
+          <button class="copy-btn" data-copy="transition: opacity 0.8s ease, transform 0.8s ease;">CSS</button>
+        </td>
+      </tr>
+      <tr>
+        <td class="type-name">Spinner</td>
+        <td class="type-sample"><span class="spec-value">transform (rotate)</span></td>
+        <td class="type-spec">0.7s</td>
+        <td class="type-spec">linear</td>
+        <td class="type-action">
+          <button class="copy-btn" data-copy="animation: sr-spin 0.7s linear infinite;">CSS</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+</div><!-- /ds-page -->
+
+<!-- ============================================= -->
+<!-- TOAST NOTIFICATION -->
+<!-- ============================================= -->
+<div id="copy-toast" class="copy-toast">✓ Copied!</div>
+
+<!-- ============================================= -->
+<!-- COPY-TO-CLIPBOARD SCRIPT -->
+<!-- ============================================= -->
+<script>
+(function() {
+  var toast = document.getElementById('copy-toast');
+  var toastTimeout = null;
+
+  window.showToast = function(text) {
+    if (toastTimeout) clearTimeout(toastTimeout);
+    toast.textContent = '✓ ' + text;
+    toast.classList.add('copy-toast--visible');
+    toastTimeout = setTimeout(function() {
+      toast.classList.remove('copy-toast--visible');
+    }, 2000);
+  };
+
+  window.copyToClipboard = function(text, label) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function() {
+        showToast(label || 'Copied!');
+      }).catch(function() {
+        fallbackCopy(text, label);
+      });
+    } else {
+      fallbackCopy(text, label);
+    }
+  };
+
+  function fallbackCopy(text, label) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.left = '-9999px';
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand('copy');
+      showToast(label || 'Copied!');
+    } catch(e) {
+      showToast('Failed to copy');
+    }
+    document.body.removeChild(ta);
+  }
+
+  // Click delegation for all copy buttons
+  document.addEventListener('click', function(e) {
+    var btn = e.target.closest('[data-copy]');
+    if (!btn) return;
+    e.preventDefault();
+    var text = btn.getAttribute('data-copy');
+    var label = btn.getAttribute('data-toast') || 'Copied!';
+    copyToClipboard(text, label);
+    btn.classList.add('copied');
+    setTimeout(function() { btn.classList.remove('copied'); }, 1500);
+  });
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,35 @@
+const trailFields = /* groq */ `
+  _id,
+  name,
+  slug,
+  difficulty,
+  distanceKm,
+  climbingMeters,
+  estimatedMinutes,
+  meetingPointLabel,
+  startTime,
+  meetingPoint,
+  description,
+  wikilocUrl,
+  "photoUrl": photo.asset->url,
+  "gpxUrl": gpxFile.asset->url,
+  "gpxFilename": gpxFile.asset->originalFilename
+`;
+
+export const upcomingRidesQuery = /* groq */ `
+  *[_type == "ride" && date >= now() && status == "scheduled"] | order(date asc) {
+    _id,
+    date,
+    status,
+    notes,
+    "trail": trail->{ ${trailFields} }
+  }
+`;
+
+export const allTrailsQuery = /* groq */ `
+  *[_type == "trail"] | order(name asc) { ${trailFields} }
+`;
+
+export const trailBySlugQuery = /* groq */ `
+  *[_type == "trail" && slug.current == $slug][0] { ${trailFields} }
+`;

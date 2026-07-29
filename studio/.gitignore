@@ -1,0 +1,10 @@
+# Environment
+.env
+.env.local
+
+# Build
+dist/
+.sanity/
+
+# Dependencies (hoisted from root in workspaces)
+node_modules/

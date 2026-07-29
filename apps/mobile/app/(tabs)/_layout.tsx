@@ -1,0 +1,85 @@
+import { SymbolView } from 'expo-symbols';
+import { Tabs } from 'expo-router';
+
+import Colors from '@/constants/Colors';
+import { useColorScheme } from '@/components/useColorScheme';
+import { colors as dsColors, fonts } from '@/constants/Theme';
+
+export default function TabLayout() {
+  const colorScheme = useColorScheme();
+
+  return (
+    <Tabs
+      screenOptions={{
+        tabBarActiveTintColor: Colors[colorScheme].tint,
+        tabBarInactiveTintColor: dsColors.terrain,
+        headerShown: false,
+        sceneStyle: { flex: 1, backgroundColor: Colors[colorScheme].background },
+        tabBarStyle: {
+          backgroundColor: colorScheme === 'dark' ? dsColors.olive : dsColors.white,
+          borderTopColor: dsColors.ice,
+          borderTopWidth: 1,
+          height: 72,
+          paddingBottom: 12,
+        },
+        tabBarLabelStyle: {
+          fontFamily: fonts.mono,
+          fontSize: 10,
+          textTransform: 'uppercase',
+          letterSpacing: 0.08,
+        },
+      }}>
+      <Tabs.Screen
+        name="index"
+        options={{
+          title: 'Rides',
+          tabBarIcon: ({ color }) => (
+            <SymbolView
+              name={{
+                ios: 'calendar',
+                android: 'calendar_today',
+                web: 'calendar_today',
+              }}
+              tintColor={color}
+              size={28}
+            />
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="trails"
+        options={{
+          title: 'Trails',
+          tabBarIcon: ({ color }) => (
+            <SymbolView
+              name={{
+                ios: 'map',
+                android: 'map',
+                web: 'map',
+              }}
+              tintColor={color}
+              size={28}
+            />
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="more"
+        options={{
+          title: 'More',
+          tabBarIcon: ({ color }) => (
+            <SymbolView
+              name={{
+                ios: 'ellipsis.circle',
+                android: 'more_horiz',
+                web: 'more_horiz',
+              }}
+              tintColor={color}
+              size={28}
+            />
+          ),
+        }}
+      />
+    </Tabs>
+  );
+}

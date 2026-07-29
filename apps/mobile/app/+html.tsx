@@ -1,0 +1,53 @@
+import { ScrollViewStyleReset } from 'expo-router/html';
+import type { ReactNode } from 'react';
+
+// This file is web-only and used to configure the root HTML for every
+// web page during static rendering.
+// The contents of this function only run in Node.js environments and
+// do not have access to the DOM or browser APIs.
+export default function Root({ children }: { children: ReactNode }) {
+  return (
+    <html lang="en">
+      <head>
+        <meta charSet="utf-8" />
+        <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+
+        {/* Google Fonts for web — preconnect for performance */}
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Staatliches&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap"
+          rel="stylesheet"
+        />
+
+        {/*
+          Disable body scrolling on web. This makes ScrollView components work closer to how they do on native.
+          However, body scrolling is often nice to have for mobile web. If you want to enable it, remove this line.
+        */}
+        <ScrollViewStyleReset />
+
+        <style dangerouslySetInnerHTML={{ __html: designSystemWebStyles }} />
+      </head>
+      <body>{children}</body>
+    </html>
+  );
+}
+
+const designSystemWebStyles = `
+:root {
+  --sr-deep: #161b13;
+  --sr-olive: #2d3329;
+  --sr-terrain: #84907f;
+  --sr-ice: #dde2e4;
+  --sr-white: #ffffff;
+  --sr-yellow: #f8b275;
+  --sr-forest: #e2ffcc;
+}
+
+/* Hide scrollbars for Expo web ScrollView */
+*::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}
+`;

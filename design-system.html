@@ -1,0 +1,1962 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Just Phil — Design System &amp; Pattern Library</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400;1,700&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    /* ===== CLIPBOARD JS (inline for portability) ===== */
+    /* JS is at the bottom of the file */
+
+    /* ===== RESET & BASE ===== */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      color: #212121;
+      background-color: #f5f3e8;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    h1, h2, h3, h4, h5, h6, p { margin: 0; }
+
+    /* ===== DESIGN TOKENS ===== */
+    :root {
+      /* Colors */
+      --jp-cream: #f5f3e8;
+      --jp-dark: #212121;
+      --jp-black: #1b1b1b;
+      --jp-pink: #ff1a90;
+      --jp-orange: #ff7401;
+      --jp-muted: #a1a1a1;
+      --jp-white: #ffffff;
+
+      /* Fonts */
+      --font-heading: 'Anton', sans-serif;
+      --font-body: 'Inter', system-ui, sans-serif;
+      --font-alt: 'Manrope', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+
+      /* Spacing */
+      --max-width: 1200px;
+      --nav-height: 79px;
+    }
+
+    /* ===== GLOBAL STYLES ===== */
+    .container {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 24px;
+      width: 100%;
+    }
+
+    /* ===== TOP NAVIGATION ===== */
+    .ds-nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      background-color: var(--jp-cream);
+      border-bottom: 2px dashed var(--jp-pink);
+      padding: 0 24px;
+    }
+    .ds-nav .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: var(--nav-height);
+    }
+    .ds-nav-logo {
+      font-family: var(--font-heading);
+      font-size: 28px;
+      line-height: 1;
+      color: var(--jp-dark);
+      text-decoration: none;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .ds-nav-logo span {
+      font-family: var(--font-body);
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--jp-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      margin-left: 4px;
+    }
+    .ds-nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .ds-nav-links a {
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--jp-dark);
+      text-decoration: none;
+      letter-spacing: 0.02em;
+      transition: color 0.2s ease;
+      position: relative;
+    }
+    .ds-nav-links a:hover {
+      color: var(--jp-pink);
+    }
+    .ds-nav-links a.active {
+      color: var(--jp-pink);
+    }
+    .ds-nav-links a.active::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: var(--jp-pink);
+    }
+
+    /* ===== HERO SECTION ===== */
+    .hero-section {
+      padding: 140px 0 80px;
+      background-color: var(--jp-cream);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-section::before {
+      content: '';
+      position: absolute;
+      top: -40%;
+      right: -10%;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(255, 26, 144, 0.06) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-section .container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 32px;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-body);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--jp-pink);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      padding: 6px 16px;
+      border: 1px solid var(--jp-pink);
+      border-radius: 999px;
+      opacity: 0;
+      animation: fadeInUp 0.6s ease-out 0.2s forwards;
+    }
+    .hero-title {
+      font-family: var(--font-heading);
+      font-size: 96px;
+      line-height: 0.95;
+      color: var(--jp-dark);
+      text-transform: uppercase;
+      letter-spacing: 0.01em;
+      max-width: 800px;
+      opacity: 0;
+      animation: fadeInUp 0.6s ease-out 0.35s forwards;
+    }
+    .hero-title .highlight {
+      color: var(--jp-pink);
+    }
+    .hero-subtitle {
+      font-family: var(--font-alt);
+      font-size: 18px;
+      line-height: 1.5;
+      color: var(--jp-muted);
+      max-width: 560px;
+      opacity: 0;
+      animation: fadeInUp 0.6s ease-out 0.5s forwards;
+    }
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-body);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--jp-white);
+      background: var(--jp-pink);
+      text-decoration: none;
+      padding: 14px 32px;
+      border-radius: 999px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      opacity: 0;
+      animation: fadeInUp 0.6s ease-out 0.65s forwards;
+    }
+    .hero-cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(255, 26, 144, 0.3);
+    }
+    .hero-cta:active {
+      transform: translateY(0);
+    }
+
+    /* ===== SECTION COMMON ===== */
+    .section {
+      padding: 80px 0;
+      border-bottom: 1px solid rgba(33, 33, 33, 0.06);
+    }
+    .section:last-child {
+      border-bottom: none;
+    }
+    .section-header {
+      margin-bottom: 48px;
+    }
+    .section-label {
+      font-family: var(--font-body);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--jp-pink);
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-family: var(--font-heading);
+      font-size: 48px;
+      line-height: 1;
+      color: var(--jp-dark);
+      text-transform: uppercase;
+    }
+    .section-subtitle {
+      font-family: var(--font-alt);
+      font-size: 15px;
+      line-height: 1.5;
+      color: var(--jp-muted);
+      margin-top: 12px;
+      max-width: 600px;
+    }
+
+    /* ===== TYPOGRAPHY TABLE ===== */
+    .type-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    .type-table th {
+      font-family: var(--font-body);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--jp-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      text-align: left;
+      padding: 12px 16px;
+      border-bottom: 1px solid rgba(33, 33, 33, 0.08);
+    }
+    .type-table td {
+      padding: 20px 16px;
+      border-bottom: 1px solid rgba(33, 33, 33, 0.06);
+      vertical-align: middle;
+    }
+    .type-table tr:last-child td {
+      border-bottom: none;
+    }
+    .type-table tr:hover td {
+      background-color: rgba(255, 26, 144, 0.03);
+    }
+    .type-name {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--jp-muted);
+      white-space: nowrap;
+      width: 140px;
+    }
+    .type-spec {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--jp-muted);
+      text-align: right;
+      white-space: nowrap;
+      width: 120px;
+    }
+    .type-sample {
+      padding-left: 24px;
+    }
+    .spec-value {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--jp-dark);
+    }
+
+    /* Typography preview classes (exact styles from the reference) */
+    .tp-heading-1 {
+      font-family: var(--font-heading);
+      font-size: 96px;
+      line-height: 0.95;
+      color: var(--jp-dark);
+      text-transform: uppercase;
+      letter-spacing: 0.01em;
+    }
+    .tp-heading-2 {
+      font-family: var(--font-heading);
+      font-size: 64px;
+      line-height: 1;
+      color: var(--jp-dark);
+      text-transform: uppercase;
+      letter-spacing: 0.01em;
+    }
+    .tp-heading-3 {
+      font-family: var(--font-heading);
+      font-size: 40px;
+      line-height: 1.05;
+      color: var(--jp-dark);
+      text-transform: uppercase;
+    }
+    .tp-heading-4 {
+      font-family: var(--font-heading);
+      font-size: 28px;
+      line-height: 1.1;
+      color: var(--jp-dark);
+      text-transform: uppercase;
+    }
+    .tp-bold-l {
+      font-family: var(--font-body);
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.4;
+      color: var(--jp-dark);
+    }
+    .tp-bold-m {
+      font-family: var(--font-body);
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.5;
+      color: var(--jp-dark);
+      letter-spacing: 0.01em;
+    }
+    .tp-bold-s {
+      font-family: var(--font-body);
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.5;
+      color: var(--jp-dark);
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+    }
+    .tp-body-l {
+      font-family: var(--font-alt);
+      font-size: 18px;
+      line-height: 1.6;
+      color: var(--jp-dark);
+    }
+    .tp-body-m {
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--jp-dark);
+    }
+    .tp-body-s {
+      font-family: var(--font-body);
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--jp-dark);
+    }
+    .tp-mono {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--jp-dark);
+    }
+
+    /* ===== COLORS SECTION ===== */
+    .color-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 24px;
+    }
+    .color-card {
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--jp-white);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .color-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    }
+    .color-swatch {
+      height: 100px;
+      display: flex;
+      align-items: flex-end;
+      padding: 12px;
+    }
+    .color-swatch .hex {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.8);
+      background: rgba(0, 0, 0, 0.2);
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+    .color-card.dark .hex {
+      color: rgba(0, 0, 0, 0.6);
+      background: rgba(255, 255, 255, 0.6);
+    }
+    .color-info {
+      padding: 14px 16px;
+    }
+    .color-name {
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--jp-dark);
+    }
+    .color-var {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--jp-muted);
+      margin-top: 2px;
+    }
+
+    /* Gradient swatches */
+    .gradient-section {
+      margin-top: 48px;
+    }
+    .gradient-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 20px;
+    }
+    .gradient-swatch {
+      height: 80px;
+      border-radius: 12px;
+      display: flex;
+      align-items: flex-end;
+      padding: 12px;
+      position: relative;
+      overflow: hidden;
+    }
+    .gradient-swatch .label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: rgba(255, 255, 255, 0.8);
+      background: rgba(0, 0, 0, 0.15);
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+
+    /* ===== UI COMPONENTS ===== */
+    .component-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 32px;
+    }
+    .component-card {
+      background: var(--jp-white);
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    }
+    .component-label {
+      font-family: var(--font-body);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--jp-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      margin-bottom: 16px;
+    }
+    .component-demo {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .component-demo.row {
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: var(--font-body);
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      outline: none;
+      padding: 12px 28px;
+      border-radius: 999px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+    }
+    .btn-primary {
+      color: var(--jp-white);
+      background: var(--jp-pink);
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(255, 26, 144, 0.3);
+    }
+    .btn-primary:active {
+      transform: translateY(0);
+    }
+    .btn-primary:focus-visible {
+      outline: 2px solid var(--jp-pink);
+      outline-offset: 2px;
+    }
+    .btn-primary:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+
+    .btn-secondary {
+      color: var(--jp-pink);
+      background: transparent;
+      border: 1px solid var(--jp-pink);
+    }
+    .btn-secondary:hover {
+      background: rgba(255, 26, 144, 0.06);
+      transform: translateY(-2px);
+    }
+    .btn-secondary:active {
+      transform: translateY(0);
+    }
+    .btn-secondary:focus-visible {
+      outline: 2px solid var(--jp-pink);
+      outline-offset: 2px;
+    }
+    .btn-secondary:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-ghost {
+      color: var(--jp-dark);
+      background: transparent;
+      padding: 8px 16px;
+    }
+    .btn-ghost:hover {
+      background: rgba(33, 33, 33, 0.04);
+    }
+
+    .btn-orange {
+      color: var(--jp-white);
+      background: var(--jp-orange);
+    }
+    .btn-orange:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(255, 116, 1, 0.3);
+    }
+
+    .btn-dark {
+      color: var(--jp-white);
+      background: var(--jp-dark);
+    }
+    .btn-dark:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(33, 33, 33, 0.2);
+    }
+
+    /* State badges */
+    .state-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .state-badge {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      font-weight: 500;
+      color: var(--jp-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 2px 8px;
+      border-radius: 4px;
+      background: rgba(33, 33, 33, 0.04);
+    }
+
+    /* Links */
+    .text-link {
+      font-family: var(--font-body);
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--jp-pink);
+      text-decoration: none;
+      transition: color 0.2s ease;
+      cursor: pointer;
+    }
+    .text-link:hover {
+      color: var(--jp-orange);
+      text-decoration: underline;
+    }
+    .text-link:active {
+      color: var(--jp-dark);
+    }
+
+    /* Nav items (inline style) */
+    .nav-link-demo {
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--jp-dark);
+      text-decoration: none;
+      letter-spacing: 0.02em;
+      padding: 4px 0;
+      transition: color 0.2s ease;
+      cursor: pointer;
+    }
+    .nav-link-demo:hover {
+      color: var(--jp-pink);
+    }
+
+    /* ===== LAYOUT PATTERNS ===== */
+    .layout-grid {
+      display: grid;
+      gap: 32px;
+    }
+    .layout-pattern {
+      background: var(--jp-white);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    }
+    .layout-preview {
+      padding: 32px;
+      background: rgba(245, 243, 232, 0.4);
+      border-bottom: 1px solid rgba(33, 33, 33, 0.06);
+    }
+    .layout-info {
+      padding: 20px 24px;
+    }
+    .layout-name {
+      font-family: var(--font-body);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--jp-dark);
+    }
+    .layout-desc {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--jp-muted);
+      margin-top: 4px;
+    }
+
+    /* Demo layout blocks */
+    .demo-hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 16px;
+      padding: 40px 20px;
+      background: var(--jp-cream);
+      border-radius: 8px;
+    }
+    .demo-hero .bar {
+      width: 60px;
+      height: 4px;
+      background: var(--jp-pink);
+      border-radius: 2px;
+    }
+    .demo-hero .title-block {
+      width: 200px;
+      height: 24px;
+      background: var(--jp-dark);
+      border-radius: 4px;
+    }
+    .demo-hero .sub-block {
+      width: 140px;
+      height: 12px;
+      background: var(--jp-muted);
+      border-radius: 4px;
+      opacity: 0.4;
+    }
+    .demo-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    .demo-grid .cell {
+      height: 60px;
+      background: var(--jp-cream);
+      border-radius: 8px;
+      border: 1px dashed rgba(255, 26, 144, 0.2);
+    }
+    .demo-split {
+      display: flex;
+      gap: 16px;
+    }
+    .demo-split .side {
+      flex: 1;
+      height: 80px;
+      background: var(--jp-cream);
+      border-radius: 8px;
+      border: 1px dashed rgba(255, 26, 144, 0.2);
+    }
+    .demo-split .main {
+      flex: 2;
+      height: 80px;
+      background: var(--jp-cream);
+      border-radius: 8px;
+      border: 1px dashed var(--jp-pink);
+    }
+
+    /* ===== ICONS ===== */
+    .icons-section {
+      margin-top: 48px;
+    }
+    .icon-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 24px;
+    }
+    .icon-card {
+      background: var(--jp-white);
+      border-radius: 12px;
+      padding: 24px;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .icon-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    }
+    .icon-card svg {
+      width: 32px;
+      height: 32px;
+      display: block;
+      margin: 0 auto 12px;
+    }
+    .icon-card .icon-label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--jp-muted);
+    }
+    .icon-card .icon-id {
+      font-family: var(--font-body);
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--jp-dark);
+      margin-top: 2px;
+    }
+    .icon-size-row {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+      padding: 16px;
+      background: var(--jp-white);
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    }
+    .icon-size-row .icon-variant {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+    .icon-size-row .icon-variant svg {
+      fill: var(--jp-dark);
+    }
+    .icon-size-row .size-label {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      color: var(--jp-muted);
+    }
+    .icon-size-row .icon-variant.pink svg {
+      fill: var(--jp-pink);
+    }
+    .icon-size-row .icon-variant.cream svg {
+      fill: var(--jp-cream);
+    }
+    .icon-size-row .icon-variant.dark svg {
+      fill: var(--jp-dark);
+    }
+
+    /* ===== MOTION GALLERY ===== */
+    .motion-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 24px;
+    }
+    .motion-card {
+      background: var(--jp-white);
+      border-radius: 12px;
+      padding: 24px;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+      cursor: pointer;
+    }
+    .motion-card .icon {
+      width: 40px;
+      height: 40px;
+      background: var(--jp-pink);
+      border-radius: 8px;
+      margin: 0 auto 12px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .motion-card:hover .icon-lift {
+      transform: translateY(-6px);
+      box-shadow: 0 8px 20px rgba(255, 26, 144, 0.25);
+    }
+    .motion-card:hover .icon-glow {
+      box-shadow: 0 0 20px rgba(255, 26, 144, 0.4);
+    }
+    .motion-card:hover .icon-rotate {
+      transform: rotate(180deg);
+    }
+    .motion-card:hover .icon-scale {
+      transform: scale(1.15);
+    }
+    .motion-name {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--jp-muted);
+      margin-top: 8px;
+    }
+
+    /* Loading spinner (from original) */
+    @keyframes __framer-loading-spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    .loading-spinner {
+      width: 24px;
+      height: 24px;
+      border: 2px solid rgba(255, 26, 144, 0.15);
+      border-top-color: var(--jp-pink);
+      border-radius: 50%;
+      animation: __framer-loading-spin 0.8s linear infinite;
+    }
+    .spinner-demo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 16px;
+      background: var(--jp-white);
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    }
+    .spinner-demo .spinner-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--jp-muted);
+    }
+
+    /* Fade transition (from original) */
+    .fade-transition-demo {
+      transition: opacity 0.4s ease-out;
+    }
+
+    /* Entrance animations */
+    .animate-fade-in {
+      opacity: 0;
+      animation: fadeIn 0.6s ease-out forwards;
+    }
+    .animate-fade-in-up {
+      opacity: 0;
+      animation: fadeInUp 0.6s ease-out forwards;
+    }
+    .animate-slide-in {
+      opacity: 0;
+      animation: slideIn 0.5s ease-out forwards;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateX(-20px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    .animation-demo-group {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-top: 24px;
+    }
+    .anim-demo-box {
+      width: 80px;
+      height: 80px;
+      background: var(--jp-pink);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 9px;
+      color: white;
+      text-align: center;
+      padding: 8px;
+    }
+
+    /* ===== COPY TO CLIPBOARD ===== */
+    .copy-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-family: var(--font-mono);
+      font-size: 9px;
+      font-weight: 500;
+      color: var(--jp-muted);
+      background: rgba(33, 33, 33, 0.04);
+      border: 1px solid rgba(33, 33, 33, 0.08);
+      border-radius: 4px;
+      padding: 3px 8px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+      line-height: 1;
+      user-select: none;
+    }
+    .copy-btn:hover {
+      color: var(--jp-pink);
+      border-color: var(--jp-pink);
+      background: rgba(255, 26, 144, 0.06);
+    }
+    .copy-btn:active {
+      transform: scale(0.95);
+    }
+    .copy-btn.copied {
+      color: #008a2e;
+      border-color: #008a2e;
+      background: rgba(0, 138, 46, 0.06);
+    }
+    .copy-btn svg {
+      width: 10px;
+      height: 10px;
+      flex-shrink: 0;
+    }
+
+    /* Copy target — elements that show a copy button on hover */
+    .copy-target {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .copy-target .copy-btn {
+      opacity: 0;
+      transition: opacity 0.15s ease;
+    }
+    .copy-target:hover .copy-btn {
+      opacity: 1;
+    }
+    @media (hover: none) {
+      .copy-target .copy-btn {
+        opacity: 1;
+      }
+    }
+    .copy-target .copy-btn.always-visible {
+      opacity: 1;
+    }
+
+    /* Copy toast notification */
+    .copy-toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 500;
+      color: #fff;
+      background: var(--jp-dark);
+      padding: 10px 20px;
+      border-radius: 8px;
+      z-index: 9999;
+      opacity: 0;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      pointer-events: none;
+      white-space: nowrap;
+      max-width: 90vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .copy-toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+    .copy-toast .toast-icon {
+      display: inline-block;
+      margin-right: 8px;
+    }
+
+    /* Inline code block for copy */
+    .code-block {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--jp-dark);
+      background: rgba(33, 33, 33, 0.04);
+      padding: 4px 12px;
+      border-radius: 4px;
+      border: 1px solid rgba(33, 33, 33, 0.06);
+    }
+
+    /* Spec copy row */
+    .spec-copy-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .spec-copy-row .copy-btn {
+      font-size: 10px;
+      padding: 2px 6px;
+    }
+
+    /* Inline code element styling */
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.9em;
+      background: rgba(33, 33, 33, 0.06);
+      padding: 1px 6px;
+      border-radius: 3px;
+    }
+
+    /* Copy-button group for color cards */
+    .color-actions {
+      display: flex;
+      gap: 4px;
+      margin-top: 8px;
+      flex-wrap: wrap;
+    }
+    .color-actions .copy-btn {
+      font-size: 10px;
+      padding: 2px 8px;
+    }
+
+    @keyframes toastIn {
+      0% { opacity: 0; transform: translateX(-50%) translateY(16px) scale(0.96); }
+      100% { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }
+    }
+    .copy-toast.show {
+      animation: toastIn 0.25s ease forwards;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 767px) {
+      .hero-title { font-size: 48px; }
+      .section-title { font-size: 32px; }
+      .tp-heading-1 { font-size: 48px; }
+      .tp-heading-2 { font-size: 36px; }
+      .tp-heading-3 { font-size: 28px; }
+      .type-table th, .type-table td { display: block; padding: 12px 16px; }
+      .type-table td.type-sample { padding-left: 16px; }
+      .type-spec { text-align: left; }
+      .ds-nav-links { display: none; }
+      .color-grid { grid-template-columns: repeat(2, 1fr); }
+      .demo-grid { grid-template-columns: repeat(2, 1fr); }
+      .demo-split { flex-direction: column; }
+    }
+    @media (min-width: 768px) and (max-width: 1199px) {
+      .hero-title { font-size: 72px; }
+      .tp-heading-1 { font-size: 72px; }
+    }
+
+    /* ===== SECTION ID SPACING ===== */
+    section[id] {
+      scroll-margin-top: 100px;
+    }
+
+    /* ===== FOOTER ===== */
+    .ds-footer {
+      padding: 40px 0;
+      text-align: center;
+      border-top: 1px solid rgba(33, 33, 33, 0.06);
+    }
+    .ds-footer p {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--jp-muted);
+    }
+
+    /* ===== STICKY SECTION INDEX ===== */
+    .section-index {
+      position: sticky;
+      top: var(--nav-height);
+      background: var(--jp-cream);
+      z-index: 100;
+      padding: 16px 0;
+      border-bottom: 1px solid rgba(33, 33, 33, 0.06);
+    }
+    .section-index .container {
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .section-index a {
+      font-family: var(--font-body);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--jp-muted);
+      text-decoration: none;
+      letter-spacing: 0.02em;
+      transition: color 0.2s ease;
+    }
+    .section-index a:hover {
+      color: var(--jp-pink);
+    }
+
+    /* SVG icon demo */
+    .icon-demo {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .icon-demo svg {
+      width: 24px;
+      height: 24px;
+      fill: none;
+      stroke: var(--jp-dark);
+      stroke-width: 1.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      transition: stroke 0.2s ease;
+    }
+    .icon-demo svg:hover {
+      stroke: var(--jp-pink);
+    }
+    .icon-demo .icon-sm svg { width: 16px; height: 16px; }
+    .icon-demo .icon-lg svg { width: 32px; height: 32px; }
+
+    /* Divider */
+    .divider-demo {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .divider {
+      border: none;
+      height: 1px;
+      background: rgba(33, 33, 33, 0.08);
+    }
+    .divider.dashed {
+      border-top: 2px dashed var(--jp-pink);
+      background: none;
+      height: 0;
+    }
+    .divider.dotted {
+      border-top: 1px dotted rgba(33, 33, 33, 0.2);
+      background: none;
+      height: 0;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== TOP NAVIGATION ===== -->
+  <nav class="ds-nav">
+    <div class="container">
+      <a href="#" class="ds-nav-logo">
+        Just Phil
+        <span>Design System</span>
+      </a>
+      <ul class="ds-nav-links">
+        <li><a href="#hero">Home</a></li>
+        <li><a href="#typography">Typography</a></li>
+        <li><a href="#icons">Icons</a></li>
+        <li><a href="#colors">Colors</a></li>
+        <li><a href="#components">Components</a></li>
+        <li><a href="#layout">Layout</a></li>
+        <li><a href="#motion">Motion</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ===== SECTION INDEX ===== -->
+  <div class="section-index">
+    <div class="container">
+      <a href="#hero">Hero</a>
+              <a href="#typography">Typography</a>
+        <a href="#icons">Icons</a>
+      <a href="#colors">Colors &amp; Surfaces</a>
+      <a href="#components">UI Components</a>
+      <a href="#layout">Layout &amp; Spacing</a>
+      <a href="#motion">Motion &amp; Interaction</a>
+    </div>
+  </div>
+
+  <!-- ===== SECTION 0: HERO ===== -->
+  <section id="hero" class="hero-section">
+    <div class="container">
+      <div class="hero-badge">Design System v1.0</div>
+      <h1 class="hero-title">
+        Just Phil<br>
+        <span class="highlight">Pattern Library</span>
+      </h1>
+      <p class="hero-subtitle">
+        A living design system and component library documenting the visual language, components, and interaction patterns of the Just Phil brand.
+      </p>
+      <a href="#typography" class="hero-cta">
+        Explore the System
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M1 7h12M7 1l6 6-6 6"/>
+        </svg>
+      </a>
+    </div>
+  </section>
+
+  <!-- ===== SECTION 1: TYPOGRAPHY ===== -->
+  <section id="typography" class="section">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-label">Section 01</div>
+        <h2 class="section-title">Typography</h2>
+        <p class="section-subtitle">
+          The Just Phil brand uses a bold, condensed display face for headings paired with clean, readable body type. Fonts: Anton (display), Inter + Manrope (body), JetBrains Mono (code).
+        </p>
+      </div>
+
+      <table class="type-table">
+        <thead>
+          <tr>
+            <th>Style</th>
+            <th>Sample</th>
+            <th>Spec</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="type-name">Heading 1</td>
+            <td class="type-sample"><span class="tp-heading-1">Just Phil</span></td>
+            <td class="type-spec">96px / 0.95 <button class="copy-btn" data-copy=".tp-heading-1 { font-family: 'Anton', sans-serif; font-size: 96px; line-height: 0.95; color: #212121; text-transform: uppercase; letter-spacing: 0.01em; }"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>CSS</button></td>
+          </tr>
+          <tr>
+            <td class="type-name">Heading 2</td>
+            <td class="type-sample"><span class="tp-heading-2">Ride the Route</span></td>
+            <td class="type-spec">64px / 1 <button class="copy-btn" data-copy=".tp-heading-2 { font-family: 'Anton', sans-serif; font-size: 64px; line-height: 1; color: #212121; text-transform: uppercase; letter-spacing: 0.01em; }"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>CSS</button></td>
+          </tr>
+          <tr>
+            <td class="type-name">Heading 3</td>
+            <td class="type-sample"><span class="tp-heading-3">Unsupported Journey</span></td>
+            <td class="type-spec">40px / 1.05 <button class="copy-btn" data-copy=".tp-heading-3 { font-family: 'Anton', sans-serif; font-size: 40px; line-height: 1.05; color: #212121; text-transform: uppercase; }"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>CSS</button></td>
+          </tr>
+          <tr>
+            <td class="type-name">Heading 4</td>
+            <td class="type-sample"><span class="tp-heading-4">Alzheimer's Research</span></td>
+            <td class="type-spec">28px / 1.1 <button class="copy-btn" data-copy=".tp-heading-4 { font-family: 'Anton', sans-serif; font-size: 28px; line-height: 1.1; color: #212121; text-transform: uppercase; }"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>CSS</button></td>
+          </tr>
+          <tr>
+            <td class="type-name">Bold L</td>
+            <td class="type-sample"><span class="tp-bold-l">Raising funds and awareness for Alzheimer's Research UK.</span></td>
+            <td class="type-spec">18px / 1.4 <button class="copy-btn" data-copy=".tp-bold-l { font-family: 'Inter', system-ui, sans-serif; font-size: 18px; font-weight: 700; line-height: 1.4; color: #212121; }"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>CSS</button></td>
+          </tr>
+          <tr>
+            <td class="type-name">Bold M</td>
+            <td class="type-sample"><span class="tp-bold-m">Donate to support the cause</span></td>
+            <td class="type-spec">14px / 1.5 <button class="copy-btn" data-copy=".tp-bold-m { font-family: 'Inter', system-ui, sans-serif; font-size: 14px; font-weight: 700; line-height: 1.5; color: #212121; letter-spacing: 0.01em; }"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>CSS</button></td>
+          </tr>
+          <tr>
+            <td class="type-name">Bold S / Label</td>
+            <td class="type-sample"><span class="tp-bold-s">Menu • Route • Tracker</span></td>
+            <td class="type-spec">12px / 1.5 <button class="copy-btn" data-copy=".tp-bold-s { font-family: 'Inter', system-ui, sans-serif; font-size: 12px; font-weight: 700; line-height: 1.5; color: #212121; letter-spacing: 0.02em; text-transform: uppercase; }"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>CSS</button></td>
+          </tr>
+          <tr>
+            <td class="type-name">Body L</td>
+            <td class="type-sample"><span class="tp-body-l">Following Phil Shackleton as he rides the 2026 Tour de France route solo and unsupported, covering over 3,500 km across the most iconic climbs in cycling.</span></td>
+            <td class="type-spec">18px / 1.6 <button class="copy-btn" data-copy=".tp-body-l { font-family: 'Manrope', sans-serif; font-size: 18px; line-height: 1.6; color: #212121; }"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>CSS</button></td>
+          </tr>
+          <tr>
+            <td class="type-name">Body M</td>
+            <td class="type-sample"><span class="tp-body-m">Every donation, big or small, makes a real difference in the fight against Alzheimer's. Join us in supporting vital research.</span></td>
+            <td class="type-spec">16px / 1.6 <button class="copy-btn" data-copy=".tp-body-m { font-family: 'Inter', system-ui, sans-serif; font-size: 16px; line-height: 1.6; color: #212121; }"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>CSS</button></td>
+          </tr>
+          <tr>
+            <td class="type-name">Body S</td>
+            <td class="type-sample"><span class="tp-body-s">© 2026 Just Phil. All rights reserved. Built with purpose.</span></td>
+            <td class="type-spec">13px / 1.6 <button class="copy-btn" data-copy=".tp-body-s { font-family: 'Inter', system-ui, sans-serif; font-size: 13px; line-height: 1.6; color: #212121; }"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>CSS</button></td>
+          </tr>
+          <tr>
+            <td class="type-name">Monospace</td>
+            <td class="type-sample"><span class="tp-mono">const mission = 'Alzheimer\'s Research UK';</span></td>
+            <td class="type-spec">13px / 1.6 <button class="copy-btn" data-copy=".tp-mono { font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 1.6; color: #212121; }"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>CSS</button></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ===== SECTION 2: COLORS & SURFACES ===== -->
+  <section id="colors" class="section">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-label">Section 02</div>
+        <h2 class="section-title">Colors &amp; Surfaces</h2>
+        <p class="section-subtitle">
+          A restrained palette built around a warm cream backdrop, high-contrast dark text, and a vibrant pink accent. Orange serves as a secondary accent.
+        </p>
+      </div>
+
+      <div class="color-grid">
+        <div class="color-card">
+          <div class="color-swatch" style="background: #f5f3e8;">
+            <span class="hex" style="color: rgba(0,0,0,0.6); background: rgba(255,255,255,0.6);">#f5f3e8</span>
+          </div>
+          <div class="color-info">
+            <div class="color-name">Cream</div>
+            <div class="color-var"><span class="copy-target">--jp-cream <button class="copy-btn" data-copy="--jp-cream"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy</button></span></div>
+            <div class="color-actions">
+              <button class="copy-btn" data-copy="#f5f3e8"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Hex</button>
+              <button class="copy-btn" data-copy="background: #f5f3e8;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>CSS</button>
+            </div>
+          </div>
+        </div>
+        <div class="color-card">
+          <div class="color-swatch" style="background: #212121;">
+            <span class="hex">#212121</span>
+          </div>
+          <div class="color-info">
+            <div class="color-name">Dark Gray</div>
+            <div class="color-var"><span class="copy-target">--jp-dark <button class="copy-btn" data-copy="--jp-dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy</button></span></div>
+            <div class="color-actions">
+              <button class="copy-btn" data-copy="#212121"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Hex</button>
+              <button class="copy-btn" data-copy="background: #212121;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>CSS</button>
+            </div>
+          </div>
+        </div>
+        <div class="color-card">
+          <div class="color-swatch" style="background: #1b1b1b;">
+            <span class="hex">#1b1b1b</span>
+          </div>
+          <div class="color-info">
+            <div class="color-name">Black</div>
+            <div class="color-var"><span class="copy-target">--jp-black <button class="copy-btn" data-copy="--jp-black"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy</button></span></div>
+            <div class="color-actions">
+              <button class="copy-btn" data-copy="#1b1b1b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Hex</button>
+              <button class="copy-btn" data-copy="background: #1b1b1b;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>CSS</button>
+            </div>
+          </div>
+        </div>
+        <div class="color-card">
+          <div class="color-swatch" style="background: #ff1a90;">
+            <span class="hex">#ff1a90</span>
+          </div>
+          <div class="color-info">
+            <div class="color-name">Pink</div>
+            <div class="color-var"><span class="copy-target">--jp-pink <button class="copy-btn" data-copy="--jp-pink"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy</button></span></div>
+            <div class="color-actions">
+              <button class="copy-btn" data-copy="#ff1a90"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Hex</button>
+              <button class="copy-btn" data-copy="color: #ff1a90;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>CSS</button>
+            </div>
+          </div>
+        </div>
+        <div class="color-card">
+          <div class="color-swatch" style="background: #ff7401;">
+            <span class="hex">#ff7401</span>
+          </div>
+          <div class="color-info">
+            <div class="color-name">Orange</div>
+            <div class="color-var"><span class="copy-target">--jp-orange <button class="copy-btn" data-copy="--jp-orange"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy</button></span></div>
+            <div class="color-actions">
+              <button class="copy-btn" data-copy="#ff7401"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Hex</button>
+              <button class="copy-btn" data-copy="background: #ff7401;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>CSS</button>
+            </div>
+          </div>
+        </div>
+        <div class="color-card">
+          <div class="color-swatch" style="background: #a1a1a1;">
+            <span class="hex" style="color: rgba(0,0,0,0.6); background: rgba(255,255,255,0.6);">#a1a1a1</span>
+          </div>
+          <div class="color-info">
+            <div class="color-name">Muted Gray</div>
+            <div class="color-var"><span class="copy-target">--jp-muted <button class="copy-btn" data-copy="--jp-muted"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy</button></span></div>
+            <div class="color-actions">
+              <button class="copy-btn" data-copy="#a1a1a1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Hex</button>
+              <button class="copy-btn" data-copy="color: #a1a1a1;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>CSS</button>
+            </div>
+          </div>
+        </div>
+        <div class="color-card">
+          <div class="color-swatch" style="background: #ffffff;">
+            <span class="hex" style="color: rgba(0,0,0,0.6); background: rgba(255,255,255,0.6);">#ffffff</span>
+          </div>
+          <div class="color-info">
+            <div class="color-name">White</div>
+            <div class="color-var"><span class="copy-target">--jp-white <button class="copy-btn" data-copy="--jp-white"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy</button></span></div>
+            <div class="color-actions">
+              <button class="copy-btn" data-copy="#ffffff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Hex</button>
+              <button class="copy-btn" data-copy="background: #ffffff;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>CSS</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Surfaces -->
+      <div style="margin-top: 48px;">
+        <h3 style="font-family: var(--font-heading); font-size: 24px; line-height: 1.1; color: var(--jp-dark); text-transform: uppercase; margin-bottom: 20px;">Surfaces</h3>
+        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 20px;">
+          <div style="background: #f5f3e8; border-radius: 12px; padding: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.04);">
+            <div style="font-family: var(--font-mono); font-size: 10px; color: var(--jp-muted); margin-bottom: 4px;">PAGE</div>
+            <div style="font-family: var(--font-body); font-size: 13px; font-weight: 500; color: var(--jp-dark);">#f5f3e8 <button class="copy-btn" data-copy="background: #f5f3e8;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy</button></div>
+          </div>
+          <div style="background: #ffffff; border-radius: 12px; padding: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.04);">
+            <div style="font-family: var(--font-mono); font-size: 10px; color: var(--jp-muted); margin-bottom: 4px;">CARD</div>
+            <div style="font-family: var(--font-body); font-size: 13px; font-weight: 500; color: var(--jp-dark);">#ffffff <button class="copy-btn" data-copy="background: #ffffff;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy</button></div>
+          </div>
+          <div style="background: rgba(255, 26, 144, 0.04); border-radius: 12px; padding: 20px; border: 1px solid rgba(255, 26, 144, 0.15);">
+            <div style="font-family: var(--font-mono); font-size: 10px; color: var(--jp-pink); margin-bottom: 4px;">HIGHLIGHT</div>
+            <div style="font-family: var(--font-body); font-size: 13px; font-weight: 500; color: var(--jp-dark);">Pink tint 4% <button class="copy-btn" data-copy="background: rgba(255, 26, 144, 0.04); border: 1px solid rgba(255, 26, 144, 0.15);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy</button></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dividers -->
+      <div style="margin-top: 48px;">
+        <h3 style="font-family: var(--font-heading); font-size: 24px; line-height: 1.1; color: var(--jp-dark); text-transform: uppercase; margin-bottom: 20px;">Dividers &amp; Borders</h3>
+        <div class="divider-demo">
+          <div>
+            <div style="font-family: var(--font-mono); font-size: 10px; color: var(--jp-muted); margin-bottom: 8px;">Solid (1px, 8% black) <button class="copy-btn" data-copy="border: none; height: 1px; background: rgba(33, 33, 33, 0.08);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy CSS</button></div>
+            <hr class="divider">
+          </div>
+          <div>
+            <div style="font-family: var(--font-mono); font-size: 10px; color: var(--jp-muted); margin-bottom: 8px;">Dashed (2px, pink accent) <button class="copy-btn" data-copy="border-top: 2px dashed #ff1a90;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy CSS</button></div>
+            <hr class="divider dashed">
+          </div>
+          <div>
+            <div style="font-family: var(--font-mono); font-size: 10px; color: var(--jp-muted); margin-bottom: 8px;">Dotted (1px, 20% black) <button class="copy-btn" data-copy="border-top: 1px dotted rgba(33, 33, 33, 0.2);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy CSS</button></div>
+            <hr class="divider dotted">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SECTION 3: UI COMPONENTS ===== -->
+  <section id="components" class="section">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-label">Section 03</div>
+        <h2 class="section-title">UI Components</h2>
+        <p class="section-subtitle">
+          Button styles, navigation patterns, and interactive elements used across the Just Phil brand.
+        </p>
+      </div>
+
+      <div class="component-grid">
+        <!-- Primary Button -->
+        <div class="component-card">
+          <div class="component-label">Primary Button <button class="copy-btn" data-copy=".btn-primary { color: #ffffff; background: #ff1a90; border-radius: 999px; padding: 12px 28px; font-size: 14px; font-weight: 600; transition: transform 0.2s ease, box-shadow 0.2s ease; } .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(255, 26, 144, 0.3); }"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy CSS</button></div>
+          <div class="component-demo">
+            <div class="state-row">
+              <a class="btn btn-primary" href="#">Donate Now</a>
+              <span class="state-badge">default</span>
+            </div>
+            <div class="state-row">
+              <a class="btn btn-primary" href="#" style="transform: translateY(-2px); box-shadow: 0 8px 24px rgba(255,26,144,0.3);">Donate Now</a>
+              <span class="state-badge">hover</span>
+            </div>
+            <div class="state-row">
+              <a class="btn btn-primary" href="#" style="transform: translateY(0);">Donate Now</a>
+              <span class="state-badge">active</span>
+            </div>
+            <div class="state-row">
+              <a class="btn btn-primary" href="#" style="outline: 2px solid #ff1a90; outline-offset: 2px;">Donate Now</a>
+              <span class="state-badge">focus</span>
+            </div>
+            <div class="state-row">
+              <button class="btn btn-primary" disabled>Donate Now</button>
+              <span class="state-badge">disabled</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Secondary Button -->
+        <div class="component-card">
+          <div class="component-label">Secondary Button <button class="copy-btn" data-copy=".btn-secondary { color: #ff1a90; background: transparent; border: 1px solid #ff1a90; border-radius: 999px; padding: 12px 28px; font-size: 14px; font-weight: 600; transition: transform 0.2s ease, box-shadow 0.2s ease; } .btn-secondary:hover { background: rgba(255, 26, 144, 0.06); transform: translateY(-2px); }"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy CSS</button></div>
+          <div class="component-demo">
+            <div class="state-row">
+              <a class="btn btn-secondary" href="#">Learn More</a>
+              <span class="state-badge">default</span>
+            </div>
+            <div class="state-row">
+              <a class="btn btn-secondary" href="#" style="transform: translateY(-2px); background: rgba(255,26,144,0.06);">Learn More</a>
+              <span class="state-badge">hover</span>
+            </div>
+            <div class="state-row">
+              <a class="btn btn-secondary" href="#" style="transform: translateY(0);">Learn More</a>
+              <span class="state-badge">active</span>
+            </div>
+            <div class="state-row">
+              <a class="btn btn-secondary" href="#" style="outline: 2px solid #ff1a90; outline-offset: 2px;">Learn More</a>
+              <span class="state-badge">focus</span>
+            </div>
+            <div class="state-row">
+              <button class="btn btn-secondary" disabled>Learn More</button>
+              <span class="state-badge">disabled</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Button Variants -->
+        <div class="component-card">
+          <div class="component-label">Button Variants <button class="copy-btn" data-copy=".btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-family: 'Inter', system-ui, sans-serif; font-size: 14px; font-weight: 600; padding: 12px 28px; border-radius: 999px; transition: transform 0.2s ease, box-shadow 0.2s ease; }"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy .btn</button></div>
+          <div class="component-demo">
+            <a class="btn btn-primary" href="#">Primary Pink</a>
+            <a class="btn btn-orange" href="#">Alert Orange</a>
+            <a class="btn btn-dark" href="#">Dark Solid</a>
+            <a class="btn btn-secondary" href="#">Outline Pink</a>
+            <a class="btn btn-ghost" href="#">Ghost</a>
+          </div>
+        </div>
+
+        <!-- Text Links -->
+        <div class="component-card">
+          <div class="component-label">Text Links <button class="copy-btn" data-copy=".text-link { font-family: 'Inter', system-ui, sans-serif; font-size: 14px; font-weight: 500; color: #ff1a90; text-decoration: none; transition: color 0.2s ease; } .text-link:hover { color: #ff7401; text-decoration: underline; } .text-link:active { color: #212121; }"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy CSS</button></div>
+          <div class="component-demo">
+            <div class="state-row">
+              <a class="text-link" href="#">Follow the Journey</a>
+              <span class="state-badge">default</span>
+            </div>
+            <div class="state-row">
+              <a class="text-link" href="#" style="color: #ff7401; text-decoration: underline;">Follow the Journey</a>
+              <span class="state-badge">hover</span>
+            </div>
+            <div class="state-row">
+              <a class="text-link" href="#" style="color: #212121;">Follow the Journey</a>
+              <span class="state-badge">active</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Navigation Links -->
+        <div class="component-card">
+          <div class="component-label">Navigation Links <button class="copy-btn" data-copy=".nav-link-demo { font-family: 'Inter', system-ui, sans-serif; font-size: 13px; font-weight: 500; color: #212121; text-decoration: none; letter-spacing: 0.02em; transition: color 0.2s ease; } .nav-link-demo:hover { color: #ff1a90; }"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy CSS</button></div>
+          <div class="component-demo">
+            <div class="state-row">
+              <a class="nav-link-demo" href="#">Route</a>
+              <span class="state-badge">default</span>
+            </div>
+            <div class="state-row">
+              <a class="nav-link-demo" href="#" style="color: #ff1a90;">Route</a>
+              <span class="state-badge">hover</span>
+            </div>
+            <div class="state-row">
+              <a class="nav-link-demo" href="#" style="color: #ff1a90;">Route</a>
+              <span class="state-badge">active</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Nav Bar Pattern -->
+        <div class="component-card">
+          <div class="component-label">Navigation Bar Pattern <button class="copy-btn" data-copy="border-bottom: 2px dashed #ff1a90;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy CSS</button></div>
+          <div style="font-family: var(--font-heading); font-size: 20px; color: var(--jp-dark); text-transform: uppercase; margin-bottom: 8px;">Just Phil</div>
+          <div style="border-bottom: 2px dashed #ff1a90; margin-bottom: 8px;"></div>
+          <div style="display: flex; gap: 16px; flex-wrap: wrap;">
+            <span style="font-family: var(--font-body); font-size: 13px; font-weight: 500; color: var(--jp-dark);">Route</span>
+            <span style="font-family: var(--font-body); font-size: 13px; font-weight: 500; color: var(--jp-dark);">Live Tracker</span>
+            <span style="font-family: var(--font-body); font-size: 13px; font-weight: 500; color: var(--jp-pink);">Sponsorship</span>
+            <span style="font-family: var(--font-body); font-size: 13px; font-weight: 500; color: var(--jp-dark);">Contact</span>
+            <span style="font-family: var(--font-body); font-size: 13px; font-weight: 500; color: var(--jp-dark);">Diary</span>
+          </div>
+          <div style="margin-top: 12px; font-family: var(--font-mono); font-size: 10px; color: var(--jp-muted);">
+            Dashed pink bottom border, 20px gap between items
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SECTION 4: LAYOUT & SPACING ===== -->
+  <section id="layout" class="section">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-label">Section 04</div>
+        <h2 class="section-title">Layout &amp; Spacing</h2>
+        <p class="section-subtitle">
+          Centered max-width container (1200px), flexbox-based layouts, and consistent section padding (80px).
+        </p>
+      </div>
+
+      <div class="layout-grid">
+        <!-- Hero Layout -->
+        <div class="layout-pattern">
+          <div class="layout-preview">
+            <div class="demo-hero">
+              <div class="bar"></div>
+              <div class="title-block"></div>
+              <div class="sub-block"></div>
+            </div>
+          </div>
+          <div class="layout-info">
+            <div class="layout-name">Hero Layout <button class="copy-btn" data-copy=".hero-section .container { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 32px; }"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>CSS</button></div>
+            <div class="layout-desc">Centered column · flexbox · text-align: center · gap: 32px</div>
+          </div>
+        </div>
+
+        <!-- 3-Column Grid -->
+        <div class="layout-pattern">
+          <div class="layout-preview">
+            <div class="demo-grid">
+              <div class="cell"></div>
+              <div class="cell"></div>
+              <div class="cell"></div>
+            </div>
+          </div>
+          <div class="layout-info">
+            <div class="layout-name">Three-Column Grid <button class="copy-btn" data-copy=".demo-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>CSS</button></div>
+            <div class="layout-desc">display: grid · grid-template-columns: repeat(3, 1fr) · gap: 12px</div>
+          </div>
+        </div>
+
+        <!-- Split Layout -->
+        <div class="layout-pattern">
+          <div class="layout-preview">
+            <div class="demo-split">
+              <div class="side"></div>
+              <div class="main"></div>
+              <div class="side"></div>
+            </div>
+          </div>
+          <div class="layout-info">
+            <div class="layout-name">Split Content (1:2:1) <button class="copy-btn" data-copy=".demo-split { display: flex; gap: 16px; } .demo-split .side { flex: 1; } .demo-split .main { flex: 2; }"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>CSS</button></div>
+            <div class="layout-desc">display: flex · flex: 1 (side) · flex: 2 (main) · gap: 16px</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Spacing scale -->
+      <div style="margin-top: 48px;">
+        <h3 style="font-family: var(--font-heading); font-size: 24px; line-height: 1.1; color: var(--jp-dark); text-transform: uppercase; margin-bottom: 20px;">Spacing Scale <button class="copy-btn" data-copy=":root { --space-4: 4px; --space-8: 8px; --space-12: 12px; --space-16: 16px; --space-20: 20px; --space-24: 24px; --space-32: 32px; --space-48: 48px; --space-80: 80px; }"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy tokens</button></h3>
+        <div style="display: flex; flex-direction: column; gap: 8px;">
+          <div style="display: flex; align-items: center; gap: 16px;">
+            <span style="font-family: var(--font-mono); font-size: 11px; color: var(--jp-muted); width: 60px;">4px</span>
+            <div style="height: 4px; width: 80px; background: var(--jp-pink); border-radius: 2px;"></div>
+            <button class="copy-btn" data-copy="4px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
+          </div>
+          <div style="display: flex; align-items: center; gap: 16px;">
+            <span style="font-family: var(--font-mono); font-size: 11px; color: var(--jp-muted); width: 60px;">8px</span>
+            <div style="height: 8px; width: 80px; background: var(--jp-pink); border-radius: 2px;"></div>
+            <button class="copy-btn" data-copy="8px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
+          </div>
+          <div style="display: flex; align-items: center; gap: 16px;">
+            <span style="font-family: var(--font-mono); font-size: 11px; color: var(--jp-muted); width: 60px;">12px</span>
+            <div style="height: 12px; width: 80px; background: var(--jp-pink); border-radius: 2px;"></div>
+            <button class="copy-btn" data-copy="12px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
+          </div>
+          <div style="display: flex; align-items: center; gap: 16px;">
+            <span style="font-family: var(--font-mono); font-size: 11px; color: var(--jp-muted); width: 60px;">16px</span>
+            <div style="height: 16px; width: 80px; background: var(--jp-pink); border-radius: 2px;"></div>
+            <button class="copy-btn" data-copy="16px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
+          </div>
+          <div style="display: flex; align-items: center; gap: 16px;">
+            <span style="font-family: var(--font-mono); font-size: 11px; color: var(--jp-muted); width: 60px;">20px</span>
+            <div style="height: 20px; width: 80px; background: var(--jp-pink); border-radius: 2px;"></div>
+            <button class="copy-btn" data-copy="20px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
+          </div>
+          <div style="display: flex; align-items: center; gap: 16px;">
+            <span style="font-family: var(--font-mono); font-size: 11px; color: var(--jp-muted); width: 60px;">24px</span>
+            <div style="height: 24px; width: 80px; background: var(--jp-pink); border-radius: 2px;"></div>
+            <button class="copy-btn" data-copy="24px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
+          </div>
+          <div style="display: flex; align-items: center; gap: 16px;">
+            <span style="font-family: var(--font-mono); font-size: 11px; color: var(--jp-muted); width: 60px;">32px</span>
+            <div style="height: 32px; width: 80px; background: var(--jp-pink); border-radius: 2px;"></div>
+            <button class="copy-btn" data-copy="32px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
+          </div>
+          <div style="display: flex; align-items: center; gap: 16px;">
+            <span style="font-family: var(--font-mono); font-size: 11px; color: var(--jp-muted); width: 60px;">48px</span>
+            <div style="height: 48px; width: 80px; background: var(--jp-pink); border-radius: 2px;"></div>
+            <button class="copy-btn" data-copy="48px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
+          </div>
+          <div style="display: flex; align-items: center; gap: 16px;">
+            <span style="font-family: var(--font-mono); font-size: 11px; color: var(--jp-muted); width: 60px;">80px</span>
+            <div style="height: 80px; width: 80px; background: var(--jp-pink); border-radius: 2px;"></div>
+            <button class="copy-btn" data-copy="80px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SECTION 5: ICONS ===== -->
+  <section id="icons" class="section">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-label">Section 05</div>
+        <h2 class="section-title">Icons</h2>
+        <p class="section-subtitle">
+          Arrow icons used across the Just Phil brand. Rendered with the same SVG markup, showing size variants and color inheritance via fill.
+        </p>
+      </div>
+
+      <div class="icon-grid">
+        <div class="icon-card">
+          <svg viewBox="0 0 19.461 15.516" overflow="visible" fill="var(--jp-pink)">
+            <path d="M 11.606 15.516 L 19.461 7.757 L 11.606 0 L 9.896 1.688 L 14.833 6.564 L 0 6.564 L 0 8.95 L 14.833 8.95 L 9.894 13.826 L 11.604 15.515 Z"></path>
+          </svg>
+          <div class="icon-id">Arrow (Pink)</div>
+          <div class="icon-label">#svg-1555076056_367 <button class="copy-btn" data-copy="<svg viewBox=&quot;0 0 19.461 15.516&quot; overflow=&quot;visible&quot; fill=&quot;var(--jp-pink)&quot;><path d=&quot;M 11.606 15.516 L 19.461 7.757 L 11.606 0 L 9.896 1.688 L 14.833 6.564 L 0 6.564 L 0 8.95 L 14.833 8.95 L 9.894 13.826 L 11.604 15.515 Z&quot;></path></svg>"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button></div>
+        </div>
+        <div class="icon-card">
+          <svg viewBox="0 0 17.465 13.925" overflow="visible" fill="var(--jp-dark)">
+            <path d="M 10.416 13.925 L 17.465 6.961 L 10.416 0 L 8.881 1.515 L 13.312 5.891 L 0 5.891 L 0 8.032 L 13.312 8.032 L 8.879 12.408 L 10.414 13.924 Z"></path>
+          </svg>
+          <div class="icon-id">Arrow (Dark)</div>
+          <div class="icon-label">#svg-1868301765_369 <button class="copy-btn" data-copy="<svg viewBox=&quot;0 0 17.465 13.925&quot; overflow=&quot;visible&quot; fill=&quot;var(--jp-dark)&quot;><path d=&quot;M 10.416 13.925 L 17.465 6.961 L 10.416 0 L 8.881 1.515 L 13.312 5.891 L 0 5.891 L 0 8.032 L 13.312 8.032 L 8.879 12.408 L 10.414 13.924 Z&quot;></path></svg>"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button></div>
+        </div>
+        <div class="icon-card">
+          <svg viewBox="0 0 26.447 21.086" overflow="visible" fill="var(--jp-orange)">
+            <path d="M 15.772 21.086 L 26.447 10.542 L 15.772 0 L 13.448 2.294 L 20.158 8.92 L 0 8.92 L 0 12.163 L 20.158 12.163 L 13.446 18.789 L 15.77 21.084 Z"></path>
+          </svg>
+          <div class="icon-id">Arrow Large (Orange)</div>
+          <div class="icon-label">#svg1937604869_411 <button class="copy-btn" data-copy="<svg viewBox=&quot;0 0 26.447 21.086&quot; overflow=&quot;visible&quot; fill=&quot;var(--jp-orange)&quot;><path d=&quot;M 15.772 21.086 L 26.447 10.542 L 15.772 0 L 13.448 2.294 L 20.158 8.92 L 0 8.92 L 0 12.163 L 20.158 12.163 L 13.446 18.789 L 15.77 21.084 Z&quot;></path></svg>"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button></div>
+        </div>
+        <div class="icon-card">
+          <svg viewBox="0 0 82 53" fill="var(--jp-pink)">
+            <path d="M 67.022 24.039 C 66.134 24.039 65.263 24.123 64.419 24.274 L 62.163 15.315 L 69.015 15.315 C 70.205 15.315 71.176 16.275 71.176 17.458 C 71.176 18.64 70.208 19.601 69.015 19.601 L 67.166 19.601 L 67.166 21.492 L 69.015 21.492 C 71.256 21.492 73.08 19.683 73.08 17.46 C 73.08 15.237 71.256 13.428 69.015 13.428 L 59.722 13.428 L 62.569 24.733 C 56.691 26.604 52.424 32.077 52.424 38.521 C 52.424 46.504 58.973 53 67.022 53 C 75.071 53 81.62 46.504 81.62 38.521 C 81.62 30.537 75.071 24.042 67.022 24.042 Z M 67.022 51.107 C 60.024 51.107 54.331 45.46 54.331 38.519 C 54.331 32.96 57.983 28.235 63.031 26.57 L 66.097 38.747 L 67.947 38.288 L 64.881 26.111 C 65.578 25.993 66.293 25.928 67.022 25.928 C 74.02 25.928 79.714 31.575 79.714 38.516 C 79.714 45.458 74.02 51.105 67.022 51.105 Z M 70.373 11.242 C 73.497 11.242 76.04 8.72 76.04 5.621 C 76.04 2.522 73.497 0 70.373 0 C 67.248 0 64.705 2.522 64.705 5.621 C 64.705 8.72 67.248 11.242 70.373 11.242 Z M 70.373 1.891 C 72.446 1.891 74.133 3.564 74.133 5.621 C 74.133 7.678 72.446 9.353 70.373 9.353 C 68.299 9.353 66.612 7.68 66.612 5.621 C 66.612 3.562 68.299 1.891 70.373 1.891 Z M 53.454 18.451 L 43.919 18.451 L 43.919 20.342 L 49.078 20.342 L 42.551 27.302 C 40.037 25.265 36.828 24.042 33.334 24.042 C 25.285 24.042 18.736 30.537 18.736 38.521 C 18.736 46.504 25.285 53 33.334 53 C 41.383 53 47.932 46.504 47.932 38.521 C 47.932 34.681 46.414 31.187 43.945 28.592 L 53.454 18.453 Z M 46.028 38.519 C 46.028 45.46 40.334 51.107 33.336 51.107 C 26.338 51.107 20.645 45.46 20.645 38.519 C 20.645 31.577 26.338 25.93 33.336 25.93 C 36.328 25.93 39.079 26.964 41.253 28.689 L 32.639 37.875 L 34.035 39.163 L 42.649 29.977 C 44.744 32.223 46.03 35.226 46.03 38.521 Z M 60.942 5.432 L 22.992 5.432 L 22.992 3.541 L 60.942 3.541 Z M 52.01 10.4 L 15.775 10.4 L 15.775 8.509 L 52.01 8.509 Z M 44.36 15.315 L 8.125 15.315 L 8.125 13.424 L 44.36 13.424 Z M 37.95 20.339 L 0 20.339 L 0 18.448 L 37.95 18.448 Z"></path>
+          </svg>
+          <div class="icon-id">Brand Icon (Pink)</div>
+          <div class="icon-label">#svg11815675671 <button class="copy-btn" data-copy="<svg viewBox=&quot;0 0 82 53&quot; fill=&quot;var(--jp-pink)&quot;><path d=&quot;M 67.022 24.039 C 66.134 24.039 65.263 24.123 64.419 24.274 L 62.163 15.315 L 69.015 15.315 C 70.205 15.315 71.176 16.275 71.176 17.458 C 71.176 18.64 70.208 19.601 69.015 19.601 L 67.166 19.601 L 67.166 21.492 L 69.015 21.492 C 71.256 21.492 73.08 19.683 73.08 17.46 C 73.08 15.237 71.256 13.428 69.015 13.428 L 59.722 13.428 L 62.569 24.733 C 56.691 26.604 52.424 32.077 52.424 38.521 C 52.424 46.504 58.973 53 67.022 53 C 75.071 53 81.62 46.504 81.62 38.521 C 81.62 30.537 75.071 24.042 67.022 24.042 Z M 67.022 51.107 C 60.024 51.107 54.331 45.46 54.331 38.519 C 54.331 32.96 57.983 28.235 63.031 26.57 L 66.097 38.747 L 67.947 38.288 L 64.881 26.111 C 65.578 25.993 66.293 25.928 67.022 25.928 C 74.02 25.928 79.714 31.575 79.714 38.516 C 79.714 45.458 74.02 51.105 67.022 51.105 Z M 70.373 11.242 C 73.497 11.242 76.04 8.72 76.04 5.621 C 76.04 2.522 73.497 0 70.373 0 C 67.248 0 64.705 2.522 64.705 5.621 C 64.705 8.72 67.248 11.242 70.373 11.242 Z M 70.373 1.891 C 72.446 1.891 74.133 3.564 74.133 5.621 C 74.133 7.678 72.446 9.353 70.373 9.353 C 68.299 9.353 66.612 7.68 66.612 5.621 C 66.612 3.562 68.299 1.891 70.373 1.891 Z M 53.454 18.451 L 43.919 18.451 L 43.919 20.342 L 49.078 20.342 L 42.551 27.302 C 40.037 25.265 36.828 24.042 33.334 24.042 C 25.285 24.042 18.736 30.537 18.736 38.521 C 18.736 46.504 25.285 53 33.334 53 C 41.383 53 47.932 46.504 47.932 38.521 C 47.932 34.681 46.414 31.187 43.945 28.592 L 53.454 18.453 Z M 46.028 38.519 C 46.028 45.46 40.334 51.107 33.336 51.107 C 26.338 51.107 20.645 45.46 20.645 38.519 C 20.645 31.577 26.338 25.93 33.336 25.93 C 36.328 25.93 39.079 26.964 41.253 28.689 L 32.639 37.875 L 34.035 39.163 L 42.649 29.977 C 44.744 32.223 46.03 35.226 46.03 38.521 Z M 60.942 5.432 L 22.992 5.432 L 22.992 3.541 L 60.942 3.541 Z M 52.01 10.4 L 15.775 10.4 L 15.775 8.509 L 52.01 8.509 Z M 44.36 15.315 L 8.125 15.315 L 8.125 13.424 L 44.36 13.424 Z M 37.95 20.339 L 0 20.339 L 0 18.448 L 37.95 18.448 Z&quot;></path></svg>"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button></div>
+        </div>
+      </div>
+
+      <div class="icons-section">
+        <h3 class="section-title" style="font-size: 24px; margin-bottom: 20px;">Size &amp; Color Variants <button class="copy-btn" data-copy="<svg viewBox=&quot;0 0 19.461 15.516&quot; fill=&quot;var(--jp-pink)&quot;><path d=&quot;M 11.606 15.516 L 19.461 7.757 L 11.606 0 L 9.896 1.688 L 14.833 6.564 L 0 6.564 L 0 8.95 L 14.833 8.95 L 9.894 13.826 L 11.604 15.515 Z&quot;></path></svg>"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M 5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy base SVG</button></h3>
+        <p class="section-subtitle" style="margin-bottom: 20px;">
+          The arrow icon inherits color via the <code>fill</code> attribute. Same SVG markup, different sizes and colors.
+        </p>
+        <div class="icon-size-row">
+          <div class="icon-variant pink">
+            <svg viewBox="0 0 19.461 15.516" width="16" height="13"><path d="M 11.606 15.516 L 19.461 7.757 L 11.606 0 L 9.896 1.688 L 14.833 6.564 L 0 6.564 L 0 8.95 L 14.833 8.95 L 9.894 13.826 L 11.604 15.515 Z"></path></svg>
+            <span class="size-label">16px (Pink) <button class="copy-btn" data-copy="<svg viewBox=&quot;0 0 19.461 15.516&quot; width=&quot;16&quot; height=&quot;13&quot; fill=&quot;#ff1a90&quot;><path d=&quot;M 11.606 15.516 L 19.461 7.757 L 11.606 0 L 9.896 1.688 L 14.833 6.564 L 0 6.564 L 0 8.95 L 14.833 8.95 L 9.894 13.826 L 11.604 15.515 Z&quot;></path></svg>"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button></span>
+          </div>
+          <div class="icon-variant dark">
+            <svg viewBox="0 0 19.461 15.516" width="24" height="19"><path d="M 11.606 15.516 L 19.461 7.757 L 11.606 0 L 9.896 1.688 L 14.833 6.564 L 0 6.564 L 0 8.95 L 14.833 8.95 L 9.894 13.826 L 11.604 15.515 Z"></path></svg>
+            <span class="size-label">24px (Dark) <button class="copy-btn" data-copy="<svg viewBox=&quot;0 0 19.461 15.516&quot; width=&quot;24&quot; height=&quot;19&quot; fill=&quot;#212121&quot;><path d=&quot;M 11.606 15.516 L 19.461 7.757 L 11.606 0 L 9.896 1.688 L 14.833 6.564 L 0 6.564 L 0 8.95 L 14.833 8.95 L 9.894 13.826 L 11.604 15.515 Z&quot;></path></svg>"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button></span>
+          </div>
+          <div class="icon-variant" style="fill: var(--jp-orange);">
+            <svg viewBox="0 0 19.461 15.516" width="32" height="26"><path d="M 11.606 15.516 L 19.461 7.757 L 11.606 0 L 9.896 1.688 L 14.833 6.564 L 0 6.564 L 0 8.95 L 14.833 8.95 L 9.894 13.826 L 11.604 15.515 Z"></path></svg>
+            <span class="size-label">32px (Orange) <button class="copy-btn" data-copy="<svg viewBox=&quot;0 0 19.461 15.516&quot; width=&quot;32&quot; height=&quot;26&quot; fill=&quot;#ff7401&quot;><path d=&quot;M 11.606 15.516 L 19.461 7.757 L 11.606 0 L 9.896 1.688 L 14.833 6.564 L 0 6.564 L 0 8.95 L 14.833 8.95 L 9.894 13.826 L 11.604 15.515 Z&quot;></path></svg>"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button></span>
+          </div>
+          <div class="icon-variant cream">
+            <svg viewBox="0 0 19.461 15.516" width="38" height="30"><path d="M 11.606 15.516 L 19.461 7.757 L 11.606 0 L 9.896 1.688 L 14.833 6.564 L 0 6.564 L 0 8.95 L 14.833 8.95 L 9.894 13.826 L 11.604 15.515 Z"></path></svg>
+            <span class="size-label">38px (Cream) <button class="copy-btn" data-copy="<svg viewBox=&quot;0 0 19.461 15.516&quot; width=&quot;38&quot; height=&quot;30&quot; fill=&quot;#f5f3e8&quot;><path d=&quot;M 11.606 15.516 L 19.461 7.757 L 11.606 0 L 9.896 1.688 L 14.833 6.564 L 0 6.564 L 0 8.95 L 14.833 8.95 L 9.894 13.826 L 11.604 15.515 Z&quot;></path></svg>"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SECTION 6: MOTION & INTERACTION ===== -->
+  <section id="motion" class="section">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-label">Section 06</div>
+        <h2 class="section-title">Motion &amp; Interaction</h2>
+        <p class="section-subtitle">
+          Subtle hover lifts, opacity transitions, button transformations, and entrance animations. Hover over each card to trigger the effect.
+        </p>
+      </div>
+
+      <h3 style="font-family: var(--font-heading); font-size: 24px; line-height: 1.1; color: var(--jp-dark); text-transform: uppercase; margin-bottom: 24px;">Motion Gallery <button class="copy-btn" data-copy="/* Hover Lift */ .motion-card:hover .icon-lift { transform: translateY(-6px); box-shadow: 0 8px 20px rgba(255, 26, 144, 0.25); } /* Glow */ .motion-card:hover .icon-glow { box-shadow: 0 0 20px rgba(255, 26, 144, 0.4); } /* Rotation */ .motion-card:hover .icon-rotate { transform: rotate(180deg); } /* Scale */ .motion-card:hover .icon-scale { transform: scale(1.15); }"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy all CSS</button></h3>
+      <div class="motion-grid">
+        <div class="motion-card">
+          <div class="icon icon-lift"></div>
+          <div style="font-family: var(--font-body); font-size: 13px; font-weight: 600; color: var(--jp-dark);">Hover Lift <button class="copy-btn" data-copy=".motion-card:hover .icon-lift { transform: translateY(-6px); box-shadow: 0 8px 20px rgba(255, 26, 144, 0.25); }"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button></div>
+          <div class="motion-name">transform: translateY(-6px) · 0.3s ease</div>
+        </div>
+        <div class="motion-card">
+          <div class="icon icon-glow"></div>
+          <div style="font-family: var(--font-body); font-size: 13px; font-weight: 600; color: var(--jp-dark);">Glow Effect <button class="copy-btn" data-copy=".motion-card:hover .icon-glow { box-shadow: 0 0 20px rgba(255, 26, 144, 0.4); }"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button></div>
+          <div class="motion-name">box-shadow · 0.3s ease</div>
+        </div>
+        <div class="motion-card">
+          <div class="icon icon-rotate"></div>
+          <div style="font-family: var(--font-body); font-size: 13px; font-weight: 600; color: var(--jp-dark);">Rotation <button class="copy-btn" data-copy=".motion-card:hover .icon-rotate { transform: rotate(180deg); }"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button></div>
+          <div class="motion-name">transform: rotate(180deg) · 0.3s ease</div>
+        </div>
+        <div class="motion-card">
+          <div class="icon icon-scale"></div>
+          <div style="font-family: var(--font-body); font-size: 13px; font-weight: 600; color: var(--jp-dark);">Scale <button class="copy-btn" data-copy=".motion-card:hover .icon-scale { transform: scale(1.15); }"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button></div>
+          <div class="motion-name">transform: scale(1.15) · 0.3s ease</div>
+        </div>
+      </div>
+
+      <!-- Entrance Animations -->
+      <div style="margin-top: 48px;">
+        <h3 style="font-family: var(--font-heading); font-size: 24px; line-height: 1.1; color: var(--jp-dark); text-transform: uppercase; margin-bottom: 20px;">Entrance Animations <button class="copy-btn" data-copy="@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } } @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } } @keyframes slideIn { from { opacity: 0; transform: translateX(-20px); } to { opacity: 1; transform: translateX(0); } }"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy keyframes</button></h3>
+        <div class="animation-demo-group">
+          <div class="anim-demo-box animate-fade-in" style="animation-delay: 0s;">
+            fadeIn<br>0.6s
+          </div>
+          <div class="anim-demo-box animate-fade-in-up" style="animation-delay: 0.2s;">
+            fadeInUp<br>0.6s
+          </div>
+          <div class="anim-demo-box animate-slide-in" style="animation-delay: 0.4s;">
+            slideIn<br>0.5s
+          </div>
+        </div>
+      </div>
+
+      <!-- Button Interaction Specs -->
+      <div style="margin-top: 48px;">
+        <h3 style="font-family: var(--font-heading); font-size: 24px; line-height: 1.1; color: var(--jp-dark); text-transform: uppercase; margin-bottom: 20px;">Interaction Specifications</h3>
+        <table class="type-table">
+          <thead>
+            <tr>
+              <th>Element</th>
+              <th>Property</th>
+              <th>Duration</th>
+              <th>Easing</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="type-name">Button hover</td>
+              <td class="type-sample"><span class="spec-value">transform, box-shadow</span></td>
+              <td class="type-spec">0.2s</td>
+              <td class="type-spec">ease</td>
+            </tr>
+            <tr>
+              <td class="type-name">Button active</td>
+              <td class="type-sample"><span class="spec-value">transform: translateY(0)</span></td>
+              <td class="type-spec">0.1s</td>
+              <td class="type-spec">ease</td>
+            </tr>
+            <tr>
+              <td class="type-name">Link hover</td>
+              <td class="type-sample"><span class="spec-value">color, text-decoration</span></td>
+              <td class="type-spec">0.2s</td>
+              <td class="type-spec">ease</td>
+            </tr>
+            <tr>
+              <td class="type-name">Nav link hover</td>
+              <td class="type-sample"><span class="spec-value">color</span></td>
+              <td class="type-spec">0.2s</td>
+              <td class="type-spec">ease</td>
+            </tr>
+            <tr>
+              <td class="type-name">Card hover</td>
+              <td class="type-sample"><span class="spec-value">transform, box-shadow</span></td>
+              <td class="type-spec">0.2s</td>
+              <td class="type-spec">ease</td>
+            </tr>
+            <tr>
+              <td class="type-name">Entrance (hero)</td>
+              <td class="type-sample"><span class="spec-value">opacity, transform</span></td>
+              <td class="type-spec">0.6s</td>
+              <td class="type-spec">ease-out</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== COPY TOAST ===== -->
+  <div id="copy-toast" class="copy-toast">
+    <span class="toast-icon">✓</span>
+    <span id="copy-toast-msg">Copied!</span>
+  </div>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="ds-footer">
+    <div class="container">
+      <p>Just Phil Design System &mdash; Built from the reference website &middot; Codebuff &copy; 2026</p>
+    </div>
+  </footer>
+
+<script>
+(function() {
+  'use strict';
+
+  const toastEl = document.getElementById('copy-toast');
+  const toastMsg = document.getElementById('copy-toast-msg');
+  let toastTimer = null;
+
+  function showToast(message) {
+    toastMsg.textContent = message;
+    toastEl.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function() {
+      toastEl.classList.remove('show');
+    }, 2000);
+  }
+
+  function copyToClipboard(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function() {
+        showToast('Copied!');
+      }).catch(function() {
+        fallbackCopy(text);
+      });
+    } else {
+      fallbackCopy(text);
+    }
+  }
+
+  function fallbackCopy(text) {
+    var textarea = document.createElement('textarea');
+    textarea.value = text;
+    textarea.style.position = 'fixed';
+    textarea.style.opacity = '0';
+    textarea.style.pointerEvents = 'none';
+    document.body.appendChild(textarea);
+    textarea.select();
+    try {
+      document.execCommand('copy');
+      showToast('Copied!');
+    } catch (e) {
+      showToast('Failed to copy');
+    }
+    document.body.removeChild(textarea);
+  }
+
+  // Click handler for all copy buttons
+  document.addEventListener('click', function(e) {
+    var btn = e.target.closest('[data-copy]');
+    if (!btn) return;
+    var text = btn.getAttribute('data-copy');
+    if (!text) return;
+    e.preventDefault();
+    copyToClipboard(text);
+    btn.classList.add('copied');
+    setTimeout(function() { btn.classList.remove('copied'); }, 1500);
+  });
+
+  // Expose for inline use
+  window.copyToClipboard = copyToClipboard;
+  window.showToast = showToast;
+})();
+</script>
+
+</body>
+</html>

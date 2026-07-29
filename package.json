@@ -1,0 +1,22 @@
+{
+  "name": "mtb-sunday-rides",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "studio"
+  ],
+  "dependencies": {
+    "expo": "~57.0.7",
+    "expo-router": "~57.0.7",
+    "inline-style-prefixer": "^7.0.1",
+    "react": "19.2.3",
+    "react-native": "0.86.0"
+  },
+  "scripts": {
+    "mobile": "npm run start --workspace=mobile",
+    "mobile:clean": "npm run start:clean --workspace=mobile",
+    "studio": "npm run dev --workspace=mtb-sunday-rides-studio",
+    "studio:deploy": "npm run deploy --workspace=mtb-sunday-rides-studio"
+  },
+  "version": "1.0.0"
+}
