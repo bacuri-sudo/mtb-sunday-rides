@@ -1,0 +1,23 @@
+# Native platform dirs (web deploy only)
+ios
+android
+apps/mobile/ios
+apps/mobile/android
+
+# Expo / build artifacts
+node_modules
+apps/mobile/.expo
+apps/mobile/dist
+apps/mobile/web-build
+.expo
+dist
+web-build
+
+# Env / local
+.env
+.env.local
+.env.*.local
+
+# Logs / misc
+*.log
+.DS_Store

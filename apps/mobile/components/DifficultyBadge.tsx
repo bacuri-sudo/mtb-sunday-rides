@@ -18,13 +18,13 @@ export function DifficultyBadge({ difficulty, light }: Props) {
         paddingHorizontal: 8,
         paddingVertical: 3,
         borderRadius: radii.sm,
-        backgroundColor: light ? 'rgba(255,255,255,0.2)' : color,
+        backgroundColor: light ? '#578872' : color,
       }}>
       <Text
         style={{
-          color: light ? '#fff' : '#fff',
+          color: '#fff',
           fontSize: 12,
-          fontFamily: fonts.monoBold,
+          fontFamily: fonts.mono,
         }}>
         {label}
       </Text>

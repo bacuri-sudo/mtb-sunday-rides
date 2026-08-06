@@ -1,15 +1,14 @@
-import { Pressable, View } from 'react-native';
+import { Pressable, Text, View } from 'react-native';
 import { MapPin } from 'lucide-react-native';
 import { useRouter } from 'expo-router';
 
 import { TrailPhoto } from '@/components/TrailPhoto';
 import { TrailStats } from '@/components/TrailStats';
-import { Heading3, Small } from '@/components/Themed';
+import { Display } from '@/components/Themed';
 import { flatStyle } from '@/lib/styles';
 import { trailSlug } from '@/lib/trail';
 import type { Trail } from '@/lib/sanity/types';
-import { useColorScheme } from '@/components/useColorScheme';
-import { colors as dsColors, radii, spacing } from '@/constants/Theme';
+import { colors as dsColors, fonts, radii, spacing } from '@/constants/Theme';
 
 type Props = {
   trail: Trail;
@@ -19,7 +18,6 @@ type Props = {
 export function TrailListItem({ trail, compact }: Props) {
   const router = useRouter();
   const slug = trailSlug(trail);
-  const colorScheme = useColorScheme();
 
   return (
     <Pressable
@@ -30,9 +28,9 @@ export function TrailListItem({ trail, compact }: Props) {
             borderRadius: radii.lg,
             overflow: 'hidden',
             marginBottom: spacing.xl,
-            backgroundColor: colorScheme === 'dark' ? dsColors.olive : dsColors.white,
+            backgroundColor: dsColors.olive,
             borderWidth: 1,
-            borderColor: colorScheme === 'dark' ? dsColors.olive : dsColors.ice,
+            borderColor: dsColors.olive,
             boxShadow: '0 2px 8px 0 rgba(0,0,0,0.04)',
             elevation: 2,
           },
@@ -48,7 +46,15 @@ export function TrailListItem({ trail, compact }: Props) {
               bottom: spacing.md,
               left: spacing.md,
             }}>
-            <Heading3 style={{ color: '#fff' }}>{trail.name}</Heading3>
+            <Display
+              style={{
+                color: '#fff',
+                textShadowOffset: { width: 2, height: 2 },
+                textShadowRadius: 0,
+                textShadowColor: dsColors.yellow,
+              }}>
+              {trail.name}
+            </Display>
           </View>
         </View>
       ) : (
@@ -60,15 +66,21 @@ export function TrailListItem({ trail, compact }: Props) {
           distanceKm={trail.distanceKm}
           climbingMeters={trail.climbingMeters}
           estimatedMinutes={trail.estimatedMinutes}
+          startTime={trail.startTime}
         />
         {!compact && (
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
-            <MapPin size={12} stroke={dsColors.terrain} />
-            <Small
-              style={{ opacity: 0.7, flex: 1 }}
+            <MapPin size={12} stroke="rgba(255,255,255,0.7)" />
+            <Text
+              style={{
+                fontSize: 12,
+                color: 'rgba(255,255,255,0.7)',
+                fontFamily: fonts.mono,
+                flex: 1,
+              }}
               numberOfLines={1}>
               {trail.meetingPointLabel}
-            </Small>
+            </Text>
           </View>
         )}
       </View>

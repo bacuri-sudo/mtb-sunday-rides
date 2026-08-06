@@ -49,6 +49,13 @@ export default function RootLayout() {
     }
   }, [loaded]);
 
+  // Register the PWA service worker on production web builds only.
+  useEffect(() => {
+    if (typeof window !== 'undefined' && 'serviceWorker' in navigator && process.env.NODE_ENV === 'production') {
+      navigator.serviceWorker.register('/sw.js').catch(() => {});
+    }
+  }, []);
+
   if (!loaded) {
     return null;
   }

@@ -24,3 +24,5 @@ studio/.sanity/
 
 # TypeScript
 *.tsbuildinfo
+.vercel
+.vercel-mindsea-backup/

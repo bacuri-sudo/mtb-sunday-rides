@@ -139,7 +139,7 @@ const buttonVariants: Record<ButtonVariant, ViewStyle> = {
 
 const buttonTextVariants: Record<ButtonVariant, { default: string }> = {
   primary: { default: dsColors.deep },
-  secondary: { default: dsColors.yellow },
+  secondary: { default: dsColors.white },
   ghost: { default: dsColors.ice },
 };
 

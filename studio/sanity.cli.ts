@@ -7,4 +7,7 @@ export default defineCliConfig({
   },
   studioHost: process.env.SANITY_STUDIO_HOST,
   autoUpdates: true,
+  deployment: {
+    appId: 'v228p6sy8l7g433v03tu1sfx',
+  },
 });

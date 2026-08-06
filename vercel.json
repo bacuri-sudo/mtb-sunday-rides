@@ -1,0 +1,19 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "npm run export:web --workspace=mobile",
+  "outputDirectory": "apps/mobile/dist",
+  "rewrites": [
+    {
+      "source": "/trail/:slug",
+      "destination": "/trail/[slug].html"
+    },
+    {
+      "source": "/more/:slug",
+      "destination": "/more/[slug].html"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/$1.html"
+    }
+  ]
+}

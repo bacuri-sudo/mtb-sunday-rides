@@ -6,6 +6,10 @@ export function formatClimbing(meters: number): string {
   return `${Math.round(meters)}m climb`;
 }
 
+export function formatClimbCompact(meters: number): string {
+  return `${Math.round(meters)}m`;
+}
+
 export function formatDuration(minutes: number): string {
   const hours = Math.floor(minutes / 60);
   const mins = minutes % 60;

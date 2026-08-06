@@ -13,6 +13,10 @@ export default function Root({ children }: { children: ReactNode }) {
         <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
         <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
 
+        {/* PWA: manifest + iOS icons */}
+        <link rel="manifest" href="/manifest.webmanifest" />
+        <link rel="apple-touch-icon" href="/icons/icon-180.png" />
+
         {/* Google Fonts for web — preconnect for performance */}
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
@@ -26,6 +30,27 @@ export default function Root({ children }: { children: ReactNode }) {
           However, body scrolling is often nice to have for mobile web. If you want to enable it, remove this line.
         */}
         <ScrollViewStyleReset />
+
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function () {
+  try {
+    var mq = window.matchMedia('(prefers-color-scheme: dark)');
+    var pref = null;
+    try { pref = localStorage.getItem('theme-preference'); } catch (e) {}
+    var apply = function () {
+      var dark = pref === 'dark' || (pref !== 'light' && mq.matches);
+      var bg = dark ? '#161b13' : '#ffffff';
+      document.documentElement.style.backgroundColor = bg;
+      document.body.style.backgroundColor = bg;
+      document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
+    };
+    apply();
+    mq.addEventListener('change', apply);
+  } catch (e) {}
+})();`,
+          }}
+        />
 
         <style dangerouslySetInnerHTML={{ __html: designSystemWebStyles }} />
       </head>

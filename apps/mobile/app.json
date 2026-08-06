@@ -27,7 +27,11 @@
     "web": {
       "bundler": "metro",
       "output": "static",
-      "favicon": "./assets/images/favicon.png"
+      "favicon": "./assets/images/favicon.png",
+      "name": "MTB Sunday Rides",
+      "shortName": "MTB Rides",
+      "themeColor": "#2d6a4f",
+      "backgroundColor": "#ffffff"
     },
     "plugins": [
       "expo-router",
