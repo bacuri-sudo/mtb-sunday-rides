@@ -1,16 +1,52 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
-import { useColorScheme as useRNColorScheme } from 'react-native';
+import { Platform, useColorScheme as useRNColorScheme } from 'react-native';
 import { appColors } from '@/constants/Theme';
 
 type ThemePreference = 'light' | 'dark' | 'system';
 type ResolvedScheme = 'light' | 'dark';
 
 const STORAGE_KEY = 'theme-preference';
+const DARK_QUERY = '(prefers-color-scheme: dark)';
+
+// Static HTML is rendered on a server with no matchMedia, so it is always
+// 'light'. React does not reliably patch react-navigation's inline styles
+// (tab bar / scene) during the hydration commit, which leaves the light SSR
+// styles in place until something triggers a re-render. To avoid that, the
+// first client render during static hydration is forced to match the SSR
+// output ('light'), then flipped to the real scheme right after mount so a
+// normal post-hydration commit applies the theme everywhere.
+const isStaticHydration =
+  Platform.OS === 'web' &&
+  typeof globalThis !== 'undefined' &&
+  (globalThis as unknown as { __EXPO_ROUTER_HYDRATE__?: boolean }).__EXPO_ROUTER_HYDRATE__ === true;
 
 function getSystemScheme(): ResolvedScheme {
   if (typeof window === 'undefined') return 'light';
   if (typeof window.matchMedia !== 'function') return 'light';
-  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  return window.matchMedia(DARK_QUERY).matches ? 'dark' : 'light';
+}
+
+function useSystemScheme(): ResolvedScheme {
+  // Native builds: react-native's Appearance hook is reliable.
+  if (Platform.OS !== 'web') {
+    return useRNColorScheme() === 'dark' ? 'dark' : 'light';
+  }
+
+  // Web: react-native-web only updates its color scheme on media-query *change*
+  // events, so the initial value stays "light" when the page loads already in
+  // dark mode (a change event never fires). Read matchMedia directly for a
+  // correct initial value and re-assert it after mount instead of waiting for a
+  // change event.
+  const [scheme, setScheme] = useState<ResolvedScheme>(getSystemScheme);
+  useEffect(() => {
+    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return;
+    const mq = window.matchMedia(DARK_QUERY);
+    const apply = () => setScheme(mq.matches ? 'dark' : 'light');
+    apply();
+    mq.addEventListener('change', apply);
+    return () => mq.removeEventListener('change', apply);
+  }, []);
+  return scheme;
 }
 
 function resolve(pref: ThemePreference): ResolvedScheme {
@@ -30,7 +66,7 @@ const ThemeContext = createContext<Store>({
 });
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const systemScheme = useRNColorScheme();
+  const systemScheme = useSystemScheme();
   const [preference, setPreferenceState] = useState<ThemePreference>(() => {
     try {
       const stored = localStorage.getItem(STORAGE_KEY);
@@ -43,12 +79,15 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     try { localStorage.setItem(STORAGE_KEY, preference); } catch {}
   }, [preference]);
 
+  const [hydrated, setHydrated] = useState(!isStaticHydration);
+  useEffect(() => {
+    if (isStaticHydration) setHydrated(true);
+  }, []);
+
   const resolved = useMemo(() => {
-    if (preference === 'system') {
-      return systemScheme === 'dark' ? 'dark' : 'light';
-    }
-    return preference;
-  }, [preference, systemScheme]);
+    if (!hydrated) return 'light';
+    return preference === 'system' ? systemScheme : preference;
+  }, [preference, systemScheme, hydrated]);
 
   const setPreference = useCallback((pref: ThemePreference) => {
     setPreferenceState(pref);

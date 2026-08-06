@@ -1,16 +1,20 @@
 import { Image } from 'expo-image';
 import { View } from 'react-native';
 
-import { Text } from '@/components/Themed';
-import { colors as dsColors, fonts } from '@/constants/Theme';
+import { Display, Text } from '@/components/Themed';
+import { useColorScheme } from '@/components/useColorScheme';
+import { appColors, colors as dsColors, fonts, spacing } from '@/constants/Theme';
 
 type Props = {
   photoUrl?: string | null;
   name: string;
   height?: number;
+  overlay?: boolean;
 };
 
-export function TrailPhoto({ photoUrl, name, height = 180 }: Props) {
+export function TrailPhoto({ photoUrl, name, height = 180, overlay = false }: Props) {
+  const colorScheme = useColorScheme();
+
   if (!photoUrl) {
     return (
       <View
@@ -28,11 +32,31 @@ export function TrailPhoto({ photoUrl, name, height = 180 }: Props) {
   }
 
   return (
-    <Image
-      source={{ uri: photoUrl }}
-      style={{ width: '100%', height }}
-      contentFit="cover"
-      accessibilityLabel={`Photo of ${name}`}
-    />
+    <View style={{ position: 'relative' }}>
+      <Image
+        source={{ uri: photoUrl }}
+        style={{ width: '100%', height }}
+        contentFit="cover"
+        accessibilityLabel={`Photo of ${name}`}
+      />
+      {overlay && (
+        <View
+          style={{
+            position: 'absolute',
+            bottom: spacing.md,
+            left: spacing.md,
+          }}>
+          <Display
+            style={{
+              color: '#fff',
+              textShadowOffset: { width: 2, height: 2 },
+              textShadowRadius: 0,
+              textShadowColor: appColors[colorScheme].tint,
+            }}>
+            {name}
+          </Display>
+        </View>
+      )}
+    </View>
   );
 }

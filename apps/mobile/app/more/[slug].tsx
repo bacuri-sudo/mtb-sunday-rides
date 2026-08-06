@@ -10,6 +10,7 @@ type Block =
   | { type: 'heading' | 'paragraph'; text: string; align?: 'center'; marginTop?: number; constrained?: boolean }
   | { type: 'image'; source: string; height?: number; aspectRatio?: number }
   | { type: 'profiles'; items: { name: string; photo: string }[] }
+  | { type: 'bullets'; items: string[] }
   | { type: 'form' };
 
 const content: Record<string, { title: string; blocks: Block[] }> = {
@@ -17,21 +18,27 @@ const content: Record<string, { title: string; blocks: Block[] }> = {
     title: 'Recommendations',
     blocks: [
       { type: 'heading', text: '\uD83E\uDDBA  Safety' },
-      { type: 'paragraph', text: 'Always try to ride in a group of 10 or more bikers.' },
-      { type: 'paragraph', text: 'Follow someone who knows the trail or someone using GPS.' },
-      { type: 'paragraph', text: 'Always carry a means of communication: radio (channel 20.12), cell phone, whistle, etc.' },
-      { type: 'paragraph', text: 'Gloves and helmet are important and mandatory.' },
-      { type: 'paragraph', text: 'If possible, put together a small first aid kit.' },
-      { type: 'paragraph', text: 'Have a spare parts kit for repairs and a spare inner tube.' },
+      { type: 'bullets', items: [
+        'Always try to ride in a group of 10 or more bikers.',
+        'Follow someone who knows the trail or someone using GPS.',
+        'Always carry a means of communication: radio (channel 20.12), cell phone, whistle, etc.',
+        'Gloves and helmet are important and mandatory.',
+        'If possible, put together a small first aid kit.',
+        'Have a spare parts kit for repairs and a spare inner tube.',
+      ] },
       { type: 'heading', text: '\uD83C\uDF2E  Food' },
-      { type: 'paragraph', text: 'Always have enough water and food for the entire route.' },
-      { type: 'paragraph', text: 'Eat well before riding.' },
-      { type: 'paragraph', text: 'Feeling unwell during the trail? Let whoever is next to you know.' },
+      { type: 'bullets', items: [
+        'Always have enough water and food for the entire route.',
+        'Eat well before riding.',
+        'Feeling unwell during the trail? Let whoever is next to you know.',
+      ] },
       { type: 'heading', text: '\uD83D\uDE0E  Individual Attitudes' },
-      { type: 'paragraph', text: 'When overtaking, announce which side you will pass: "left", "right", or "middle".' },
-      { type: 'paragraph', text: 'When you hear "left", "right", or "middle", do not change direction or speed until you have been overtaken.' },
-      { type: 'paragraph', text: 'When passing through a gate or cattle guard, keep them closed.' },
-      { type: 'paragraph', text: 'Bring back any trash you produce.' },
+      { type: 'bullets', items: [
+        'When overtaking, announce which side you will pass: "left", "right", or "middle".',
+        'When you hear "left", "right", or "middle", do not change direction or speed until you have been overtaken.',
+        'When passing through a gate or cattle guard, keep them closed.',
+        'Bring back any trash you produce.',
+      ] },
     ],
   },
   'how-to-participate': {
@@ -215,6 +222,15 @@ export default function MoreDetailScreen() {
                 </View>
               ) : block.type === 'image' ? (
                 <Image key={i} source={{ uri: block.source }} style={{ width: imageWidth, height: block.aspectRatio ? undefined : (block.height ?? 300), aspectRatio: block.aspectRatio, borderRadius: 8, alignSelf: 'center', backgroundColor: dsColors.ice }} />
+              ) : block.type === 'bullets' ? (
+                <View key={i} style={{ gap: spacing.xs }}>
+                  {block.items.map((item, j) => (
+                    <View key={j} style={{ flexDirection: 'row', gap: spacing.sm }}>
+                      <BodyM>•</BodyM>
+                      <BodyM style={{ flex: 1 }}>{item}</BodyM>
+                    </View>
+                  ))}
+                </View>
               ) : block.type === 'form' ? (
                 <ContactForm key={i} />
               ) : block.type === 'paragraph' && block.constrained ? (

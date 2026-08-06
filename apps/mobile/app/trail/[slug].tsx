@@ -1,16 +1,17 @@
 import { Fragment } from 'react';
 import { Linking, Platform, Pressable, ScrollView, Text, View, useWindowDimensions } from 'react-native';
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
+import { MapPin } from 'lucide-react-native';
 
 import { QueryStateView } from '@/components/QueryStateView';
 import { TrailActions } from '@/components/TrailActions';
 import { TrailPhoto } from '@/components/TrailPhoto';
 import { TrailStats } from '@/components/TrailStats';
-import { Display, Heading1, ButtonText, BodyLarge } from '@/components/Themed';
+import { Heading1, ButtonText, BodyLarge } from '@/components/Themed';
 import { useSanityQuery } from '@/hooks/useSanityQuery';
 import { trailBySlugQuery } from '@/lib/sanity/queries';
 import type { Trail } from '@/lib/sanity/types';
-import { colors as dsColors, radii, spacing } from '@/constants/Theme';
+import { colors as dsColors, fonts, radii, spacing } from '@/constants/Theme';
 
 export default function TrailDetailScreen() {
   const { height: windowHeight } = useWindowDimensions();
@@ -67,70 +68,43 @@ export default function TrailDetailScreen() {
           </View>
         ) : (
           <ScrollView contentContainerStyle={{ paddingBottom: 32 }}>
-            <TrailPhoto photoUrl={data.photoUrl} name={data.name} height={Math.round(windowHeight * 0.35)} />
+            <TrailPhoto photoUrl={data.photoUrl} name={data.name} height={Math.round(windowHeight * 0.35)} overlay />
 
             {/* Full-width dark green header card */}
             <View
               style={{
                 backgroundColor: '#2d6a4f',
-                padding: spacing.lg,
-                gap: spacing.xs,
+                paddingHorizontal: spacing.lg,
+                paddingVertical: spacing.sm,
+                gap: spacing.sm,
               }}>
-              <Display
-                style={{ fontSize: 32, lineHeight: 38, color: '#fff' }}>
-                {data.name}
-              </Display>
               <TrailStats
                 difficulty={data.difficulty}
                 distanceKm={data.distanceKm}
                 climbingMeters={data.climbingMeters}
                 estimatedMinutes={data.estimatedMinutes}
+                startTime={data.startTime}
                 light
               />
+              <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
+                <MapPin size={12} stroke="rgba(255,255,255,0.7)" />
+                <Text
+                  style={{
+                    fontSize: 12,
+                    lineHeight: 18,
+                    color: 'rgba(255,255,255,0.7)',
+                    fontFamily: fonts.mono,
+                    flex: 1,
+                  }}
+                  numberOfLines={1}>
+                  {data.meetingPointLabel}
+                </Text>
+              </View>
             </View>
 
             <View style={{ padding: spacing.lg, gap: spacing.md }}>
-              {/* Section: Meeting point */}
-              <View style={{ marginTop: spacing.sm }}>
-                <View
-                  style={{
-                    backgroundColor: dsColors.yellow,
-                    alignSelf: 'flex-start',
-                    paddingHorizontal: spacing.sm,
-                    paddingVertical: spacing.xs,
-                    borderRadius: radii.sm,
-                    marginBottom: spacing.sm,
-                  }}>
-                  <ButtonText style={{ color: dsColors.deep }}>
-                    Meeting point
-                  </ButtonText>
-                </View>
-                <BodyLarge style={{ marginBottom: spacing.sm }}>
-                  {data.meetingPointLabel}
-                </BodyLarge>
-                {data.startTime && (
-                  <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.xs }}>
-                    <ButtonText style={{ color: dsColors.yellow }}>Start:</ButtonText>
-                    <BodyLarge>{data.startTime}</BodyLarge>
-                  </View>
-                )}
-              </View>
-
               {/* Section: Description */}
               <View>
-                <View
-                  style={{
-                    backgroundColor: dsColors.yellow,
-                    alignSelf: 'flex-start',
-                    paddingHorizontal: spacing.sm,
-                    paddingVertical: spacing.xs,
-                    borderRadius: radii.sm,
-                    marginBottom: spacing.sm,
-                  }}>
-                  <ButtonText style={{ color: dsColors.deep }}>
-                    Description
-                  </ButtonText>
-                </View>
                 <BodyLarge style={{ marginBottom: spacing.lg }}>
                   <LinkedText text={data.description} />
                 </BodyLarge>
