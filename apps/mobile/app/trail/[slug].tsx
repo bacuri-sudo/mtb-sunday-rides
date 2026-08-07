@@ -7,6 +7,7 @@ import { QueryStateView } from '@/components/QueryStateView';
 import { TrailActions } from '@/components/TrailActions';
 import { TrailPhoto } from '@/components/TrailPhoto';
 import { TrailStats } from '@/components/TrailStats';
+import { DifficultyBadge } from '@/components/DifficultyBadge';
 import { Heading1, ButtonText, BodyLarge } from '@/components/Themed';
 import { useSanityQuery } from '@/hooks/useSanityQuery';
 import { trailBySlugQuery } from '@/lib/sanity/queries';
@@ -70,35 +71,48 @@ export default function TrailDetailScreen() {
           <ScrollView contentContainerStyle={{ paddingBottom: 32 }}>
             <TrailPhoto photoUrl={data.photoUrl} name={data.name} height={Math.round(windowHeight * 0.35)} overlay />
 
-            {/* Full-width dark green header card */}
+            {/* Trail header card: olive bg, badge on top, sticky on web */}
             <View
               style={{
-                backgroundColor: '#2d6a4f',
+                backgroundColor: dsColors.olive,
                 paddingHorizontal: spacing.lg,
-                paddingVertical: spacing.sm,
-                gap: spacing.sm,
+                paddingVertical: spacing.md,
+                gap: 10,
+                borderBottomLeftRadius: 18,
+                borderBottomRightRadius: 18,
+                ...(Platform.OS === 'web'
+                  ? ({ position: 'sticky', top: 0, zIndex: 10 } as object)
+                  : {}),
               }}>
-              <TrailStats
-                difficulty={data.difficulty}
-                distanceKm={data.distanceKm}
-                climbingMeters={data.climbingMeters}
-                estimatedMinutes={data.estimatedMinutes}
-                startTime={data.startTime}
-                light
-              />
-              <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
-                <MapPin size={12} stroke="rgba(255,255,255,0.7)" />
-                <Text
-                  style={{
-                    fontSize: 12,
-                    lineHeight: 18,
-                    color: 'rgba(255,255,255,0.7)',
-                    fontFamily: fonts.mono,
-                    flex: 1,
-                  }}
-                  numberOfLines={1}>
-                  {data.meetingPointLabel}
-                </Text>
+              <DifficultyBadge difficulty={data.difficulty} />
+              <View style={{ gap: 6 }}>
+                <View style={{ paddingHorizontal: 4 }}>
+                  <TrailStats
+                    difficulty={data.difficulty}
+                    distanceKm={data.distanceKm}
+                    climbingMeters={data.climbingMeters}
+                    estimatedMinutes={data.estimatedMinutes}
+                    startTime={data.startTime}
+                    light
+                    showBadge={false}
+                  />
+                </View>
+                <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
+                  <View style={{ paddingHorizontal: 2, paddingVertical: 4 }}>
+                    <MapPin size={12} stroke="rgba(255,255,255,0.7)" />
+                  </View>
+                  <Text
+                    style={{
+                      fontSize: 12,
+                      lineHeight: 18,
+                      color: 'rgba(255,255,255,0.7)',
+                      fontFamily: fonts.mono,
+                      flex: 1,
+                    }}
+                    numberOfLines={1}>
+                    {data.meetingPointLabel}
+                  </Text>
+                </View>
               </View>
             </View>
 
@@ -113,7 +127,6 @@ export default function TrailDetailScreen() {
               <View style={{ marginTop: spacing.sm }}>
                 <TrailActions
                   meetingPoint={data.meetingPoint}
-                  meetingPointLabel={data.meetingPointLabel}
                   wikilocUrl={data.wikilocUrl}
                   gpxUrl={data.gpxUrl}
                   gpxFilename={data.gpxFilename}
