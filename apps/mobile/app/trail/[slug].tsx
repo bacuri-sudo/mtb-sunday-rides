@@ -49,7 +49,8 @@ export default function TrailDetailScreen() {
           title: '',
           headerTransparent: true,
           headerBackground: () => null,
-          headerLeft: () => <BackButton />,
+          headerLeft: () =>
+            Platform.OS === 'web' ? null : <BackButton />,
         }}
       />
       <QueryStateView
