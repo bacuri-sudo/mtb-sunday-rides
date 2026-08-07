@@ -7,6 +7,7 @@ import {
 } from '@/lib/format';
 import type { Trail } from '@/lib/sanity/types';
 import { DifficultyBadge } from '@/components/DifficultyBadge';
+import { useColorScheme } from '@/components/useColorScheme';
 import { colors as dsColors, fonts, spacing } from '@/constants/Theme';
 
 type Props = Pick<
@@ -15,15 +16,26 @@ type Props = Pick<
 > & {
   startTime?: string;
   light?: boolean;
+  showBadge?: boolean;
 };
 
-function StatItem({ label, value }: { label: string; value: string }) {
+function StatItem({
+  label,
+  value,
+  labelColor,
+  valueColor,
+}: {
+  label: string;
+  value: string;
+  labelColor: string;
+  valueColor: string;
+}) {
   return (
     <View style={{ flexDirection: 'column' }}>
       <Text
         style={{
           fontSize: 10,
-          color: 'rgba(255,255,255,0.7)',
+          color: labelColor,
           fontFamily: fonts.mono,
         }}>
         {label}
@@ -32,7 +44,7 @@ function StatItem({ label, value }: { label: string; value: string }) {
         style={{
           fontSize: 16,
           lineHeight: 20,
-          color: '#fff',
+          color: valueColor,
           fontFamily: fonts.mono,
         }}>
         {value}
@@ -58,8 +70,14 @@ export function TrailStats({
   estimatedMinutes,
   startTime,
   light,
+  showBadge = true,
 }: Props) {
+  const colorScheme = useColorScheme();
   const start = startTime ?? DEFAULT_START_TIME;
+  const labelColor =
+    light || colorScheme === 'dark' ? 'rgba(255,255,255,0.7)' : dsColors.terrain;
+  const valueColor =
+    light || colorScheme === 'dark' ? '#fff' : dsColors.deep;
 
   return (
     <View
@@ -69,14 +87,14 @@ export function TrailStats({
         alignItems: 'center',
         gap: spacing.lg,
       }}>
-      <DifficultyBadge difficulty={difficulty} light={light} />
-      <StatItem label="Distance" value={formatDistanceKm(distanceKm)} />
+      {showBadge && <DifficultyBadge difficulty={difficulty} light={light} />}
+      <StatItem label="Distance" value={formatDistanceKm(distanceKm)} labelColor={labelColor} valueColor={valueColor} />
       <Divider />
-      <StatItem label="Climb" value={formatClimbCompact(climbingMeters)} />
+      <StatItem label="Climb" value={formatClimbCompact(climbingMeters)} labelColor={labelColor} valueColor={valueColor} />
       <Divider />
-      <StatItem label="Start" value={start} />
+      <StatItem label="Start" value={start} labelColor={labelColor} valueColor={valueColor} />
       <Divider />
-      <StatItem label="ETA" value={formatDuration(estimatedMinutes)} />
+      <StatItem label="ETA" value={formatDuration(estimatedMinutes)} labelColor={labelColor} valueColor={valueColor} />
     </View>
   );
 }

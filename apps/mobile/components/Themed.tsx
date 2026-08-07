@@ -53,9 +53,12 @@ type TypographyProps = TextProps & {
   color?: string;
 };
 
-function createTypographyComponent(preset: typeof typography[keyof typeof typography]) {
-  return function TypographyComponent({ style, color, ...props }: TypographyProps) {
-    const themeColor = useThemeColor({}, 'text');
+function createTypographyComponent(
+  preset: typeof typography[keyof typeof typography],
+  colorKey: keyof typeof Colors.light & keyof typeof Colors.dark = 'text'
+) {
+  return function TypographyComponent({ style, color, lightColor, darkColor, ...props }: TypographyProps) {
+    const themeColor = useThemeColor({ light: lightColor, dark: darkColor }, colorKey);
     const presetStyle: TextStyle = {
       fontFamily: preset.fontFamily,
       fontSize: preset.fontSize,
@@ -85,9 +88,9 @@ export const Heading2 = createTypographyComponent(typography.h2);
 export const Heading3 = createTypographyComponent(typography.h3);
 
 // ─── Body text: Space Mono ────────────────────────────────────────────────
-export const BodyLarge = createTypographyComponent(typography.bodyLarge);
-export const BodyM = createTypographyComponent(typography.body);
-export const Small = createTypographyComponent(typography.small);
+export const BodyLarge = createTypographyComponent(typography.bodyLarge, 'body');
+export const BodyM = createTypographyComponent(typography.body, 'body');
+export const Small = createTypographyComponent(typography.small, 'body');
 
 // ─── Label (uppercase, spaced) ────────────────────────────────────────────
 export const Label = createTypographyComponent(typography.label);

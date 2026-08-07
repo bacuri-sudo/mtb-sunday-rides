@@ -9,16 +9,15 @@ import { openUrl } from '@/lib/openUrl';
 import type { Trail } from '@/lib/sanity/types';
 import { Text, ButtonText } from '@/components/Themed';
 import { useColorScheme } from '@/components/useColorScheme';
-import { colors as dsColors, fonts, radii, spacing } from '@/constants/Theme';
+import { colors as dsColors, radii, spacing } from '@/constants/Theme';
 
 type Props = Pick<
   Trail,
-  'meetingPoint' | 'meetingPointLabel' | 'wikilocUrl' | 'gpxUrl' | 'gpxFilename'
+  'meetingPoint' | 'wikilocUrl' | 'gpxUrl' | 'gpxFilename'
 >;
 
 export function TrailActions({
   meetingPoint,
-  meetingPointLabel,
   wikilocUrl,
   gpxUrl,
   gpxFilename,
@@ -63,9 +62,6 @@ export function TrailActions({
         onPress={handleMaps}
         primary
       />
-      <Text style={{ fontSize: 12, fontFamily: fonts.mono, color: dsColors.terrain, marginTop: -spacing.sm, paddingHorizontal: 14 }}>
-        {meetingPointLabel}
-      </Text>
       <ActionButton label="Open on Wikiloc" onPress={handleWikiloc} />
       <ActionButton
         label="Download GPX"

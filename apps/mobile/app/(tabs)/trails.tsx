@@ -1,19 +1,19 @@
 import { SectionList, RefreshControl, StyleSheet } from 'react-native';
 
-import { View, Heading2, BodyM, ButtonText } from '@/components/Themed';
+import { View, Heading2, BodyM } from '@/components/Themed';
 import { QueryStateView } from '@/components/QueryStateView';
 import { TrailListItem } from '@/components/TrailListItem';
+import { DifficultyBadge } from '@/components/DifficultyBadge';
 import { useColorScheme } from '@/components/useColorScheme';
 import { useSanityQuery } from '@/hooks/useSanityQuery';
 import { allTrailsQuery } from '@/lib/sanity/queries';
-import { difficultyConfig } from '@/lib/trail';
 import type { Trail, TrailDifficulty } from '@/lib/sanity/types';
 import Colors from '@/constants/Colors';
 import { colors as dsColors, spacing } from '@/constants/Theme';
 
 const difficultyOrder: TrailDifficulty[] = ['easy', 'easy-medium', 'medium', 'medium-hard', 'hard', 'extreme'];
 
-type Section = { title: string; color: string; data: Trail[] };
+type Section = { difficulty: TrailDifficulty; data: Trail[] };
 
 export default function TrailsScreen() {
   const { data, loading, error, refreshing, refresh, configured } =
@@ -27,7 +27,7 @@ export default function TrailsScreen() {
       const filtered = trails
         .filter((t) => t.difficulty === d)
         .sort((a, b) => a.name.localeCompare(b.name));
-      return { title: difficultyConfig[d].label, color: difficultyConfig[d].color, data: filtered };
+      return { difficulty: d, data: filtered };
     })
     .filter((s) => s.data.length > 0);
 
@@ -68,14 +68,13 @@ export default function TrailsScreen() {
             </View>
           }
           renderItem={({ item }) => <TrailListItem trail={item} />}
-          renderSectionHeader={({ section: { title, color } }) => (
+          renderSectionHeader={({ section: { difficulty } }) => (
             <View
               style={[
                 styles.sectionHeader,
                 { backgroundColor: Colors[colorScheme].background },
               ]}>
-              <View style={{ width: 12, height: 12, borderRadius: 6, backgroundColor: color }} />
-              <ButtonText>{title}</ButtonText>
+              <DifficultyBadge difficulty={difficulty} />
             </View>
           )}
         />

@@ -15,7 +15,7 @@ const sections: Section[] = [
   { slug: 'how-to-participate', title: 'How to participate', content: 'Everything you need to know to join the group rides.' },
   { slug: 'about', title: 'About', content: 'About Rebas do Cerrado and our mission.' },
   { slug: 'contact', title: 'Contact and coordination', content: 'Get in touch with the organizers.' },
-  { slug: 'responsibility-terms', title: 'Responsibility terms', content: 'As there are risks involved in mountain biking, read our Terms of Responsibility before riding with us.' },
+  { slug: 'responsibility-terms', title: 'Terms of Responsibility', content: 'As there are risks involved in mountain biking, read our Terms of Responsibility before riding with us.' },
   { url: 'https://loja.rebas.online/', title: 'Store', content: 'Rebas do Cerrado online store.' },
 ];
 
@@ -47,7 +47,7 @@ export default function MoreScreen() {
           <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingRight: spacing.sm }}>
             <View style={{ flex: 1 }}>
               <Heading3>{section.title}</Heading3>
-              <BodyM style={{ color: dsColors.terrain, marginTop: spacing.xs }}>
+              <BodyM lightColor={dsColors.terrain} darkColor={dsColors.ice} style={{ marginTop: spacing.xs }}>
                 {section.content}
               </BodyM>
             </View>

@@ -21,6 +21,7 @@ export const colors = {
 export const appColors = {
   light: {
     text: colors.deep,
+    body: colors.deep,
     background: colors.white,
     tint: colors.yellow,
     tabIconDefault: colors.terrain,
@@ -32,6 +33,7 @@ export const appColors = {
   },
   dark: {
     text: colors.white,
+    body: colors.ice,
     background: colors.deep,
     tint: colors.yellow,
     tabIconDefault: colors.terrain,

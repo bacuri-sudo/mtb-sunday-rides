@@ -108,7 +108,7 @@ const content: Record<string, { title: string; blocks: Block[] }> = {
     ],
   },
   'responsibility-terms': {
-    title: 'Responsibility terms',
+    title: 'Terms of Responsibility',
     blocks: [
       { type: 'paragraph', text: 'Rebas do Cerrado is not a legal entity, foundation, association, or club. It has no formal organization, headquarters, bylaws, or rules. It is a group of amateur cyclists who ride together for mutual safety support and social interaction. Non-profit, the group encourages respect for nature, civility, respectful coexistence, and the preservation of others\u2019 property.' },
       { type: 'paragraph', text: 'Rebas do Cerrado is not authorized, qualified, or trained to educate or instruct cyclists on riding techniques. Nor does it offer goods or services, tour packages, leisure activities, or extreme sports. Therefore, there is no consumer relationship, atypical contracts, or partnership among its participants.' },
@@ -205,7 +205,7 @@ export default function MoreDetailScreen() {
   return (
     <>
       <Stack.Screen options={{ title: page?.title ?? 'More', headerTitleStyle: { fontFamily: fonts.display } }} />
-      <ScrollView style={{ backgroundColor: colorScheme === 'dark' ? dsColors.olive : dsColors.white }} contentContainerStyle={{ padding: spacing.lg }}>
+      <ScrollView style={{ backgroundColor: colorScheme === 'dark' ? dsColors.deep : dsColors.white }} contentContainerStyle={{ padding: spacing.lg }}>
         {page ? (
           <View style={{ gap: spacing.md }}>
             {page.blocks.map((block, i) =>
