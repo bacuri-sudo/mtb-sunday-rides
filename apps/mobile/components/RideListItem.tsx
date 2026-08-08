@@ -6,6 +6,7 @@ import { TrailStats } from '@/components/TrailStats';
 import { DifficultyBadge } from '@/components/DifficultyBadge';
 import { Text, Label, Display, PillButton } from '@/components/Themed';
 import { useColorScheme } from '@/components/useColorScheme';
+import { useI18n } from '@/components/I18nContext';
 import { formatRideDate } from '@/lib/format';
 import { trailSlug } from '@/lib/trail';
 import type { Ride } from '@/lib/sanity/types';
@@ -21,6 +22,7 @@ type Props = {
 export function RideListItem({ ride, featured }: Props) {
   const router = useRouter();
   const colorScheme = useColorScheme();
+  const { t } = useI18n();
   const { trail } = ride;
   const slug = trailSlug(trail);
 
@@ -28,7 +30,7 @@ export function RideListItem({ ride, featured }: Props) {
     try {
       await openUrl(googleMapsDirectionsUrl(trail.meetingPoint));
     } catch {
-      Alert.alert('Error', 'Could not open Google Maps.');
+      Alert.alert(t('error'), t('couldNotOpenGoogleMaps'));
     }
   }
 
@@ -103,7 +105,7 @@ export function RideListItem({ ride, featured }: Props) {
             variant="primary"
             onPress={handleQuickNavigate}
             icon={<MapPin size={14} color={dsColors.deep} strokeWidth={2.5} />}>
-            Navigate
+            {t('navigate')}
           </PillButton>
         ) : null}
       </View>

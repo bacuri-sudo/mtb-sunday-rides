@@ -10,6 +10,7 @@ import { openUrl } from '@/lib/openUrl';
 import type { Trail } from '@/lib/sanity/types';
 import { PillButton } from '@/components/Themed';
 import { useColorScheme } from '@/components/useColorScheme';
+import { useI18n } from '@/components/I18nContext';
 import { colors as dsColors, radii, spacing } from '@/constants/Theme';
 
 import WikilocIcon from '@/assets/icons/wikiloc.svg';
@@ -27,12 +28,13 @@ export function TrailActions({
   gpxFilename,
 }: Props) {
   const [gpxLoading, setGpxLoading] = useState(false);
+  const { t } = useI18n();
 
   async function handleMaps() {
     try {
       await openUrl(googleMapsDirectionsUrl(meetingPoint));
     } catch {
-      Alert.alert('Error', 'Could not open Google Maps.');
+      Alert.alert(t('error'), t('couldNotOpenGoogleMaps'));
     }
   }
 
@@ -40,20 +42,20 @@ export function TrailActions({
     try {
       await openUrl(wikilocUrl);
     } catch {
-      Alert.alert('Error', 'Could not open Wikiloc.');
+      Alert.alert(t('error'), t('couldNotOpenWikiloc'));
     }
   }
 
   async function handleGpx() {
     if (!gpxUrl) {
-      Alert.alert('GPX unavailable', 'No GPX file uploaded for this trail yet.');
+      Alert.alert(t('gpxUnavailable'), t('noGpxFile'));
       return;
     }
     setGpxLoading(true);
     try {
       await downloadAndShareGpx(gpxUrl, gpxFilename);
     } catch {
-      Alert.alert('Error', 'Could not download the GPX file.');
+      Alert.alert(t('error'), t('couldNotDownloadGpx'));
     } finally {
       setGpxLoading(false);
     }
@@ -61,15 +63,15 @@ export function TrailActions({
 
   return (
     <View style={{ flexDirection: 'row', gap: spacing.sm, alignItems: 'center' }}>
-      <NavigateButton label="Navigate to trailhead" onPress={handleMaps} />
+      <NavigateButton label={t('navigateToTrailhead')} onPress={handleMaps} />
       <IconActionButton
-        label="Open on Wikiloc"
+        label={t('openOnWikiloc')}
         onPress={handleWikiloc}
         disabled={!wikilocUrl}
         icon={<WikilocIcon width={22} height={22} color={dsColors.deep} />}
       />
       <IconActionButton
-        label="Download GPX"
+        label={t('downloadGpx')}
         onPress={handleGpx}
         disabled={!gpxUrl}
         loading={gpxLoading}

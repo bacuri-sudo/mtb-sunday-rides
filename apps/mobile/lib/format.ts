@@ -21,11 +21,8 @@ export function formatDuration(minutes: number): string {
 export function formatRideDate(isoDate: string): string {
   const date = new Date(isoDate);
   return date.toLocaleString(undefined, {
-    weekday: 'long',
     day: 'numeric',
     month: 'long',
-    hour: '2-digit',
-    minute: '2-digit',
   });
 }
 

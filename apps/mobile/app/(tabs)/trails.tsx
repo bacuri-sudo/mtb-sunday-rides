@@ -5,6 +5,7 @@ import { QueryStateView } from '@/components/QueryStateView';
 import { TrailListItem } from '@/components/TrailListItem';
 import { DifficultyBadge } from '@/components/DifficultyBadge';
 import { useColorScheme } from '@/components/useColorScheme';
+import { useI18n } from '@/components/I18nContext';
 import { useSanityQuery } from '@/hooks/useSanityQuery';
 import { usePullToRefresh } from '@/hooks/usePullToRefresh';
 import { allTrailsQuery } from '@/lib/sanity/queries';
@@ -20,6 +21,7 @@ export default function TrailsScreen() {
   const { data, loading, error, refreshing, refresh, configured } =
     useSanityQuery<Trail[]>(allTrailsQuery);
   const colorScheme = useColorScheme();
+  const { t } = useI18n();
 
   const { refreshControl, gestureProps, indicator, translateY } = usePullToRefresh({
     refreshing,
@@ -46,7 +48,7 @@ export default function TrailsScreen() {
       <View style={styles.screen}>
         <Animated.View style={{ flex: 1, transform: [{ translateY }] }}>
           {trails.length > 0 && (
-            <Heading2 style={styles.screenTitle}>Rebas do Cerrado</Heading2>
+            <Heading2 style={styles.screenTitle}>{t('rebasDoCerrado')}</Heading2>
           )}
           <SectionList
             style={styles.list}
@@ -62,9 +64,9 @@ export default function TrailsScreen() {
             {...gestureProps}
             ListEmptyComponent={
               <View style={styles.empty}>
-                <Heading2 style={{ marginBottom: spacing.sm }}>No trails yet</Heading2>
+                <Heading2 style={{ marginBottom: spacing.sm }}>{t('noTrailsYet')}</Heading2>
                 <BodyM style={{ color: dsColors.terrain, textAlign: 'center', maxWidth: 280 }}>
-                  Add trails in Sanity Studio to build the group catalog.
+                  {t('noTrailsYetHint')}
                 </BodyM>
               </View>
             }

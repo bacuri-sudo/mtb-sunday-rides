@@ -8,6 +8,7 @@ import 'react-native-reanimated';
 
 import { useColorScheme } from '@/components/useColorScheme';
 import { ThemeProvider as AppThemeProvider } from '@/components/ThemeContext';
+import { I18nProvider, useI18n } from '@/components/I18nContext';
 import { AgentationWrapper } from '@/components/AgentationWrapper';
 import { appColors, fonts } from '@/constants/Theme';
 
@@ -64,20 +65,23 @@ export default function RootLayout() {
 
   return (
     <AppThemeProvider>
-      <RootLayoutNav />
+      <I18nProvider>
+        <RootLayoutNav />
+      </I18nProvider>
     </AppThemeProvider>
   );
 }
 
 function RootLayoutNav() {
   const colorScheme = useColorScheme();
+  const { t } = useI18n();
 
   return (
     <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
       {Platform.OS === 'web' && (
         <Head>
           <title>Rebas</title>
-          <meta name="description" content="Rebas do Cerrado — Sunday mountain bike rides." />
+          <meta name="description" content={t('metaDescription')} />
         </Head>
       )}
       <Stack
@@ -94,11 +98,11 @@ function RootLayoutNav() {
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
         <Stack.Screen
           name="trail/[slug]"
-          options={{ title: 'Trail', headerBackTitle: 'Back' }}
+          options={{ title: t('trail'), headerBackTitle: t('back') }}
         />
         <Stack.Screen
           name="sandbox"
-          options={{ title: 'Sandbox', headerBackTitle: 'Back' }}
+          options={{ title: 'Sandbox', headerBackTitle: t('back') }}
         />
       </Stack>
       <AgentationWrapper />

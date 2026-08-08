@@ -11,6 +11,7 @@ import { TrailStats } from '@/components/TrailStats';
 import { DifficultyBadge } from '@/components/DifficultyBadge';
 import { Heading1, ButtonText, BodyLarge } from '@/components/Themed';
 import { useColorScheme } from '@/components/useColorScheme';
+import { useI18n } from '@/components/I18nContext';
 import { useSanityQuery } from '@/hooks/useSanityQuery';
 import { trailBySlugQuery } from '@/lib/sanity/queries';
 import type { Trail } from '@/lib/sanity/types';
@@ -22,6 +23,7 @@ export default function TrailDetailScreen() {
   const slugValue = typeof slug === 'string' ? slug : '';
   const colorScheme = useColorScheme();
   const dark = colorScheme === 'dark';
+  const { t } = useI18n();
   const headerMuted = dark ? dsColors.white70 : dsColors.terrain;
   const coverHeight = Math.round(windowHeight * 0.35);
   const titleBarHeight = 56;
@@ -43,7 +45,7 @@ export default function TrailDetailScreen() {
   if (!slugValue) {
     return (
       <>
-        <Stack.Screen options={{ title: 'Trail' }} />
+        <Stack.Screen options={{ title: t('trail') }} />
         <View
           style={{
             flex: 1,
@@ -51,7 +53,7 @@ export default function TrailDetailScreen() {
             alignItems: 'center',
             padding: spacing['2xl'],
           }}>
-          <Heading1>Trail not found</Heading1>
+          <Heading1>{t('trailNotFound')}</Heading1>
         </View>
       </>
     );
@@ -80,7 +82,7 @@ export default function TrailDetailScreen() {
               alignItems: 'center',
               padding: spacing['2xl'],
             }}>
-            <Heading1>Trail not found</Heading1>
+            <Heading1>{t('trailNotFound')}</Heading1>
           </View>
         ) : (
           <View style={{ flex: 1 }}>

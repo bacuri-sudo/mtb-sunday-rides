@@ -3,6 +3,7 @@ import { View } from 'react-native';
 
 import { Display, Text } from '@/components/Themed';
 import { useColorScheme } from '@/components/useColorScheme';
+import { useI18n } from '@/components/I18nContext';
 import { appColors, colors as dsColors, fonts, spacing } from '@/constants/Theme';
 
 type Props = {
@@ -15,6 +16,7 @@ type Props = {
 
 export function TrailPhoto({ photoUrl, name, height = 180, overlay = false, zIndex }: Props) {
   const colorScheme = useColorScheme();
+  const { t } = useI18n();
 
   if (!photoUrl) {
     return (
@@ -26,7 +28,7 @@ export function TrailPhoto({ photoUrl, name, height = 180, overlay = false, zInd
           justifyContent: 'center',
         }}>
         <Text style={{ fontFamily: fonts.mono, fontSize: 14, color: dsColors.terrain }}>
-          No photo
+          {t('noPhoto')}
         </Text>
       </View>
     );
@@ -38,7 +40,7 @@ export function TrailPhoto({ photoUrl, name, height = 180, overlay = false, zInd
         source={{ uri: photoUrl }}
         style={{ width: '100%', height }}
         contentFit="cover"
-        accessibilityLabel={`Photo of ${name}`}
+        accessibilityLabel={t('photoOf', { name })}
       />
       {overlay && (
         <View
