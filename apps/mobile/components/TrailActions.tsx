@@ -60,7 +60,7 @@ export function TrailActions({
   }
 
   return (
-    <View style={{ flexDirection: 'row', gap: spacing.sm }}>
+    <View style={{ flexDirection: 'row', gap: spacing.sm, alignItems: 'center' }}>
       <NavigateButton label="Navigate to trailhead" onPress={handleMaps} />
       <IconActionButton
         label="Open on Wikiloc"
@@ -86,7 +86,7 @@ function NavigateButton({ label, onPress }: { label: string; onPress: () => void
         flatStyle(
           {
             flex: 1,
-            height: 52,
+            height: 38,
             borderRadius: radii.full,
             backgroundColor: dsColors.yellow,
             flexDirection: 'row',
@@ -102,7 +102,7 @@ function NavigateButton({ label, onPress }: { label: string; onPress: () => void
         )
       }
       onPress={onPress}>
-      <MapPin size={16} color={dsColors.deep} strokeWidth={2.5} />
+      <MapPin size={14} color={dsColors.deep} strokeWidth={2.5} />
       <ButtonText style={{ color: dsColors.deep }}>{label}</ButtonText>
     </Pressable>
   );
@@ -134,8 +134,8 @@ function IconActionButton({
       style={({ pressed }) =>
         flatStyle(
           {
-            width: 52,
-            height: 52,
+            width: 38,
+            height: 38,
             borderRadius: 9999,
             borderWidth: 1,
             borderColor: colorScheme === 'dark' ? dsColors.yellow : dsColors.deep,

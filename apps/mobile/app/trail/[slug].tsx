@@ -184,8 +184,8 @@ export default function TrailDetailScreen() {
               borderTopWidth: 1,
               borderTopColor: dsColors.ice,
               paddingHorizontal: spacing.lg,
-              paddingTop: 7,
-              paddingBottom: spacing.md + insets.bottom,
+              paddingTop: spacing.md,
+              paddingBottom: spacing.sm + insets.bottom,
               boxSizing: 'border-box',
               ...(Platform.OS === 'web'
                 ? ({ boxShadow: '0 -4px 16px 0 rgba(22,27,19,0.08)' } as object)
