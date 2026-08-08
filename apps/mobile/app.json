@@ -28,8 +28,8 @@
       "bundler": "metro",
       "output": "static",
       "favicon": "./assets/images/favicon.png",
-      "name": "MTB Sunday Rides",
-      "shortName": "MTB Rides",
+      "name": "Rebas",
+      "shortName": "Rebas",
       "themeColor": "#2d6a4f",
       "backgroundColor": "#ffffff"
     },

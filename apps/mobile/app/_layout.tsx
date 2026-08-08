@@ -1,7 +1,9 @@
 import { useFonts } from 'expo-font';
 import { DarkTheme, DefaultTheme, Stack, ThemeProvider } from 'expo-router';
+import Head from 'expo-router/head';
 import * as SplashScreen from 'expo-splash-screen';
 import { useEffect } from 'react';
+import { Platform } from 'react-native';
 import 'react-native-reanimated';
 
 import { useColorScheme } from '@/components/useColorScheme';
@@ -72,6 +74,12 @@ function RootLayoutNav() {
 
   return (
     <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
+      {Platform.OS === 'web' && (
+        <Head>
+          <title>Rebas</title>
+          <meta name="description" content="Rebas do Cerrado — Sunday mountain bike rides." />
+        </Head>
+      )}
       <Stack
         screenOptions={{
           headerStyle: {
