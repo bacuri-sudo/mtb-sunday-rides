@@ -3,6 +3,7 @@ import { Animated, FlatList, StyleSheet } from 'react-native';
 import { View, Heading2, BodyM } from '@/components/Themed';
 import { QueryStateView } from '@/components/QueryStateView';
 import { RideListItem } from '@/components/RideListItem';
+import { useI18n } from '@/components/I18nContext';
 import { useSanityQuery } from '@/hooks/useSanityQuery';
 import { usePullToRefresh } from '@/hooks/usePullToRefresh';
 import { upcomingRidesQuery } from '@/lib/sanity/queries';
@@ -12,6 +13,7 @@ import { colors as dsColors, spacing } from '@/constants/Theme';
 export default function RidesScreen() {
   const { data, loading, error, refreshing, refresh, configured } =
     useSanityQuery<Ride[]>(upcomingRidesQuery);
+  const { t } = useI18n();
 
   const { refreshControl, gestureProps, indicator, translateY } = usePullToRefresh({
     refreshing,
@@ -41,14 +43,14 @@ export default function RidesScreen() {
             {...gestureProps}
             ListHeaderComponent={
               rides.length > 0 ? (
-                <Heading2 style={{ marginBottom: spacing.lg }}>Next Sunday rides</Heading2>
+                <Heading2 style={{ marginBottom: spacing.lg }}>{t('nextRides')}</Heading2>
               ) : null
             }
             ListEmptyComponent={
               <View style={styles.empty}>
-                <Heading2 style={{ marginBottom: spacing.sm }}>No upcoming rides</Heading2>
+                <Heading2 style={{ marginBottom: spacing.sm }}>{t('noUpcomingRides')}</Heading2>
                 <BodyM style={{ color: dsColors.terrain, textAlign: 'center', maxWidth: 280 }}>
-                  Schedule a ride in Sanity Studio to show it here.
+                  {t('noUpcomingRidesHint')}
                 </BodyM>
               </View>
             }

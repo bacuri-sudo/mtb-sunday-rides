@@ -8,6 +8,7 @@ import {
 import type { Trail } from '@/lib/sanity/types';
 import { DifficultyBadge } from '@/components/DifficultyBadge';
 import { useColorScheme } from '@/components/useColorScheme';
+import { useI18n } from '@/components/I18nContext';
 import { colors as dsColors, fonts, spacing } from '@/constants/Theme';
 
 type Props = Pick<
@@ -73,6 +74,7 @@ export function TrailStats({
   showBadge = true,
 }: Props) {
   const colorScheme = useColorScheme();
+  const { t } = useI18n();
   const start = startTime ?? DEFAULT_START_TIME;
   const labelColor = light
     ? dsColors.terrain
@@ -94,13 +96,13 @@ export function TrailStats({
         gap: spacing.lg,
       }}>
       {showBadge && <DifficultyBadge difficulty={difficulty} light={light} />}
-      <StatItem label="Distance" value={formatDistanceKm(distanceKm)} labelColor={labelColor} valueColor={valueColor} />
+      <StatItem label={t('distance')} value={formatDistanceKm(distanceKm)} labelColor={labelColor} valueColor={valueColor} />
       <Divider />
-      <StatItem label="Climb" value={formatClimbCompact(climbingMeters)} labelColor={labelColor} valueColor={valueColor} />
+      <StatItem label={t('climb')} value={formatClimbCompact(climbingMeters)} labelColor={labelColor} valueColor={valueColor} />
       <Divider />
-      <StatItem label="Start" value={start} labelColor={labelColor} valueColor={valueColor} />
+      <StatItem label={t('start')} value={start} labelColor={labelColor} valueColor={valueColor} />
       <Divider />
-      <StatItem label="ETA" value={formatDuration(estimatedMinutes)} labelColor={labelColor} valueColor={valueColor} />
+      <StatItem label={t('eta')} value={formatDuration(estimatedMinutes)} labelColor={labelColor} valueColor={valueColor} />
     </View>
   );
 }

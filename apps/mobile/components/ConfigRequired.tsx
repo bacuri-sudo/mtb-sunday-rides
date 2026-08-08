@@ -1,9 +1,11 @@
 import { View } from 'react-native';
 
 import { Heading2, BodyM } from '@/components/Themed';
+import { useI18n } from '@/components/I18nContext';
 import { spacing } from '@/constants/Theme';
 
 export function ConfigRequired() {
+  const { t } = useI18n();
   return (
     <View
       style={{
@@ -13,15 +15,14 @@ export function ConfigRequired() {
         padding: spacing['2xl'],
       }}>
       <Heading2 style={{ marginBottom: spacing.md }}>
-        Sanity not configured
+        {t('sanityNotConfigured')}
       </Heading2>
       <BodyM
         style={{
           textAlign: 'center',
           maxWidth: 320,
         }}>
-        Copy apps/mobile/.env.example to .env and set EXPO_PUBLIC_SANITY_PROJECT_ID
-        to your Sanity project ID.
+        {t('sanityConfigHint')}
       </BodyM>
     </View>
   );

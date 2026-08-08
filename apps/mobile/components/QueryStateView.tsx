@@ -3,6 +3,7 @@ import { ActivityIndicator } from 'react-native';
 
 import { ConfigRequired } from '@/components/ConfigRequired';
 import { View, BodyM, PillButton } from '@/components/Themed';
+import { useI18n } from '@/components/I18nContext';
 import { colors as dsColors, spacing } from '@/constants/Theme';
 
 type Props = {
@@ -20,6 +21,8 @@ export function QueryStateView({
   onRetry,
   children,
 }: Props) {
+  const { t } = useI18n();
+
   if (!configured) {
     return <ConfigRequired />;
   }
@@ -52,7 +55,7 @@ export function QueryStateView({
             fontWeight: '700',
             marginBottom: spacing.sm,
           }}>
-          Could not load data
+          {t('couldNotLoadData')}
         </BodyM>
         <BodyM
           style={{
@@ -64,7 +67,7 @@ export function QueryStateView({
           {error.message}
         </BodyM>
         <PillButton variant="primary" onPress={onRetry}>
-          Try again
+          {t('tryAgain')}
         </PillButton>
       </View>
     );

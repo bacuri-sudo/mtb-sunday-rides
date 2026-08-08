@@ -3,10 +3,12 @@ import { Tabs } from 'expo-router';
 
 import Colors from '@/constants/Colors';
 import { useColorScheme } from '@/components/useColorScheme';
+import { useI18n } from '@/components/I18nContext';
 import { colors as dsColors, fonts } from '@/constants/Theme';
 
 export default function TabLayout() {
   const colorScheme = useColorScheme();
+  const { t } = useI18n();
 
   return (
     <Tabs
@@ -32,7 +34,7 @@ export default function TabLayout() {
       <Tabs.Screen
         name="index"
         options={{
-          title: 'Rides',
+          title: t('tabRides'),
           tabBarIcon: ({ color }) => (
             <SymbolView
               name={{
@@ -49,7 +51,7 @@ export default function TabLayout() {
       <Tabs.Screen
         name="trails"
         options={{
-          title: 'Trails',
+          title: t('tabTrails'),
           tabBarIcon: ({ color }) => (
             <SymbolView
               name={{
@@ -66,7 +68,7 @@ export default function TabLayout() {
       <Tabs.Screen
         name="more"
         options={{
-          title: 'More',
+          title: t('tabMore'),
           tabBarIcon: ({ color }) => (
             <SymbolView
               name={{

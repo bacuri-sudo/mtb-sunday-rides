@@ -1,17 +1,18 @@
 import type { TrailDifficulty } from '@/lib/sanity/types';
+import type { TranslationKey } from '@/lib/i18n/en';
 
 import { difficultyColors } from '@/constants/Theme';
 
 export const difficultyConfig: Record<
   TrailDifficulty,
-  { label: string; color: string }
+  { labelKey: TranslationKey; color: string }
 > = {
-  easy: { label: 'Easy', color: difficultyColors.easy },
-  'easy-medium': { label: 'Easy / Medium', color: difficultyColors['easy-medium'] },
-  medium: { label: 'Medium', color: difficultyColors.medium },
-  'medium-hard': { label: 'Medium / Hard', color: difficultyColors['medium-hard'] },
-  hard: { label: 'Hard', color: difficultyColors.hard },
-  extreme: { label: 'Extreme', color: difficultyColors.extreme },
+  easy: { labelKey: 'difficultyEasy', color: difficultyColors.easy },
+  'easy-medium': { labelKey: 'difficultyEasyMedium', color: difficultyColors['easy-medium'] },
+  medium: { labelKey: 'difficultyMedium', color: difficultyColors.medium },
+  'medium-hard': { labelKey: 'difficultyMediumHard', color: difficultyColors['medium-hard'] },
+  hard: { labelKey: 'difficultyHard', color: difficultyColors.hard },
+  extreme: { labelKey: 'difficultyExtreme', color: difficultyColors.extreme },
 };
 
 export function trailSlug(trail: { slug: { current: string } }): string {
