@@ -1,4 +1,5 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import type { QueryParams } from '@sanity/client';
 
 import { isSanityConfigured, sanityClient } from '@/lib/sanity/client';
 
@@ -24,36 +25,43 @@ export function useSanityQuery<T>(
   const [refreshing, setRefreshing] = useState(false);
 
   const paramsKey = params ? JSON.stringify(params) : '';
+  const queryParams = useMemo(
+    () => (paramsKey ? (JSON.parse(paramsKey) as QueryParams) : undefined),
+    [paramsKey]
+  );
 
   const fetchData = useCallback(async () => {
-    if (!configured) {
-      setLoading(false);
-      setData(null);
-      setError(null);
-      return;
-    }
+    if (!configured) return;
 
     try {
-      setError(null);
-      const result = await sanityClient.fetch<T>(query, params ?? {});
+      const result = queryParams
+        ? await sanityClient.fetch<T>(query, queryParams)
+        : await sanityClient.fetch<T>(query);
       setData(result);
+      setError(null);
     } catch (err) {
       setError(err instanceof Error ? err : new Error('Failed to load data'));
     } finally {
       setLoading(false);
     }
-  }, [configured, query, paramsKey]);
+  }, [configured, query, queryParams]);
 
   useEffect(() => {
-    setLoading(configured);
-    fetchData();
-  }, [fetchData, configured]);
+    // Defer past the effect's synchronous execution so the async fetch's
+    // setState calls land in a normal callback phase (avoids a cascading
+    // render on mount).
+    const task = setTimeout(fetchData, 0);
+    return () => clearTimeout(task);
+  }, [fetchData]);
 
   const refresh = useCallback(async () => {
     if (!configured) return;
     setRefreshing(true);
-    await fetchData();
-    setRefreshing(false);
+    try {
+      await fetchData();
+    } finally {
+      setRefreshing(false);
+    }
   }, [configured, fetchData]);
 
   return { data, loading, error, refreshing, refresh, configured };

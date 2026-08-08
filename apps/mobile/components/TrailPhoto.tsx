@@ -49,7 +49,7 @@ export function TrailPhoto({ photoUrl, name, height = 180, overlay = false, zInd
           }}>
           <Display
             style={{
-              color: '#fff',
+              color: dsColors.white,
               textShadowOffset: { width: 2, height: 2 },
               textShadowRadius: 0,
               textShadowColor: appColors[colorScheme].tint,

@@ -2,7 +2,7 @@ import { View, Text } from 'react-native';
 
 import { difficultyConfig } from '@/lib/trail';
 import type { TrailDifficulty } from '@/lib/sanity/types';
-import { radii, fonts } from '@/constants/Theme';
+import { colors as dsColors, fonts, radii } from '@/constants/Theme';
 
 type Props = {
   difficulty: TrailDifficulty;
@@ -18,11 +18,11 @@ export function DifficultyBadge({ difficulty, light }: Props) {
         paddingHorizontal: 8,
         paddingVertical: 3,
         borderRadius: radii.sm,
-        backgroundColor: light ? '#578872' : color,
+        backgroundColor: light ? dsColors.sage : color,
       }}>
       <Text
         style={{
-          color: '#fff',
+          color: dsColors.white,
           fontSize: 12,
           fontFamily: fonts.mono,
         }}>

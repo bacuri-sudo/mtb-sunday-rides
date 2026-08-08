@@ -1,4 +1,4 @@
-import { Fragment, useRef } from 'react';
+import { Fragment, useState } from 'react';
 import { Animated, Linking, Platform, Pressable, ScrollView, Text, View, useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
@@ -14,7 +14,7 @@ import { useColorScheme } from '@/components/useColorScheme';
 import { useSanityQuery } from '@/hooks/useSanityQuery';
 import { trailBySlugQuery } from '@/lib/sanity/queries';
 import type { Trail } from '@/lib/sanity/types';
-import { colors as dsColors, fonts, radii, spacing } from '@/constants/Theme';
+import { colors as dsColors, fonts, radii, shadows, spacing } from '@/constants/Theme';
 
 export default function TrailDetailScreen() {
   const { height: windowHeight } = useWindowDimensions();
@@ -22,12 +22,12 @@ export default function TrailDetailScreen() {
   const slugValue = typeof slug === 'string' ? slug : '';
   const colorScheme = useColorScheme();
   const dark = colorScheme === 'dark';
-  const headerMuted = dark ? 'rgba(255,255,255,0.7)' : dsColors.terrain;
+  const headerMuted = dark ? dsColors.white70 : dsColors.terrain;
   const coverHeight = Math.round(windowHeight * 0.35);
   const titleBarHeight = 56;
   const insets = useSafeAreaInsets();
   const actionBarHeight = 52 + spacing.sm + spacing.md + insets.bottom;
-  const scrollY = useRef(new Animated.Value(0)).current;
+  const [scrollY] = useState(() => new Animated.Value(0));
   const titleBarOpacity = scrollY.interpolate({
     inputRange: [0, coverHeight, coverHeight + 24],
     outputRange: [0, 0, 1],
@@ -188,7 +188,7 @@ export default function TrailDetailScreen() {
               paddingBottom: spacing.sm + insets.bottom,
               boxSizing: 'border-box',
               ...(Platform.OS === 'web'
-                ? ({ boxShadow: '0 -4px 16px 0 rgba(22,27,19,0.08)' } as object)
+                ? ({ boxShadow: shadows.bar.boxShadow } as object)
                 : {}),
             }}>
             <TrailActions
@@ -235,7 +235,7 @@ function BackButton() {
       onPress={() => router.back()}
       hitSlop={8}
       style={{
-        backgroundColor: 'rgba(255,255,255,0.6)',
+        backgroundColor: dsColors.white60,
         borderRadius: radii.md,
         marginLeft: spacing.sm,
         width: 32,

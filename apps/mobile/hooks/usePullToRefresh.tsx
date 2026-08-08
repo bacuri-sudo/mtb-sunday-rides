@@ -1,5 +1,5 @@
-import { useCallback, useEffect, useRef } from 'react';
-import { ActivityIndicator, Animated, Platform, RefreshControl, View } from 'react-native';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { ActivityIndicator, Animated, Platform, RefreshControl } from 'react-native';
 
 import { colors as dsColors } from '@/constants/Theme';
 
@@ -21,8 +21,8 @@ export function usePullToRefresh({
   const touchStartY = useRef<number | null>(null);
   const scrollY = useRef(0);
   const pastThreshold = useRef(false);
-  const translateY = useRef(new Animated.Value(0)).current;
-  const spinnerOpacity = useRef(new Animated.Value(0)).current;
+  const [translateY] = useState(() => new Animated.Value(0));
+  const [spinnerOpacity] = useState(() => new Animated.Value(0));
 
   useEffect(() => {
     if (!isWeb || refreshing) return;

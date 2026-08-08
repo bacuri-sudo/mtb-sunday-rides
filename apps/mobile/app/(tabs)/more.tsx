@@ -3,7 +3,7 @@ import { ExternalLink, Monitor, Moon, Sun } from 'lucide-react-native';
 import { useRouter } from 'expo-router';
 
 import { BodyM, Heading2, Heading3 } from '@/components/Themed';
-import { colors as dsColors, spacing } from '@/constants/Theme';
+import { colors as dsColors, radii, spacing } from '@/constants/Theme';
 import { useThemePreference } from '@/components/ThemeContext';
 
 type Section =
@@ -98,7 +98,7 @@ const styles = StyleSheet.create({
     flex: 1,
     alignItems: 'center',
     paddingVertical: spacing.md,
-    borderRadius: 12,
+    borderRadius: radii.md,
     borderWidth: 1,
     borderColor: dsColors.ice,
   },

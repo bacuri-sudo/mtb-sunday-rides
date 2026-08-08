@@ -4,7 +4,7 @@ import { MapPin } from 'lucide-react-native';
 
 import { TrailStats } from '@/components/TrailStats';
 import { DifficultyBadge } from '@/components/DifficultyBadge';
-import { Text, Label, ButtonText, Display } from '@/components/Themed';
+import { Text, Label, Display, PillButton } from '@/components/Themed';
 import { useColorScheme } from '@/components/useColorScheme';
 import { formatRideDate } from '@/lib/format';
 import { trailSlug } from '@/lib/trail';
@@ -36,7 +36,7 @@ export function RideListItem({ ride, featured }: Props) {
   const cardBg = featured
     ? isDark
       ? dsColors.olive
-      : '#f3f4f3'
+      : dsColors.featuredBg
     : isDark
       ? dsColors.deep
       : dsColors.white;
@@ -46,7 +46,7 @@ export function RideListItem({ ride, featured }: Props) {
       ? dsColors.olive
       : dsColors.ice;
   const textColor = isDark ? dsColors.ice : dsColors.deep;
-  const mutedText = isDark ? 'rgba(255,255,255,0.7)' : dsColors.terrain;
+  const mutedText = isDark ? dsColors.white70 : dsColors.terrain;
 
   return (
     <Pressable
@@ -98,22 +98,13 @@ export function RideListItem({ ride, featured }: Props) {
         </View>
 
         {featured ? (
-          <Pressable
+          <PillButton
+            size="sm"
+            variant="primary"
             onPress={handleQuickNavigate}
-            style={({ pressed }) => ({
-              paddingVertical: 12,
-              paddingHorizontal: spacing.lg,
-              backgroundColor: dsColors.yellow,
-              borderRadius: radii.full,
-              alignItems: 'center',
-              justifyContent: 'center',
-              flexDirection: 'row',
-              gap: spacing.sm,
-              opacity: pressed ? 0.85 : 1,
-            })}>
-            <MapPin size={14} color={dsColors.deep} strokeWidth={2.5} />
-            <ButtonText style={{ color: dsColors.deep }}>Navigate</ButtonText>
-          </Pressable>
+            icon={<MapPin size={14} color={dsColors.deep} strokeWidth={2.5} />}>
+            Navigate
+          </PillButton>
         ) : null}
       </View>
 

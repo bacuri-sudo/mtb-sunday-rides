@@ -15,7 +15,7 @@ export default function NotFoundScreen() {
           padding: spacing.xl,
         }}>
         <Display style={{ marginBottom: spacing.md }}>
-          This screen doesn't exist.
+          This screen doesn&apos;t exist.
         </Display>
 
         <Link href="/" asChild>

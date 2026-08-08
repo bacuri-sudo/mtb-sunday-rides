@@ -27,30 +27,23 @@ function getSystemScheme(): ResolvedScheme {
 }
 
 function useSystemScheme(): ResolvedScheme {
-  // Native builds: react-native's Appearance hook is reliable.
-  if (Platform.OS !== 'web') {
-    return useRNColorScheme() === 'dark' ? 'dark' : 'light';
-  }
-
-  // Web: react-native-web only updates its color scheme on media-query *change*
-  // events, so the initial value stays "light" when the page loads already in
-  // dark mode (a change event never fires). Read matchMedia directly for a
-  // correct initial value and re-assert it after mount instead of waiting for a
-  // change event.
+  // Hooks must run unconditionally: use the platform's color scheme hook on
+  // native, and read matchMedia directly on web (react-native-web only
+  // updates the Appearance value on *change* events, so the initial value
+  // stays "light" when the page loads already in dark mode).
+  const rnScheme = useRNColorScheme();
+  const isWeb = Platform.OS === 'web';
   const [scheme, setScheme] = useState<ResolvedScheme>(getSystemScheme);
   useEffect(() => {
+    if (!isWeb) return;
     if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return;
     const mq = window.matchMedia(DARK_QUERY);
     const apply = () => setScheme(mq.matches ? 'dark' : 'light');
     apply();
     mq.addEventListener('change', apply);
     return () => mq.removeEventListener('change', apply);
-  }, []);
-  return scheme;
-}
-
-function resolve(pref: ThemePreference): ResolvedScheme {
-  return pref === 'system' ? getSystemScheme() : pref;
+  }, [isWeb]);
+  return isWeb ? scheme : rnScheme === 'dark' ? 'dark' : 'light';
 }
 
 type Store = {
@@ -81,7 +74,11 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 
   const [hydrated, setHydrated] = useState(!isStaticHydration);
   useEffect(() => {
-    if (isStaticHydration) setHydrated(true);
+    if (!isStaticHydration) return;
+    // Flip after the next paint so the hydration commit renders 'light'
+    // (matching SSR) and this update lands as a normal post-hydration commit.
+    const raf = requestAnimationFrame(() => setHydrated(true));
+    return () => cancelAnimationFrame(raf);
   }, []);
 
   const resolved = useMemo(() => {
