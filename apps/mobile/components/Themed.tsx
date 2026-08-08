@@ -2,12 +2,20 @@
  * Santa Rita Design System — Themed Components
  * Light/Dark mode aware Text and View with typography presets.
  */
-import { Text as DefaultText, View as DefaultView, type TextStyle } from 'react-native';
+import type { ReactNode } from 'react';
+import {
+  Pressable,
+  Text as DefaultText,
+  View as DefaultView,
+  type PressableProps,
+  type TextStyle,
+  type ViewStyle,
+} from 'react-native';
 
 import { useColorScheme } from './useColorScheme';
 
 import Colors from '@/constants/Colors';
-import { fonts, typography, colors as dsColors } from '@/constants/Theme';
+import { fonts, radii, typography, colors as dsColors } from '@/constants/Theme';
 
 type ThemeProps = {
   lightColor?: string;
@@ -103,24 +111,34 @@ export const ButtonText = createTypographyComponent(typography.button);
 export const NavText = createTypographyComponent(typography.nav);
 
 // ─── Pill Button component ────────────────────────────────────────────────
-import { Pressable, type PressableProps, type ViewStyle } from 'react-native';
-import { radii } from '@/constants/Theme';
-
 type ButtonVariant = 'primary' | 'secondary' | 'ghost';
+type ButtonSize = 'md' | 'sm';
 
 type ButtonProps = PressableProps & {
   variant?: ButtonVariant;
+  size?: ButtonSize;
+  icon?: ReactNode;
   style?: ViewStyle;
   children: string;
 };
 
 const buttonBase: ViewStyle = {
+  flexDirection: 'row',
   paddingVertical: 14,
   paddingHorizontal: 32,
   borderRadius: radii.full,
   alignItems: 'center',
   justifyContent: 'center',
   gap: 8,
+};
+
+const buttonSizes: Record<ButtonSize, ViewStyle> = {
+  md: {},
+  sm: {
+    height: 38,
+    paddingVertical: 0,
+    paddingHorizontal: 24,
+  },
 };
 
 const buttonVariants: Record<ButtonVariant, ViewStyle> = {
@@ -148,6 +166,8 @@ const buttonTextVariants: Record<ButtonVariant, { default: string }> = {
 
 export function PillButton({
   variant = 'primary',
+  size = 'md',
+  icon,
   style,
   children,
   ...props
@@ -161,11 +181,13 @@ export function PillButton({
       style={({ pressed }) => [
         buttonBase,
         buttonVariants[variant],
+        buttonSizes[size],
         pressed && { transform: [{ scale: 0.98 }] },
         props.disabled && { opacity: 0.35 },
         style,
       ]}
       {...props}>
+      {icon}
       <DefaultText
         style={{
           fontFamily: fonts.mono,

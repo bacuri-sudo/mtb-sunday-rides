@@ -9,7 +9,7 @@ import { flatStyle } from '@/lib/styles';
 import { difficultyConfig, trailSlug } from '@/lib/trail';
 import type { Trail } from '@/lib/sanity/types';
 import { useColorScheme } from '@/components/useColorScheme';
-import { colors as dsColors, fonts, radii, spacing } from '@/constants/Theme';
+import { colors as dsColors, fonts, radii, shadows, spacing } from '@/constants/Theme';
 
 type Props = {
   trail: Trail;
@@ -34,8 +34,7 @@ export function TrailListItem({ trail, compact }: Props) {
             backgroundColor: dark ? dsColors.olive : dsColors.white,
             borderWidth: 1,
             borderColor: dark ? dsColors.olive : dsColors.ice,
-            boxShadow: '0 2px 8px 0 rgba(0,0,0,0.04)',
-            elevation: 2,
+            ...shadows.card,
           },
           pressed && { opacity: 0.9 }
         )
@@ -51,7 +50,7 @@ export function TrailListItem({ trail, compact }: Props) {
             }}>
             <Display
               style={{
-                color: '#fff',
+                color: dsColors.white,
                 textShadowOffset: { width: 2, height: 2 },
                 textShadowRadius: 0,
                 textShadowColor: dsColors.yellow,
@@ -80,11 +79,11 @@ export function TrailListItem({ trail, compact }: Props) {
         />
         {!compact && (
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
-            <MapPin size={12} stroke={dark ? 'rgba(255,255,255,0.7)' : dsColors.terrain} />
+            <MapPin size={12} stroke={dark ? dsColors.white70 : dsColors.terrain} />
             <Text
               style={{
                 fontSize: 12,
-                color: dark ? 'rgba(255,255,255,0.7)' : dsColors.terrain,
+                color: dark ? dsColors.white70 : dsColors.terrain,
                 fontFamily: fonts.mono,
                 flex: 1,
               }}

@@ -90,7 +90,7 @@ export default function SandboxScreen() {
       ))}
       <Divider />
 
-      <SectionTitle>App Theme Colors ({colorScheme})</SectionTitle>
+      <SectionTitle>{`App Theme Colors (${colorScheme})`}</SectionTitle>
       {Object.entries(currentAppColors).map(([name, hex]) => (
         <Swatch key={name} name={name} color={hex} />
       ))}

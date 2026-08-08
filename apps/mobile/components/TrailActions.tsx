@@ -8,7 +8,7 @@ import { downloadAndShareGpx } from '@/lib/gpx';
 import { googleMapsDirectionsUrl } from '@/lib/maps';
 import { openUrl } from '@/lib/openUrl';
 import type { Trail } from '@/lib/sanity/types';
-import { Text, ButtonText } from '@/components/Themed';
+import { PillButton } from '@/components/Themed';
 import { useColorScheme } from '@/components/useColorScheme';
 import { colors as dsColors, radii, spacing } from '@/constants/Theme';
 
@@ -81,30 +81,14 @@ export function TrailActions({
 
 function NavigateButton({ label, onPress }: { label: string; onPress: () => void }) {
   return (
-    <Pressable
-      style={({ pressed }) =>
-        flatStyle(
-          {
-            flex: 1,
-            height: 38,
-            borderRadius: radii.full,
-            backgroundColor: dsColors.yellow,
-            flexDirection: 'row',
-            alignItems: 'center',
-            justifyContent: 'center',
-            gap: spacing.sm,
-            transform: pressed ? [{ scale: 0.98 }] : [],
-          },
-          pressed && {
-            boxShadow: `0 4px 12px 0 ${dsColors.yellow}4D`,
-            elevation: 4,
-          }
-        )
-      }
-      onPress={onPress}>
-      <MapPin size={14} color={dsColors.deep} strokeWidth={2.5} />
-      <ButtonText style={{ color: dsColors.deep }}>{label}</ButtonText>
-    </Pressable>
+    <PillButton
+      size="sm"
+      variant="primary"
+      onPress={onPress}
+      icon={<MapPin size={14} color={dsColors.deep} strokeWidth={2.5} />}
+      style={{ flex: 1 }}>
+      {label}
+    </PillButton>
   );
 }
 
@@ -123,7 +107,7 @@ function IconActionButton({
 }) {
   const colorScheme = useColorScheme();
   const muted = disabled || loading;
-  const iconColor = colorScheme === 'dark' ? dsColors.ice : '#2D6A4F';
+  const iconColor = colorScheme === 'dark' ? dsColors.ice : dsColors.brand;
   const clonedIcon =
     isValidElement<{ color?: string }>(icon) && typeof icon.type === 'function'
       ? cloneElement(icon, { color: muted ? dsColors.terrain : iconColor })
@@ -136,7 +120,7 @@ function IconActionButton({
           {
             width: 38,
             height: 38,
-            borderRadius: 9999,
+            borderRadius: radii.full,
             borderWidth: 1,
             borderColor: colorScheme === 'dark' ? dsColors.yellow : dsColors.deep,
             backgroundColor: 'transparent',

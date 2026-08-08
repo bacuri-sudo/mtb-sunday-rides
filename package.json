@@ -19,5 +19,8 @@
     "studio": "npm run dev --workspace=mtb-sunday-rides-studio",
     "studio:deploy": "npm run deploy --workspace=mtb-sunday-rides-studio"
   },
-  "version": "1.0.0"
+  "version": "1.0.0",
+  "devDependencies": {
+    "eslint": "^9.39.5"
+  }
 }
