@@ -10,9 +10,10 @@ type Props = {
   name: string;
   height?: number;
   overlay?: boolean;
+  zIndex?: number;
 };
 
-export function TrailPhoto({ photoUrl, name, height = 180, overlay = false }: Props) {
+export function TrailPhoto({ photoUrl, name, height = 180, overlay = false, zIndex }: Props) {
   const colorScheme = useColorScheme();
 
   if (!photoUrl) {
@@ -32,7 +33,7 @@ export function TrailPhoto({ photoUrl, name, height = 180, overlay = false }: Pr
   }
 
   return (
-    <View style={{ position: 'relative' }}>
+    <View style={{ position: 'relative', zIndex }}>
       <Image
         source={{ uri: photoUrl }}
         style={{ width: '100%', height }}

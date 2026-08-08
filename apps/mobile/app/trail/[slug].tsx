@@ -1,5 +1,6 @@
-import { Fragment } from 'react';
-import { Linking, Platform, Pressable, ScrollView, Text, View, useWindowDimensions } from 'react-native';
+import { Fragment, useRef } from 'react';
+import { Animated, Linking, Platform, Pressable, ScrollView, Text, View, useWindowDimensions } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import { MapPin } from 'lucide-react-native';
 
@@ -9,6 +10,7 @@ import { TrailPhoto } from '@/components/TrailPhoto';
 import { TrailStats } from '@/components/TrailStats';
 import { DifficultyBadge } from '@/components/DifficultyBadge';
 import { Heading1, ButtonText, BodyLarge } from '@/components/Themed';
+import { useColorScheme } from '@/components/useColorScheme';
 import { useSanityQuery } from '@/hooks/useSanityQuery';
 import { trailBySlugQuery } from '@/lib/sanity/queries';
 import type { Trail } from '@/lib/sanity/types';
@@ -18,6 +20,19 @@ export default function TrailDetailScreen() {
   const { height: windowHeight } = useWindowDimensions();
   const { slug } = useLocalSearchParams<{ slug: string }>();
   const slugValue = typeof slug === 'string' ? slug : '';
+  const colorScheme = useColorScheme();
+  const dark = colorScheme === 'dark';
+  const headerMuted = dark ? 'rgba(255,255,255,0.7)' : dsColors.terrain;
+  const coverHeight = Math.round(windowHeight * 0.35);
+  const titleBarHeight = 56;
+  const insets = useSafeAreaInsets();
+  const actionBarHeight = 52 + spacing.sm + spacing.md + insets.bottom;
+  const scrollY = useRef(new Animated.Value(0)).current;
+  const titleBarOpacity = scrollY.interpolate({
+    inputRange: [0, coverHeight, coverHeight + 24],
+    outputRange: [0, 0, 1],
+    extrapolate: 'clamp',
+  });
 
   const { data, loading, error, refresh, configured } = useSanityQuery<Trail | null>(
     trailBySlugQuery,
@@ -49,8 +64,7 @@ export default function TrailDetailScreen() {
           title: '',
           headerTransparent: true,
           headerBackground: () => null,
-          headerLeft: () =>
-            Platform.OS === 'web' ? null : <BackButton />,
+          headerLeft: () => <BackButton />,
         }}
       />
       <QueryStateView
@@ -69,20 +83,52 @@ export default function TrailDetailScreen() {
             <Heading1>Trail not found</Heading1>
           </View>
         ) : (
-          <ScrollView contentContainerStyle={{ paddingBottom: 32 }}>
-            <TrailPhoto photoUrl={data.photoUrl} name={data.name} height={Math.round(windowHeight * 0.35)} overlay />
+          <View style={{ flex: 1 }}>
+            <ScrollView
+              contentContainerStyle={{ paddingBottom: actionBarHeight + spacing.md }}
+              onScroll={Animated.event(
+                [{ nativeEvent: { contentOffset: { y: scrollY } } }],
+                { useNativeDriver: false }
+              )}
+              scrollEventThrottle={16}>
+            <TrailPhoto photoUrl={data.photoUrl} name={data.name} height={coverHeight} overlay zIndex={12} />
 
-            {/* Trail header card: olive bg, badge on top, sticky on web */}
+            {/* Sticky title bar (Figma 189:3076): background always visible, overlaps the cover bottom; only the title fades in (parallax) once the cover scrolls out */}
             <View
               style={{
-                backgroundColor: dsColors.olive,
+                height: titleBarHeight,
+                marginTop: -titleBarHeight,
+                backgroundColor: dark ? dsColors.olive : dsColors.ice,
+                justifyContent: 'center',
+                paddingLeft: 52,
+                paddingRight: spacing.lg,
+                ...(Platform.OS === 'web'
+                  ? ({ position: 'sticky', top: 0, zIndex: 11 } as object)
+                  : {}),
+              }}>
+              <Animated.View style={{ opacity: titleBarOpacity }}>
+                <Heading1
+                  numberOfLines={1}
+                  style={{
+                    color: dark ? dsColors.white : dsColors.deep,
+                    transform: [{ translateY: 4 }],
+                  }}>
+                  {data.name}
+                </Heading1>
+              </Animated.View>
+            </View>
+
+            {/* Trail header card: themed bg, badge on top, sticky below the title bar on web */}
+            <View
+              style={{
+                backgroundColor: dark ? dsColors.olive : dsColors.ice,
                 paddingHorizontal: spacing.lg,
                 paddingVertical: spacing.md,
                 gap: 10,
                 borderBottomLeftRadius: 18,
                 borderBottomRightRadius: 18,
                 ...(Platform.OS === 'web'
-                  ? ({ position: 'sticky', top: 0, zIndex: 10 } as object)
+                  ? ({ position: 'sticky', top: titleBarHeight, zIndex: 10 } as object)
                   : {}),
               }}>
               <DifficultyBadge difficulty={data.difficulty} />
@@ -94,19 +140,18 @@ export default function TrailDetailScreen() {
                     climbingMeters={data.climbingMeters}
                     estimatedMinutes={data.estimatedMinutes}
                     startTime={data.startTime}
-                    light
                     showBadge={false}
                   />
                 </View>
                 <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
                   <View style={{ paddingHorizontal: 2, paddingVertical: 4 }}>
-                    <MapPin size={12} stroke="rgba(255,255,255,0.7)" />
+                    <MapPin size={12} stroke={headerMuted} />
                   </View>
                   <Text
                     style={{
                       fontSize: 12,
                       lineHeight: 18,
-                      color: 'rgba(255,255,255,0.7)',
+                      color: headerMuted,
                       fontFamily: fonts.mono,
                       flex: 1,
                     }}
@@ -124,17 +169,36 @@ export default function TrailDetailScreen() {
                   <LinkedText text={data.description} />
                 </BodyLarge>
               </View>
-
-              <View style={{ marginTop: spacing.sm }}>
-                <TrailActions
-                  meetingPoint={data.meetingPoint}
-                  wikilocUrl={data.wikilocUrl}
-                  gpxUrl={data.gpxUrl}
-                  gpxFilename={data.gpxFilename}
-                />
-              </View>
             </View>
           </ScrollView>
+
+          {/* Fixed action bar: always visible at the bottom of the page */}
+          <View
+            style={{
+              position: 'absolute',
+              left: 0,
+              right: 0,
+              bottom: 0,
+              height: 72 + insets.bottom,
+              backgroundColor: dark ? dsColors.olive : dsColors.white,
+              borderTopWidth: 1,
+              borderTopColor: dsColors.ice,
+              paddingHorizontal: spacing.lg,
+              paddingTop: 7,
+              paddingBottom: spacing.md + insets.bottom,
+              boxSizing: 'border-box',
+              ...(Platform.OS === 'web'
+                ? ({ boxShadow: '0 -4px 16px 0 rgba(22,27,19,0.08)' } as object)
+                : {}),
+            }}>
+            <TrailActions
+              meetingPoint={data.meetingPoint}
+              wikilocUrl={data.wikilocUrl}
+              gpxUrl={data.gpxUrl}
+              gpxFilename={data.gpxFilename}
+            />
+          </View>
+          </View>
         )}
       </QueryStateView>
     </>
@@ -174,13 +238,13 @@ function BackButton() {
         backgroundColor: 'rgba(255,255,255,0.6)',
         borderRadius: radii.md,
         marginLeft: spacing.sm,
-        width: 40,
-        height: 40,
+        width: 32,
+        height: 32,
         alignItems: 'center',
         justifyContent: 'center',
         ...(Platform.OS === 'web' ? { backdropFilter: 'blur(20px)' as any } : {}),
       }}>
-      <ButtonText style={{ color: dsColors.deep, fontSize: 20 }}>←</ButtonText>
+      <ButtonText style={{ color: dsColors.deep, fontSize: 16 }}>←</ButtonText>
     </Pressable>
   );
 }

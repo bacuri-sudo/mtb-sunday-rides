@@ -74,10 +74,16 @@ export function TrailStats({
 }: Props) {
   const colorScheme = useColorScheme();
   const start = startTime ?? DEFAULT_START_TIME;
-  const labelColor =
-    light || colorScheme === 'dark' ? 'rgba(255,255,255,0.7)' : dsColors.terrain;
-  const valueColor =
-    light || colorScheme === 'dark' ? '#fff' : dsColors.deep;
+  const labelColor = light
+    ? dsColors.terrain
+    : colorScheme === 'dark'
+      ? 'rgba(255,255,255,0.7)'
+      : dsColors.terrain;
+  const valueColor = light
+    ? dsColors.deep
+    : colorScheme === 'dark'
+      ? '#fff'
+      : dsColors.deep;
 
   return (
     <View
