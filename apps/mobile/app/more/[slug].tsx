@@ -4,7 +4,7 @@ import { useState } from 'react';
 
 import { BodyM, Heading3 } from '@/components/Themed';
 import { useColorScheme } from '@/components/useColorScheme';
-import { colors as dsColors, fonts, spacing } from '@/constants/Theme';
+import { colors as dsColors, fonts, radii, spacing } from '@/constants/Theme';
 
 type Block =
   | { type: 'heading' | 'paragraph'; text: string; align?: 'center'; marginTop?: number; constrained?: boolean }
@@ -166,14 +166,14 @@ function ContactForm() {
   return (
     <View style={{ gap: spacing.md }}>
       <TextInput
-        style={{ borderWidth: 1, borderColor: dsColors.ice, borderRadius: 8, padding: spacing.sm, fontFamily: fonts.mono, color: dsColors.deep }}
+        style={{ borderWidth: 1, borderColor: dsColors.ice, borderRadius: radii.md, padding: spacing.sm, fontFamily: fonts.mono, color: dsColors.deep }}
         placeholder="Name"
         placeholderTextColor={dsColors.terrain}
         value={name}
         onChangeText={setName}
       />
       <TextInput
-        style={{ borderWidth: 1, borderColor: dsColors.ice, borderRadius: 8, padding: spacing.sm, fontFamily: fonts.mono, color: dsColors.deep }}
+        style={{ borderWidth: 1, borderColor: dsColors.ice, borderRadius: radii.md, padding: spacing.sm, fontFamily: fonts.mono, color: dsColors.deep }}
         placeholder="Email"
         placeholderTextColor={dsColors.terrain}
         value={email}
@@ -181,14 +181,14 @@ function ContactForm() {
         keyboardType="email-address"
       />
       <TextInput
-        style={{ borderWidth: 1, borderColor: dsColors.ice, borderRadius: 8, padding: spacing.sm, fontFamily: fonts.mono, color: dsColors.deep, minHeight: 100, textAlignVertical: 'top' }}
+        style={{ borderWidth: 1, borderColor: dsColors.ice, borderRadius: radii.md, padding: spacing.sm, fontFamily: fonts.mono, color: dsColors.deep, minHeight: 100, textAlignVertical: 'top' }}
         placeholder="Message"
         placeholderTextColor={dsColors.terrain}
         value={message}
         onChangeText={setMessage}
         multiline
       />
-      <TouchableOpacity onPress={() => setSent(true)} style={{ backgroundColor: dsColors.olive, padding: spacing.sm, borderRadius: 8, alignItems: 'center' }}>
+      <TouchableOpacity onPress={() => setSent(true)} style={{ backgroundColor: dsColors.olive, padding: spacing.sm, borderRadius: radii.md, alignItems: 'center' }}>
         <BodyM style={{ color: dsColors.white, fontFamily: fonts.display }}>Send Message</BodyM>
       </TouchableOpacity>
     </View>
@@ -215,13 +215,13 @@ export default function MoreDetailScreen() {
                 <View key={i} style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.lg, marginTop: spacing.md }}>
                   {block.items.map((item, j) => (
                     <View key={j} style={{ width: '47%', alignItems: 'center', gap: 4 }}>
-                      <Image source={{ uri: item.photo }} style={{ width: 120, height: 120, borderRadius: 60 }} resizeMode="cover" />
+                      <Image source={{ uri: item.photo }} style={{ width: 120, height: 120, borderRadius: radii.full }} resizeMode="cover" />
                       <BodyM style={{ textAlign: 'center', fontSize: 12 }}>{item.name}</BodyM>
                     </View>
                   ))}
                 </View>
               ) : block.type === 'image' ? (
-                <Image key={i} source={{ uri: block.source }} style={{ width: imageWidth, height: block.aspectRatio ? undefined : (block.height ?? 300), aspectRatio: block.aspectRatio, borderRadius: 8, alignSelf: 'center', backgroundColor: dsColors.ice }} />
+                <Image key={i} source={{ uri: block.source }} style={{ width: imageWidth, height: block.aspectRatio ? undefined : (block.height ?? 300), aspectRatio: block.aspectRatio, borderRadius: radii.md, alignSelf: 'center', backgroundColor: dsColors.ice }} />
               ) : block.type === 'bullets' ? (
                 <View key={i} style={{ gap: spacing.xs }}>
                   {block.items.map((item, j) => (

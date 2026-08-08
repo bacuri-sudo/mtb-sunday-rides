@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import { ActivityIndicator } from 'react-native';
 
 import { ConfigRequired } from '@/components/ConfigRequired';
-import { Text, View, BodyM, PillButton } from '@/components/Themed';
+import { View, BodyM, PillButton } from '@/components/Themed';
 import { colors as dsColors, spacing } from '@/constants/Theme';
 
 type Props = {

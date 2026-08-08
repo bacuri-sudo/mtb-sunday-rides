@@ -5,6 +5,7 @@
  * Colors, fonts, spacing, and typography presets.
  * Fonts: Staatliches (display) · Space Mono (everything else)
  */
+import type { TextStyle } from 'react-native';
 
 // ─── Colors ───────────────────────────────────────────────────────────────
 export const colors = {
@@ -15,6 +16,21 @@ export const colors = {
   white: '#ffffff',
   yellow: '#f8b275',
   forest: '#e2ffcc',
+  brand: '#2d6a4f',
+  sage: '#578872',
+  featuredBg: '#f3f4f3',
+  white70: 'rgba(255,255,255,0.7)',
+  white60: 'rgba(255,255,255,0.6)',
+} as const;
+
+// Difficulty accent palette (trail difficulty marker colors)
+export const difficultyColors = {
+  easy: colors.brand,
+  'easy-medium': '#5a8f6b',
+  medium: '#1d6ea5',
+  'medium-hard': '#d4a847',
+  hard: colors.yellow,
+  extreme: colors.deep,
 } as const;
 
 // ─── Light / Dark app themes ──────────────────────────────────────────────
@@ -91,11 +107,13 @@ export const shadows = {
     boxShadow: `0 8px 24px 0 ${colors.yellow}4D`,
     elevation: 8,
   },
+  bar: {
+    boxShadow: '0 -4px 16px 0 rgba(22,27,19,0.08)',
+    elevation: 8,
+  },
 } as const;
 
 // ─── Typography Presets ───────────────────────────────────────────────────
-import type { TextStyle } from 'react-native';
-
 type TypographyPreset = {
   fontFamily: string;
   fontSize: number;

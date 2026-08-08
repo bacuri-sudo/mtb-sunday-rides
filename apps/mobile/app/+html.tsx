@@ -1,6 +1,8 @@
 import { ScrollViewStyleReset } from 'expo-router/html';
 import type { ReactNode } from 'react';
 
+import { colors } from '@/constants/Theme';
+
 // This file is web-only and used to configure the root HTML for every
 // web page during static rendering.
 // The contents of this function only run in Node.js environments and
@@ -40,7 +42,7 @@ export default function Root({ children }: { children: ReactNode }) {
     try { pref = localStorage.getItem('theme-preference'); } catch (e) {}
     var apply = function () {
       var dark = pref === 'dark' || (pref !== 'light' && mq.matches);
-      var bg = dark ? '#161b13' : '#ffffff';
+      var bg = dark ? '${colors.deep}' : '${colors.white}';
       document.documentElement.style.backgroundColor = bg;
       document.body.style.backgroundColor = bg;
       document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
@@ -59,8 +61,7 @@ export default function Root({ children }: { children: ReactNode }) {
   );
 }
 
-const designSystemWebStyles = `
-:root {
+const designSystemWebStyles = `:root {
   --sr-deep: #161b13;
   --sr-olive: #2d3329;
   --sr-terrain: #84907f;

@@ -77,12 +77,12 @@ export function TrailStats({
   const labelColor = light
     ? dsColors.terrain
     : colorScheme === 'dark'
-      ? 'rgba(255,255,255,0.7)'
+      ? dsColors.white70
       : dsColors.terrain;
   const valueColor = light
     ? dsColors.deep
     : colorScheme === 'dark'
-      ? '#fff'
+      ? dsColors.white
       : dsColors.deep;
 
   return (
