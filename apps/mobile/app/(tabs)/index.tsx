@@ -1,26 +1,51 @@
+import { useMemo } from 'react';
 import { Animated, FlatList, StyleSheet } from 'react-native';
 
-import { View, Heading2, BodyM } from '@/components/Themed';
+import { View, Heading2, BodyM, Eyebrow } from '@/components/Themed';
 import { QueryStateView } from '@/components/QueryStateView';
 import { RideListItem } from '@/components/RideListItem';
-import { useI18n } from '@/components/I18nContext';
+import { useI18n, type Language } from '@/components/I18nContext';
 import { useSanityQuery } from '@/hooks/useSanityQuery';
 import { usePullToRefresh } from '@/hooks/usePullToRefresh';
 import { upcomingRidesQuery } from '@/lib/sanity/queries';
 import type { Ride } from '@/lib/sanity/types';
+import { formatMonthHeader } from '@/lib/format';
 import { colors as dsColors, spacing } from '@/constants/Theme';
+
+type MonthItem = { type: 'month'; key: string; label: string };
+type RideItem = { type: 'ride'; key: string; ride: Ride; featured: boolean };
+type ListItem = MonthItem | RideItem;
+
+function buildListItems(rides: Ride[], language: Language): ListItem[] {
+  const items: ListItem[] = [];
+  let lastMonthKey = '';
+  rides.forEach((ride, index) => {
+    const monthKey = ride.date.slice(0, 7);
+    if (monthKey !== lastMonthKey) {
+      items.push({
+        type: 'month',
+        key: `month-${monthKey}`,
+        label: formatMonthHeader(ride.date, language),
+      });
+      lastMonthKey = monthKey;
+    }
+    items.push({ type: 'ride', key: `ride-${ride._id}`, ride, featured: index === 0 });
+  });
+  return items;
+}
 
 export default function RidesScreen() {
   const { data, loading, error, refreshing, refresh, configured } =
     useSanityQuery<Ride[]>(upcomingRidesQuery);
-  const { t } = useI18n();
+  const { t, language } = useI18n();
 
   const { refreshControl, gestureProps, indicator, translateY } = usePullToRefresh({
     refreshing,
     onRefresh: refresh,
   });
 
-  const rides = data ?? [];
+  const rides = useMemo(() => data ?? [], [data]);
+  const items = useMemo(() => buildListItems(rides, language), [rides, language]);
 
   return (
     <QueryStateView
@@ -32,8 +57,8 @@ export default function RidesScreen() {
         <Animated.View style={{ flex: 1, transform: [{ translateY }] }}>
           <FlatList
             style={styles.list}
-            data={rides}
-            keyExtractor={(item) => item._id}
+            data={items}
+            keyExtractor={(item) => item.key}
             contentContainerStyle={[
               styles.listContent,
               rides.length === 0 && styles.listContentEmpty,
@@ -54,9 +79,15 @@ export default function RidesScreen() {
                 </BodyM>
               </View>
             }
-            renderItem={({ item, index }) => (
-              <RideListItem ride={item} featured={index === 0} />
-            )}
+            renderItem={({ item }) =>
+              item.type === 'month' ? (
+                <View style={styles.monthHeader}>
+                  <Eyebrow style={{ color: dsColors.terrain }}>{item.label}</Eyebrow>
+                </View>
+              ) : (
+                <RideListItem ride={item.ride} featured={item.featured} />
+              )
+            }
           />
         </Animated.View>
         {indicator}
@@ -78,6 +109,10 @@ const styles = StyleSheet.create({
   },
   listContentEmpty: {
     flexGrow: 1,
+  },
+  monthHeader: {
+    paddingTop: spacing.xl,
+    paddingBottom: spacing.sm,
   },
   empty: {
     paddingTop: spacing['4xl'],

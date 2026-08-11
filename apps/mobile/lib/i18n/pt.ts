@@ -53,7 +53,7 @@ export const pt: Translations = {
   eta: 'Duração',
 
   // Trail actions
-  navigateToTrailhead: 'Navegar até o início da trilha',
+  navigateToTrailhead: 'Navegar para trilha',
   openOnWikiloc: 'Abrir no Wikiloc',
   downloadGpx: 'Baixar GPX',
 
@@ -98,7 +98,7 @@ export const pt: Translations = {
   difficultyMedium: 'Média',
   difficultyMediumHard: 'Média / Difícil',
   difficultyHard: 'Difícil',
-  difficultyExtreme: 'Extremo',
+  difficultyExtreme: 'Desafiando Limites',
 
   // Meta
   metaDescription: 'Rebas do Cerrado — pedaladas de mountain bike aos domingos.',

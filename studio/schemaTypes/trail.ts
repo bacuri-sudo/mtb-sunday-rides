@@ -66,17 +66,12 @@ export const trail = defineType({
       type: 'string',
     }),
     defineField({
-      name: 'meetingPointLabel',
-      title: 'Meeting point / trail head',
-      description: 'Human-readable name shown in the app (e.g. "Main parking lot")',
-      type: 'string',
-      validation: (rule) => rule.required(),
-    }),
-    defineField({
       name: 'meetingPoint',
-      title: 'Meeting point coordinates',
-      description: 'Used to open Google Maps driving directions',
-      type: 'geopoint',
+      title: 'Meeting point / trail head',
+      description:
+        'Select an existing meeting point, or create a new one from here (pick "Create new meeting point")',
+      type: 'reference',
+      to: [{ type: 'meetingPoint' }],
       validation: (rule) => rule.required(),
     }),
     defineField({

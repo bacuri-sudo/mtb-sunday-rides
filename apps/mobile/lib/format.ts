@@ -18,11 +18,27 @@ export function formatDuration(minutes: number): string {
   return `${hours}h ${mins}min`;
 }
 
-export function formatRideDate(isoDate: string): string {
+export function formatRideDate(isoDate: string, language: 'pt' | 'en' = 'en'): string {
   const date = new Date(isoDate);
+  if (language === 'pt') {
+    return date.toLocaleString('pt-BR', {
+      day: '2-digit',
+      month: '2-digit',
+      year: 'numeric',
+    });
+  }
   return date.toLocaleString(undefined, {
     day: 'numeric',
     month: 'long',
+  });
+}
+
+export function formatMonthHeader(isoDate: string, language: 'pt' | 'en' = 'en'): string {
+  const date = new Date(isoDate);
+  const locale = language === 'pt' ? 'pt-BR' : 'en-US';
+  return date.toLocaleString(locale, {
+    month: 'long',
+    year: 'numeric',
   });
 }
 
