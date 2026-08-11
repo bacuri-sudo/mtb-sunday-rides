@@ -15,4 +15,5 @@ export const structure: StructureResolver = (S) =>
       S.divider(),
       S.documentTypeListItem('ride').title('All Sunday rides'),
       S.documentTypeListItem('trail').title('Trails'),
+      S.documentTypeListItem('meetingPoint').title('Meeting points'),
     ]);
