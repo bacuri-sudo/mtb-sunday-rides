@@ -22,7 +22,7 @@ type Props = {
 export function RideListItem({ ride, featured }: Props) {
   const router = useRouter();
   const colorScheme = useColorScheme();
-  const { t } = useI18n();
+  const { t, language } = useI18n();
   const { trail } = ride;
   const slug = trailSlug(trail);
 
@@ -43,7 +43,9 @@ export function RideListItem({ ride, featured }: Props) {
       ? dsColors.deep
       : dsColors.white;
   const cardBorder = isDark
-    ? dsColors.ice
+    ? featured
+      ? dsColors.ice
+      : dsColors.terrain
     : featured
       ? dsColors.olive
       : dsColors.ice;
@@ -73,42 +75,36 @@ export function RideListItem({ ride, featured }: Props) {
           {trail.name}
         </Display>
         <View style={{ paddingTop: 4 }}>
-          <Label style={{ color: textColor }}>{formatRideDate(ride.date)}</Label>
+          <Label style={{ color: textColor }}>{formatRideDate(ride.date, language)}</Label>
         </View>
       </View>
 
       {/* Difficulty */}
       <DifficultyBadge difficulty={trail.difficulty} light={featured} />
 
-      {/* Stats + featured Navigate */}
-      <View
-        style={{
-          flexDirection: 'row',
-          alignItems: 'center',
-          paddingVertical: spacing.sm,
-          gap: spacing.md,
-        }}>
-        <View style={{ flex: 1 }}>
-          <TrailStats
-            difficulty={trail.difficulty}
-            distanceKm={trail.distanceKm}
-            climbingMeters={trail.climbingMeters}
-            estimatedMinutes={trail.estimatedMinutes}
-            light={!isDark}
-            showBadge={false}
-          />
-        </View>
-
-        {featured ? (
-          <PillButton
-            size="sm"
-            variant="primary"
-            onPress={handleQuickNavigate}
-            icon={<MapPin size={14} color={dsColors.deep} strokeWidth={2.5} />}>
-            {t('navigate')}
-          </PillButton>
-        ) : null}
+      {/* Stats */}
+      <View style={{ paddingVertical: spacing.sm }}>
+        <TrailStats
+          difficulty={trail.difficulty}
+          distanceKm={trail.distanceKm}
+          climbingMeters={trail.climbingMeters}
+          estimatedMinutes={trail.estimatedMinutes}
+          light={!isDark}
+          showBadge={false}
+        />
       </View>
+
+      {/* Featured Navigate */}
+      {featured ? (
+        <PillButton
+          size="sm"
+          variant="primary"
+          onPress={handleQuickNavigate}
+          icon={<MapPin size={14} color={dsColors.deep} strokeWidth={2.5} />}
+          style={{ alignSelf: 'stretch' }}>
+          {t('navigate')}
+        </PillButton>
+      ) : null}
 
       {/* Notes */}
       {ride.notes ? (

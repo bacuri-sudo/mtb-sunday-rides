@@ -19,7 +19,7 @@ export default function TabLayout() {
         sceneStyle: { flex: 1, backgroundColor: Colors[colorScheme].background },
         tabBarStyle: {
           backgroundColor: colorScheme === 'dark' ? dsColors.olive : dsColors.white,
-          borderTopColor: dsColors.ice,
+          borderTopColor: colorScheme === 'dark' ? dsColors.terrain : dsColors.ice,
           borderTopWidth: 1,
           height: 72,
           paddingBottom: 12,
