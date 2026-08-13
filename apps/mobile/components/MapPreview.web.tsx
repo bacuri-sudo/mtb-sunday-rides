@@ -6,6 +6,7 @@ import 'leaflet/dist/leaflet.css';
 import { radii } from '@/constants/Theme';
 import { fetchGpxTrack } from '@/lib/gpx';
 import type { MapProvider } from '@/lib/mapProviders';
+import { applyGestureLock } from '@/lib/gestureLock';
 
 type Props = {
   provider: MapProvider;
@@ -31,6 +32,7 @@ export function MapPreview({ provider, gpxUrl, height = 240 }: Props) {
           attributionControl: false,
         });
         mapRef.current = map;
+        applyGestureLock(map);
         L.tileLayer(provider.tileUrl, {
           maxZoom: provider.maxZoom,
           ...(provider.retina ? { detectRetina: true } : {}),
