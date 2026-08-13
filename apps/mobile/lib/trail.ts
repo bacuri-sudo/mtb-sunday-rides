@@ -3,6 +3,8 @@ import type { TranslationKey } from '@/lib/i18n/en';
 
 import { difficultyColors } from '@/constants/Theme';
 
+export const difficultyOrder: TrailDifficulty[] = ['easy', 'easy-medium', 'medium', 'medium-hard', 'hard', 'extreme'];
+
 export const difficultyConfig: Record<
   TrailDifficulty,
   { labelKey: TranslationKey; color: string }

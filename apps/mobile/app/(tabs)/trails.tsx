@@ -9,11 +9,10 @@ import { useI18n } from '@/components/I18nContext';
 import { useSanityQuery } from '@/hooks/useSanityQuery';
 import { usePullToRefresh } from '@/hooks/usePullToRefresh';
 import { allTrailsQuery } from '@/lib/sanity/queries';
+import { difficultyOrder } from '@/lib/trail';
 import type { Trail, TrailDifficulty } from '@/lib/sanity/types';
 import Colors from '@/constants/Colors';
 import { colors as dsColors, spacing } from '@/constants/Theme';
-
-const difficultyOrder: TrailDifficulty[] = ['easy', 'easy-medium', 'medium', 'medium-hard', 'hard', 'extreme'];
 
 type Section = { difficulty: TrailDifficulty; data: Trail[] };
 

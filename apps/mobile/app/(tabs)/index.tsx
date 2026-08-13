@@ -10,6 +10,7 @@ import { usePullToRefresh } from '@/hooks/usePullToRefresh';
 import { upcomingRidesQuery } from '@/lib/sanity/queries';
 import type { Ride } from '@/lib/sanity/types';
 import { formatMonthHeader } from '@/lib/format';
+import { difficultyOrder } from '@/lib/trail';
 import { colors as dsColors, spacing } from '@/constants/Theme';
 
 type MonthItem = { type: 'month'; key: string; label: string };
@@ -19,7 +20,8 @@ type ListItem = MonthItem | RideItem;
 function buildListItems(rides: Ride[], language: Language): ListItem[] {
   const items: ListItem[] = [];
   let lastMonthKey = '';
-  rides.forEach((ride, index) => {
+  const nextSunday = rides[0]?.date.slice(0, 10);
+  rides.forEach((ride) => {
     const monthKey = ride.date.slice(0, 7);
     if (monthKey !== lastMonthKey) {
       items.push({
@@ -29,7 +31,12 @@ function buildListItems(rides: Ride[], language: Language): ListItem[] {
       });
       lastMonthKey = monthKey;
     }
-    items.push({ type: 'ride', key: `ride-${ride._id}`, ride, featured: index === 0 });
+    items.push({
+      type: 'ride',
+      key: `ride-${ride._id}`,
+      ride,
+      featured: ride.date.slice(0, 10) === nextSunday,
+    });
   });
   return items;
 }
@@ -44,7 +51,14 @@ export default function RidesScreen() {
     onRefresh: refresh,
   });
 
-  const rides = useMemo(() => data ?? [], [data]);
+  const rides = useMemo(() => {
+    const rank = new Map(difficultyOrder.map((difficulty, index) => [difficulty, index]));
+    return [...(data ?? [])].sort((a, b) => {
+      const byDate = a.date.localeCompare(b.date);
+      if (byDate !== 0) return byDate;
+      return (rank.get(b.trail.difficulty) ?? 0) - (rank.get(a.trail.difficulty) ?? 0);
+    });
+  }, [data]);
   const items = useMemo(() => buildListItems(rides, language), [rides, language]);
 
   return (
