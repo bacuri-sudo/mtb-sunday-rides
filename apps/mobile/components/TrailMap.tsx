@@ -39,6 +39,7 @@ export function TrailMap({ gpxUrl, height = 280 }: Props) {
           javaScriptEnabled
           domStorageEnabled
           originWhitelist={['*']}
+          scrollEnabled={false}
         />
       )}
     </View>

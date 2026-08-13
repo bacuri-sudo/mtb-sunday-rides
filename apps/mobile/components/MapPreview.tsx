@@ -41,6 +41,7 @@ export function MapPreview({ provider, gpxUrl, height = 240 }: Props) {
           javaScriptEnabled
           domStorageEnabled
           originWhitelist={['*']}
+          scrollEnabled={false}
         />
       )}
     </View>

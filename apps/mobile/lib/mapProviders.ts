@@ -69,12 +69,12 @@ export const mapProviders: MapProvider[] = [
   },
   {
     id: 'maptiler-satellite',
-    name: 'Satellite',
+    name: 'Satellite + labels',
     vendor: 'MapTiler',
     description:
-      'High-res satellite. Needs a free MapTiler key in EXPO_PUBLIC_MAPTILER_API_KEY.',
+      'High-res satellite with place and trail labels. Needs a free MapTiler key in EXPO_PUBLIC_MAPTILER_API_KEY.',
     tileUrl: withQueryParam(
-      'https://api.maptiler.com/maps/satellite/{z}/{x}/{y}.jpg',
+      'https://api.maptiler.com/maps/hybrid/{z}/{x}/{y}.jpg',
       'key',
       MAPTILER_KEY
     ),
@@ -100,4 +100,12 @@ export const mapProviders: MapProvider[] = [
 
 export function getStadiaProvider(): MapProvider {
   return mapProviders.find((p) => p.id === 'stadia-alidade-satellite')!;
+}
+
+export function getMapTilerProvider(): MapProvider {
+  return mapProviders.find((p) => p.id === 'maptiler-satellite')!;
+}
+
+export function getDefaultProvider(): MapProvider {
+  return getMapTilerProvider();
 }

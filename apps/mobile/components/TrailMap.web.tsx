@@ -5,7 +5,8 @@ import 'leaflet/dist/leaflet.css';
 
 import { radii } from '@/constants/Theme';
 import { fetchGpxTrack } from '@/lib/gpx';
-import { stadiaAttribution, stadiaTileUrl } from '@/lib/tiles';
+import { getDefaultProvider } from '@/lib/mapProviders';
+import { applyGestureLock } from '@/lib/gestureLock';
 
 type Props = {
   gpxUrl: string;
@@ -30,10 +31,12 @@ export function TrailMap({ gpxUrl, height = 280 }: Props) {
           attributionControl: false,
         });
         mapRef.current = map;
-        L.tileLayer(stadiaTileUrl(), {
-          maxZoom: 20,
-          detectRetina: true,
-          attribution: stadiaAttribution,
+        applyGestureLock(map);
+        const provider = getDefaultProvider();
+        L.tileLayer(provider.tileUrl, {
+          maxZoom: provider.maxZoom,
+          detectRetina: provider.retina,
+          attribution: provider.attribution,
         }).addTo(map);
         L.polyline(
           points.map((p) => [p.lat, p.lng]),
