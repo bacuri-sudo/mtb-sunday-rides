@@ -6,6 +6,7 @@ import { MapPin } from 'lucide-react-native';
 
 import { QueryStateView } from '@/components/QueryStateView';
 import { TrailActions } from '@/components/TrailActions';
+import { TrailMap } from '@/components/TrailMap';
 import { TrailPhoto } from '@/components/TrailPhoto';
 import { TrailStats } from '@/components/TrailStats';
 import { DifficultyBadge } from '@/components/DifficultyBadge';
@@ -41,6 +42,7 @@ export default function TrailDetailScreen() {
     { slug: slugValue },
     { enabled: Boolean(slugValue) }
   );
+  const gpxUrl = data?.gpxUrl ?? null;
 
   if (!slugValue) {
     return (
@@ -164,7 +166,10 @@ export default function TrailDetailScreen() {
               </View>
             </View>
 
-            <View style={{ padding: spacing.lg, gap: spacing.md }}>
+            <View style={{ padding: spacing.lg, gap: spacing['2xl'] }}>
+              {/* Section: Route map */}
+              {gpxUrl && <TrailMap gpxUrl={gpxUrl} />}
+
               {/* Section: Description */}
               <View>
                 <BodyLarge style={{ marginBottom: spacing.lg }}>
