@@ -104,6 +104,10 @@ function RootLayoutNav() {
           name="sandbox"
           options={{ title: 'Sandbox', headerBackTitle: t('back') }}
         />
+        <Stack.Screen
+          name="maps"
+          options={{ title: 'Map providers', headerBackTitle: t('back') }}
+        />
       </Stack>
       <AgentationWrapper />
     </ThemeProvider>
