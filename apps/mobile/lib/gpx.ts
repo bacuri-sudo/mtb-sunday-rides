@@ -2,6 +2,34 @@ import * as FileSystem from 'expo-file-system/legacy';
 import * as Sharing from 'expo-sharing';
 import { Linking, Platform } from 'react-native';
 
+export type LatLng = {
+  lat: number;
+  lng: number;
+};
+
+export async function fetchGpxTrack(url: string): Promise<LatLng[]> {
+  const response = await fetch(url);
+  if (!response.ok) {
+    throw new Error(`Failed to load GPX (${response.status})`);
+  }
+  const text = await response.text();
+  return parseGpxTrack(text);
+}
+
+export function parseGpxTrack(gpx: string): LatLng[] {
+  const points: LatLng[] = [];
+  const trkptRegex = /<trkpt\b[^>]*>/g;
+  let match: RegExpExecArray | null;
+  while ((match = trkptRegex.exec(gpx)) !== null) {
+    const lat = match[0].match(/lat=["']([-+0-9.]+)["']/);
+    const lng = match[0].match(/lon=["']([-+0-9.]+)["']/);
+    if (lat && lng) {
+      points.push({ lat: parseFloat(lat[1]), lng: parseFloat(lng[1]) });
+    }
+  }
+  return points;
+}
+
 export async function downloadAndShareGpx(
   url: string,
   filename?: string | null
