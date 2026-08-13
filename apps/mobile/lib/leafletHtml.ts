@@ -1,9 +1,12 @@
 import type { LatLng } from '@/lib/gpx';
-import { stadiaTileUrl } from '@/lib/tiles';
+import { getStadiaProvider, type MapProvider } from '@/lib/mapProviders';
 
-export function buildTrailMapHtml(points: LatLng[]): string {
+export function buildTrailMapHtml(
+  points: LatLng[],
+  provider: MapProvider = getStadiaProvider()
+): string {
   const coords = JSON.stringify(points.map((p) => [p.lat, p.lng]));
-  const tileUrl = stadiaTileUrl();
+  const retinaOption = provider.retina ? ', detectRetina: true' : '';
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -21,9 +24,8 @@ export function buildTrailMapHtml(points: LatLng[]): string {
 <script>
   var points = ${coords};
   var map = L.map('map', { zoomControl: false, attributionControl: false }).fitBounds(points);
-  L.tileLayer('${tileUrl}', {
-    maxZoom: 20,
-    detectRetina: true
+  L.tileLayer('${provider.tileUrl}', {
+    maxZoom: ${provider.maxZoom}${retinaOption}
   }).addTo(map);
   L.polyline(points, { color: '#dde2e4', weight: 4, opacity: 0.9 }).addTo(map);
   L.marker([points[0][0], points[0][1]], {
