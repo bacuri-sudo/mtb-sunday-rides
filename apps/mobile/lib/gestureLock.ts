@@ -12,28 +12,32 @@ function isCoarsePointer(): boolean {
 
 /**
  * Locks the map so page scrolling is never hijacked by the map:
- * - wheel / two-finger trackpad scroll always scrolls the page (scrollWheelZoom off)
+ * - wheel / trackpad scroll always scrolls the page (scrollWheelZoom off)
+ * - single finger: the map does nothing — the page scrolls instead
+ * - two-finger drag: pans the map, following the finger direction
+ * - two-finger pinch: zooms in and out
  * - on desktop, click-drag still pans the map
- * - on touch (coarse pointer) devices the map is fully interactive: one finger
- *   pans and two fingers pinch-zoom. The container uses `touch-action: none`,
- *   which is the only value that guarantees Leaflet receives every touch
- *   gesture on all mobile browsers (with `pan-x pan-y`, iOS Safari cancels
- *   multi-finger gestures and pinch-zoom silently fails).
+ *
+ * Leaflet's native TouchZoom supplies the two-finger behavior: its midpoint
+ * translation pans the map and its distance ratio zooms. `touch-action:
+ * pan-x pan-y` lets the browser keep single-finger gestures for page scrolling
+ * while two-finger gestures still reach the map.
  *
  * Returns a cleanup function.
  */
 export function applyGestureLock(map: LeafletMap): () => void {
   const container = map.getContainer();
+  container.style.touchAction = PAN_TOUCH_ACTION;
   map.scrollWheelZoom.disable();
 
   if (!isCoarsePointer()) {
-    container.style.touchAction = PAN_TOUCH_ACTION;
     return () => {};
   }
 
-  container.style.touchAction = 'none';
-  map.touchZoom.enable();
-  map.dragging.enable();
+  // Single finger never pans the map — the page scrolls instead. TouchZoom
+  // stays enabled: it only reacts to two-finger gestures (drag pans, pinch
+  // zooms) so the two-finger contract above is preserved.
+  map.dragging.disable();
 
   return () => {};
 }
@@ -41,10 +45,9 @@ export function applyGestureLock(map: LeafletMap): () => void {
 /** Inline script used by the native WebView (operates on the `map` global). */
 export const GESTURE_LOCK_JS = `(function () {
   var container = document.getElementById('map');
+  container.style.touchAction = '${PAN_TOUCH_ACTION}';
   map.scrollWheelZoom.disable();
   var coarse = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
-  container.style.touchAction = coarse ? 'none' : '${PAN_TOUCH_ACTION}';
   if (!coarse) return;
-  map.touchZoom.enable();
-  map.dragging.enable();
+  map.dragging.disable();
 })();`;
