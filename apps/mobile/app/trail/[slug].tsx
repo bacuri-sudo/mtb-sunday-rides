@@ -28,12 +28,28 @@ export default function TrailDetailScreen() {
   const headerMuted = dark ? dsColors.white70 : dsColors.terrain;
   const coverHeight = Math.round(windowHeight * 0.35);
   const titleBarHeight = 56;
+  const titleFadeRange = 24;
+  const mapHeight = 280;
   const insets = useSafeAreaInsets();
   const actionBarHeight = 52 + spacing.sm + spacing.md + insets.bottom;
   const [scrollY] = useState(() => new Animated.Value(0));
   const titleBarOpacity = scrollY.interpolate({
-    inputRange: [0, coverHeight, coverHeight + 24],
+    inputRange: [0, coverHeight, coverHeight + titleFadeRange],
     outputRange: [0, 0, 1],
+    extrapolate: 'clamp',
+  });
+  const titleDoneScroll = coverHeight + titleFadeRange;
+  const pinStartScroll = coverHeight - titleBarHeight;
+  const releaseEndScroll = titleDoneScroll + titleBarHeight;
+  const mapTranslateY = scrollY.interpolate({
+    inputRange:
+      pinStartScroll > 0
+        ? [0, pinStartScroll, titleDoneScroll, releaseEndScroll]
+        : [0, titleDoneScroll, releaseEndScroll],
+    outputRange:
+      pinStartScroll > 0
+        ? [0, 0, titleFadeRange + titleBarHeight, 0]
+        : [0, titleFadeRange + titleBarHeight, 0],
     extrapolate: 'clamp',
   });
 
@@ -168,7 +184,18 @@ export default function TrailDetailScreen() {
 
             <View style={{ padding: spacing.lg, gap: spacing['2xl'] }}>
               {/* Section: Route map */}
-              {gpxUrl && <TrailMap gpxUrl={gpxUrl} />}
+              {gpxUrl && (
+                <Animated.View
+                  style={{
+                    height: mapHeight,
+                    zIndex: 8,
+                    ...(Platform.OS === 'web'
+                      ? ({ transform: [{ translateY: mapTranslateY }] } as object)
+                      : {}),
+                  }}>
+                  <TrailMap gpxUrl={gpxUrl} height={mapHeight} />
+                </Animated.View>
+              )}
 
               {/* Section: Description */}
               <View>
