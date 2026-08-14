@@ -1,4 +1,4 @@
-import { Fragment, useState } from 'react';
+import { Fragment, useRef, useState } from 'react';
 import { Animated, Linking, Platform, Pressable, ScrollView, Text, View, useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
@@ -29,7 +29,6 @@ export default function TrailDetailScreen() {
   const coverHeight = Math.round(windowHeight * 0.35);
   const titleBarHeight = 56;
   const titleFadeRange = 24;
-  const mapHeight = 280;
   const insets = useSafeAreaInsets();
   const actionBarHeight = 52 + spacing.sm + spacing.md + insets.bottom;
   const [scrollY] = useState(() => new Animated.Value(0));
@@ -38,20 +37,23 @@ export default function TrailDetailScreen() {
     outputRange: [0, 0, 1],
     extrapolate: 'clamp',
   });
+  // Web only: while the cover exits and the header fades in, hold the whole
+  // content block in place (whole screen pauses); once the image is fully out
+  // and the header fully visible, release it back to normal in-flow scrolling.
+  // The counter-translate is applied synchronously in the scroll handler (not
+  // via the JS Animated driver) so the map stays perfectly still — a rAF-batched
+  // transform would lag one frame behind the native scroll and visibly shake.
   const titleDoneScroll = coverHeight + titleFadeRange;
-  const pinStartScroll = coverHeight - titleBarHeight;
+  const pinStartScroll = Math.max(coverHeight - titleBarHeight, 0);
   const releaseEndScroll = titleDoneScroll + titleBarHeight;
-  const mapTranslateY = scrollY.interpolate({
-    inputRange:
-      pinStartScroll > 0
-        ? [0, pinStartScroll, titleDoneScroll, releaseEndScroll]
-        : [0, titleDoneScroll, releaseEndScroll],
-    outputRange:
-      pinStartScroll > 0
-        ? [0, 0, titleFadeRange + titleBarHeight, 0]
-        : [0, titleFadeRange + titleBarHeight, 0],
-    extrapolate: 'clamp',
-  });
+  const maxHold = titleFadeRange + titleBarHeight;
+  const contentRef = useRef<HTMLDivElement | null>(null);
+  const contentTranslateFor = (s: number) => {
+    if (s <= pinStartScroll) return 0;
+    if (s < titleDoneScroll) return Math.min(s - pinStartScroll, maxHold);
+    if (s < releaseEndScroll) return maxHold - (s - titleDoneScroll);
+    return 0;
+  };
 
   const { data, loading, error, refresh, configured } = useSanityQuery<Trail | null>(
     trailBySlugQuery,
@@ -106,10 +108,14 @@ export default function TrailDetailScreen() {
           <View style={{ flex: 1 }}>
             <ScrollView
               contentContainerStyle={{ paddingBottom: actionBarHeight + spacing.md }}
-              onScroll={Animated.event(
-                [{ nativeEvent: { contentOffset: { y: scrollY } } }],
-                { useNativeDriver: false }
-              )}
+              onScroll={(e) => {
+                const s = e.nativeEvent.contentOffset.y;
+                scrollY.setValue(s);
+                const el = contentRef.current;
+                if (Platform.OS === 'web' && el) {
+                  el.style.transform = `translate3d(0, ${contentTranslateFor(s)}px, 0)`;
+                }
+              }}
               scrollEventThrottle={16}>
             <TrailPhoto photoUrl={data.photoUrl} name={data.name} height={coverHeight} overlay zIndex={12} />
 
@@ -182,26 +188,25 @@ export default function TrailDetailScreen() {
               </View>
             </View>
 
-            <View style={{ padding: spacing.lg, gap: spacing['2xl'] }}>
-              {/* Section: Route map */}
-              {gpxUrl && (
-                <Animated.View
-                  style={{
-                    height: mapHeight,
-                    zIndex: 8,
-                    ...(Platform.OS === 'web'
-                      ? ({ transform: [{ translateY: mapTranslateY }] } as object)
-                      : {}),
-                  }}>
-                  <TrailMap gpxUrl={gpxUrl} height={mapHeight} />
-                </Animated.View>
-              )}
+            <View
+              ref={(node) => {
+                contentRef.current = node ? (node as unknown as HTMLDivElement) : null;
+              }}
+              style={{
+                ...(Platform.OS === 'web'
+                  ? ({ willChange: 'transform' } as object)
+                  : {}),
+              }}>
+              <View style={{ padding: spacing.lg, gap: spacing['2xl'] }}>
+                {/* Section: Route map */}
+                {gpxUrl && <TrailMap gpxUrl={gpxUrl} />}
 
-              {/* Section: Description */}
-              <View>
-                <BodyLarge style={{ marginBottom: spacing.lg }}>
-                  <LinkedText text={data.description} />
-                </BodyLarge>
+                {/* Section: Description */}
+                <View>
+                  <BodyLarge style={{ marginBottom: spacing.lg }}>
+                    <LinkedText text={data.description} />
+                  </BodyLarge>
+                </View>
               </View>
             </View>
           </ScrollView>
