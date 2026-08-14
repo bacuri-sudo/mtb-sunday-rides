@@ -97,6 +97,7 @@ export const en = {
   difficultyMediumHard: 'Medium / Hard',
   difficultyHard: 'Hard',
   difficultyExtreme: 'Extreme',
+  difficultyFilterHint: 'select a difficulty to jump to its trails',
 
   // Meta
   metaDescription: 'Rebas do Cerrado — Sunday mountain bike rides.',
