@@ -99,6 +99,7 @@ export const pt: Translations = {
   difficultyMediumHard: 'Média / Difícil',
   difficultyHard: 'Difícil',
   difficultyExtreme: 'Desafiando Limites',
+  difficultyFilterHint: 'selecione uma dificuldade para ir às suas trilhas',
 
   // Meta
   metaDescription: 'Rebas do Cerrado — pedaladas de mountain bike aos domingos.',
