@@ -13,8 +13,8 @@ export const ride = defineType({
   fields: [
     defineField({
       name: 'date',
-      title: 'Ride date & time',
-      type: 'datetime',
+      title: 'Ride date',
+      type: 'date',
       validation: (rule) => rule.required(),
     }),
     defineField({
@@ -60,9 +60,8 @@ export const ride = defineType({
     },
     prepare({ date, trailName, status }) {
       const formattedDate = date
-        ? new Date(date).toLocaleString(undefined, {
+        ? new Date(date).toLocaleDateString(undefined, {
             dateStyle: 'medium',
-            timeStyle: 'short',
           })
         : 'No date';
       return {

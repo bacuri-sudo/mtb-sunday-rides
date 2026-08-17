@@ -17,7 +17,7 @@ const trailFields = /* groq */ `
 `;
 
 export const upcomingRidesQuery = /* groq */ `
-  *[_type == "ride" && date >= now() && status == "scheduled"] | order(date asc) {
+  *[_type == "ride" && string::split(date, "T")[0] >= string::split(now(), "T")[0] && status == "scheduled"] | order(date asc) {
     _id,
     date,
     status,

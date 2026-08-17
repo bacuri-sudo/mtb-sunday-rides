@@ -89,6 +89,7 @@ export function RideListItem({ ride, featured }: Props) {
           distanceKm={trail.distanceKm}
           climbingMeters={trail.climbingMeters}
           estimatedMinutes={trail.estimatedMinutes}
+          startTime={trail.startTime}
           light={!isDark}
           showBadge={false}
         />
