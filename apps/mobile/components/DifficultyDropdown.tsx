@@ -25,36 +25,53 @@ export function DifficultyDropdown({ difficulty, options, onSelect }: Props) {
   const [anchor, setAnchor] = useState<{ x: number; y: number; width: number; height: number } | null>(null);
 
   const openMenu = () => {
-    anchorRef.current?.measureInWindow((x, y, width, height) => {
-      setAnchor({ x, y, width, height });
+    const node = anchorRef.current;
+    if (node) {
+      try {
+        node.measureInWindow((x, y, width, height) => {
+          setAnchor({ x, y, width, height });
+          setOpen(true);
+        });
+      } catch {
+        setAnchor({ x: 0, y: 0, width: 0, height: 0 });
+        setOpen(true);
+      }
+    } else {
       setOpen(true);
-    });
+    }
   };
 
-  const close = () => setOpen(false);
+  const close = () => {
+    setOpen(false);
+    setAnchor(null);
+  };
 
   const select = (d: TrailDifficulty) => {
-    setOpen(false);
+    close();
     onSelect(d);
   };
 
   return (
     <>
-      <View
+      <Pressable
         ref={anchorRef}
         style={styles.anchor}
         accessibilityRole="button"
         accessibilityLabel={`${t(difficultyConfig[difficulty].labelKey)} — ${t('difficultyFilterHint')}`}
-        onStartShouldSetResponder={() => true}
-        onResponderRelease={openMenu}>
+        onPress={openMenu}>
         <DifficultyBadge difficulty={difficulty} />
         <ChevronDown
           size={14}
           color={colorScheme === 'dark' ? dsColors.white60 : dsColors.terrain}
         />
-      </View>
-      <Modal visible={open} transparent animationType="none" onRequestClose={close}>
-        <Pressable style={styles.backdrop} onPress={close}>
+      </Pressable>
+      <Modal
+        visible={open}
+        transparent
+        animationType="none"
+        onRequestClose={close}
+        presentationStyle="overFullScreen">
+        <Pressable style={styles.backdrop} onPress={close} accessibilityRole="button">
           <View
             style={[
               styles.menu,

@@ -1,10 +1,17 @@
-import { useRef } from 'react';
-import { Animated, Platform, SectionList, StyleSheet, View as RNView } from 'react-native';
+import { useMemo, useRef, useState } from 'react';
+import {
+  Animated,
+  Platform,
+  ScrollView,
+  StyleSheet,
+  View as RNView,
+} from 'react-native';
 
 import { View, Heading2, BodyM } from '@/components/Themed';
 import { QueryStateView } from '@/components/QueryStateView';
 import { TrailListItem } from '@/components/TrailListItem';
 import { DifficultyDropdown } from '@/components/DifficultyDropdown';
+import { TrailSearchInput } from '@/components/TrailSearchInput';
 import { useColorScheme } from '@/components/useColorScheme';
 import { useI18n } from '@/components/I18nContext';
 import { useSanityQuery } from '@/hooks/useSanityQuery';
@@ -17,13 +24,18 @@ import { colors as dsColors, spacing } from '@/constants/Theme';
 
 type Section = { difficulty: TrailDifficulty; data: Trail[] };
 
-const now = (): number => Date.now();
+const normalizeSearch = (s: string): string =>
+  s
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase();
 
 export default function TrailsScreen() {
   const { data, loading, error, refreshing, refresh, configured } =
     useSanityQuery<Trail[]>(allTrailsQuery);
   const colorScheme = useColorScheme();
   const { t } = useI18n();
+  const [query, setQuery] = useState('');
 
   const { refreshControl, gestureProps, indicator, translateY } = usePullToRefresh({
     refreshing,
@@ -32,39 +44,87 @@ export default function TrailsScreen() {
 
   const trails = data ?? [];
 
-  const listRef = useRef<SectionList<Trail, Section>>(null);
-  const headerNodes = useRef<Partial<Record<TrailDifficulty, RNView | null>>>({});
-  const pendingJump = useRef<{ difficulty: TrailDifficulty; at: number } | null>(null);
-
-  const scrollToSectionByIndex = (difficulty: TrailDifficulty) => {
-    const index = sections.findIndex((s) => s.difficulty === difficulty);
-    if (index < 0) return;
-    pendingJump.current = { difficulty, at: now() };
-    listRef.current?.scrollToLocation({
-      sectionIndex: index,
-      itemIndex: 1,
-      viewPosition: 0,
-      animated: Platform.OS === 'web' ? false : true,
-    });
-  };
-
-  const scrollToSection = (difficulty: TrailDifficulty) => {
-    scrollToSectionByIndex(difficulty);
-  };
-
-  const handleSelectDifficulty = (difficulty: TrailDifficulty) => {
-    pendingJump.current = { difficulty, at: now() };
-    scrollToSection(difficulty);
-  };
+  const scrollRef = useRef<ScrollView>(null);
+  const sectionRefs = useRef<Partial<Record<string, RNView | null>>>({});
 
   const sections: Section[] = difficultyOrder
     .map((d) => {
+      const q = normalizeSearch(query);
       const filtered = trails
-        .filter((t) => t.difficulty === d)
+        .filter(
+          (t) =>
+            t.difficulty === d &&
+            (q === '' ||
+              normalizeSearch(t.name).includes(q) ||
+              normalizeSearch(t.meetingPointLabel).includes(q))
+        )
         .sort((a, b) => a.name.localeCompare(b.name));
       return { difficulty: d, data: filtered };
     })
     .filter((s) => s.data.length > 0);
+
+  // Sticky header indices (native only — on web we apply CSS sticky directly
+  // so we can measure the true content offset at scroll time).
+  const stickyHeaderIndices = useMemo(() => {
+    const indices: number[] = [];
+    let idx = 0;
+    for (const section of sections) {
+      indices.push(idx);
+      idx += 1 + section.data.length;
+    }
+    return indices;
+  }, [sections]);
+
+  // Scroll to a difficulty section.
+  // On web, component refs resolve directly to the host DOM node, so we use the
+  // browser's native `scrollIntoView` (it correctly accounts for `position: sticky`,
+  // transforms, and the scroll container — this is far more robust than computing
+  // offsets manually, which is what caused the repeated "wrong position" bugs).
+  // On native we fall back to `measureLayout` against the scroll responder.
+  const scrollToSection = (difficulty: TrailDifficulty) => {
+    const scrollView = scrollRef.current;
+    const headerNode = sectionRefs.current[difficulty];
+    if (!scrollView || !headerNode) return;
+
+    if (Platform.OS === 'web') {
+      const headerEl = headerNode as unknown as HTMLElement | null;
+      if (headerEl) {
+        headerEl.scrollIntoView({
+          block: 'start',
+          inline: 'nearest',
+          behavior: 'auto',
+        });
+      }
+      return;
+    }
+
+    try {
+      const inner =
+        (scrollView as unknown as { getScrollResponder?: () => { getInnerViewNode?: () => unknown } })
+          .getScrollResponder?.()
+          ?.getInnerViewNode?.();
+      type MeasureLayout = (
+        relativeToNativeNode: unknown,
+        onFail: () => void,
+        onSuccess: (x: number, y: number, width: number, height: number) => void
+      ) => void;
+      const measure = (headerNode as unknown as { measureLayout?: MeasureLayout })
+        .measureLayout;
+      measure?.(
+        inner as never,
+        () => {},
+        (_x: number, y: number) => {
+          scrollView.scrollTo({ y, animated: true });
+        }
+      );
+    } catch {
+      /* no-op */
+    }
+  };
+
+  const handleSelectDifficulty = (difficulty: TrailDifficulty) => {
+    scrollToSection(difficulty);
+  };
 
   return (
     <QueryStateView
@@ -75,63 +135,65 @@ export default function TrailsScreen() {
       <View style={styles.screen}>
         <Animated.View style={{ flex: 1, transform: [{ translateY }] }}>
           {trails.length > 0 && (
-            <Heading2 style={styles.screenTitle}>{t('rebasDoCerrado')}</Heading2>
+            <View style={styles.headerRow}>
+              <Heading2 style={styles.screenTitle}>{t('rebasDoCerrado')}</Heading2>
+              <TrailSearchInput
+                value={query}
+                onChangeText={setQuery}
+                placeholder={t('searchTrails')}
+              />
+            </View>
           )}
-          <SectionList<Trail, Section>
-            ref={listRef}
+          <ScrollView
+            ref={scrollRef}
             style={styles.list}
-            sections={sections}
-            keyExtractor={(item) => item._id}
-            stickySectionHeadersEnabled
-            onScrollToIndexFailed={(info) => {
-              const pending = pendingJump.current;
-              if (!pending) return;
-              listRef.current
-                ?.getScrollResponder()
-                ?.scrollTo({ y: info.averageItemLength * info.index, animated: false });
-            }}
             contentContainerStyle={[
               styles.listContent,
               trails.length === 0 && styles.listContentEmpty,
             ]}
             showsVerticalScrollIndicator
             refreshControl={refreshControl}
-            {...gestureProps}
-            ListEmptyComponent={
+            {...(Platform.OS === 'web'
+              ? {}
+              : { stickyHeaderIndices })}
+            {...gestureProps}>
+            {sections.length === 0 ? (
               <View style={styles.empty}>
-                <Heading2 style={{ marginBottom: spacing.sm }}>{t('noTrailsYet')}</Heading2>
+                <Heading2 style={{ marginBottom: spacing.sm }}>
+                  {query.trim() ? t('noSearchResults') : t('noTrailsYet')}
+                </Heading2>
                 <BodyM style={{ color: dsColors.terrain, textAlign: 'center', maxWidth: 280 }}>
-                  {t('noTrailsYetHint')}
+                  {query.trim() ? t('searchTrails') : t('noTrailsYetHint')}
                 </BodyM>
               </View>
-            }
-            renderItem={({ item }) => <TrailListItem trail={item} />}
-            renderSectionHeader={({ section: { difficulty } }) => (
-              <RNView
-                ref={(node) => {
-                  headerNodes.current[difficulty] = node;
-                  const pending = pendingJump.current;
-                  if (
-                    node &&
-                    pending &&
-                    pending.difficulty === difficulty &&
-                    Date.now() - pending.at < 2000
-                  ) {
-                    scrollToSection(difficulty);
-                  }
-                }}
-                style={[
-                  styles.sectionHeader,
-                  { backgroundColor: Colors[colorScheme].background },
-                ]}>
-                <DifficultyDropdown
-                  difficulty={difficulty}
-                  options={sections.map((s) => s.difficulty)}
-                  onSelect={handleSelectDifficulty}
-                />
-              </RNView>
+            ) : (
+              sections.flatMap((section) => [
+                <RNView
+                  key={`header-${section.difficulty}`}
+                  ref={(node) => {
+                    sectionRefs.current[section.difficulty] = node;
+                  }}
+                  style={[
+                    styles.sectionHeader,
+                    { backgroundColor: Colors[colorScheme].background },
+                    Platform.OS === 'web' && {
+                      position: 'sticky',
+                      top: 0,
+                      zIndex: 10,
+                    },
+                  ]}>
+                  <DifficultyDropdown
+                    difficulty={section.difficulty}
+                    options={sections.map((s) => s.difficulty)}
+                    onSelect={handleSelectDifficulty}
+                  />
+                </RNView>,
+                ...section.data.map((trail) => (
+                  <TrailListItem key={trail._id} trail={trail} />
+                )),
+              ])
             )}
-          />
+          </ScrollView>
         </Animated.View>
         {indicator}
       </View>
@@ -145,6 +207,13 @@ const styles = StyleSheet.create({
     position: 'relative',
   },
   screenTitle: {
+    flexShrink: 0,
+  },
+  headerRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: spacing.lg,
     paddingHorizontal: spacing.lg,
     paddingTop: spacing.lg,
   },
@@ -162,8 +231,16 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: spacing.sm,
-    paddingTop: spacing['2xl'],
+    paddingTop: spacing.lg,
     paddingBottom: spacing.md,
+    ...(Platform.OS === 'web'
+      ? {
+          // Extend the background into the list gutters so scrolled content
+          // doesn't peek through beside the sticky header.
+          marginHorizontal: -spacing.lg,
+          paddingHorizontal: spacing.lg,
+        }
+      : {}),
   },
   empty: {
     paddingTop: spacing['4xl'],

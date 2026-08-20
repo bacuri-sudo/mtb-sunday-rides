@@ -14,6 +14,12 @@ export const meetingPoint = defineType({
       validation: (rule) => rule.required(),
     }),
     defineField({
+      name: 'short_name',
+      title: 'Short name',
+      description: 'Short label for the meeting point (e.g. "Main lot")',
+      type: 'string',
+    }),
+    defineField({
       name: 'location',
       title: 'Location',
       description: 'Used to open Google Maps driving directions',

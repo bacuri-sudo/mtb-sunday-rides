@@ -10,6 +10,7 @@ const trailFields = /* groq */ `
   startTime,
   "meetingPoint": meetingPoint->location,
   description,
+  websiteUrl,
   wikilocUrl,
   "photoUrl": photo.asset->url,
   "gpxUrl": gpxFile.asset->url,
@@ -32,4 +33,13 @@ export const allTrailsQuery = /* groq */ `
 
 export const trailBySlugQuery = /* groq */ `
   *[_type == "trail" && slug.current == $slug][0] { ${trailFields} }
+`;
+
+export const allMeetingPointsQuery = /* groq */ `
+  *[_type == "meetingPoint"] | order(name asc) {
+    _id,
+    name,
+    "shortName": short_name,
+    location
+  }
 `;

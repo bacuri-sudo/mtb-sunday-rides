@@ -16,6 +16,8 @@ export const en = {
   rebasDoCerrado: 'Rebas do Cerrado',
   noTrailsYet: 'No trails yet',
   noTrailsYetHint: 'Add trails in Sanity Studio to build the group catalog.',
+  searchTrails: 'Search trails',
+  noSearchResults: 'No trails match your search',
 
   // More screen
   moreTitle: 'More',
@@ -29,6 +31,8 @@ export const en = {
   languageEnglish: 'English',
   recommendations: 'Recommendations',
   recommendationsDesc: 'Tips and recommendations for your rides.',
+  trailheads: 'Trailheads',
+  trailheadsDesc: 'Map with all the trailheads for Rebas.',
   howToParticipate: 'How to participate',
   howToParticipateDesc: 'Everything you need to know to join the group rides.',
   about: 'About',
@@ -54,6 +58,7 @@ export const en = {
   navigateToTrailhead: 'Navigate to trailhead',
   openOnWikiloc: 'Open on Wikiloc',
   downloadGpx: 'Download GPX',
+  visitWebsite: 'Visit the Rebas website',
 
   // Ride list item
   navigate: 'Navigate',

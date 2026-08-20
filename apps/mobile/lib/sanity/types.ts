@@ -8,6 +8,14 @@ export type GeoPoint = {
   lng: number;
 };
 
+export type MeetingPoint = {
+  _id: string;
+  _type: 'meetingPoint';
+  name: string;
+  shortName?: string | null;
+  location: GeoPoint;
+};
+
 export type Trail = {
   _id: string;
   _type: 'trail';
@@ -21,6 +29,7 @@ export type Trail = {
   startTime?: string;
   meetingPoint: GeoPoint;
   description: string;
+  websiteUrl?: string | null;
   wikilocUrl: string;
   photoUrl?: string | null;
   gpxUrl?: string | null;

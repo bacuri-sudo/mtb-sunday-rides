@@ -2,18 +2,21 @@ import { Fragment, useState } from 'react';
 import { Animated, Linking, Platform, Pressable, ScrollView, Text, View, useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
-import { MapPin } from 'lucide-react-native';
+import { ExternalLink, MapPin } from 'lucide-react-native';
 
 import { QueryStateView } from '@/components/QueryStateView';
 import { TrailActions } from '@/components/TrailActions';
 import { TrailMap } from '@/components/TrailMap';
+import { TrailMapActions } from '@/components/TrailMapActions';
+import { TrailRecommendations } from '@/components/TrailRecommendations';
 import { TrailPhoto } from '@/components/TrailPhoto';
 import { TrailStats } from '@/components/TrailStats';
 import { DifficultyBadge } from '@/components/DifficultyBadge';
-import { Heading1, ButtonText, BodyLarge } from '@/components/Themed';
+import { Heading1, ButtonText, BodyLarge, PillButton } from '@/components/Themed';
 import { useColorScheme } from '@/components/useColorScheme';
 import { useI18n } from '@/components/I18nContext';
 import { useSanityQuery } from '@/hooks/useSanityQuery';
+import { openUrl } from '@/lib/openUrl';
 import { trailBySlugQuery } from '@/lib/sanity/queries';
 import type { Trail } from '@/lib/sanity/types';
 import { colors as dsColors, fonts, radii, shadows, spacing } from '@/constants/Theme';
@@ -43,6 +46,7 @@ export default function TrailDetailScreen() {
     { enabled: Boolean(slugValue) }
   );
   const gpxUrl = data?.gpxUrl ?? null;
+  const websiteUrl = data?.websiteUrl ?? 'https://pedal.rebas.com.br/';
 
   if (!slugValue) {
     return (
@@ -168,14 +172,33 @@ export default function TrailDetailScreen() {
 
             <View style={{ padding: spacing.lg, gap: spacing['2xl'] }}>
               {/* Section: Route map */}
-              {gpxUrl && <TrailMap gpxUrl={gpxUrl} />}
+              {gpxUrl && (
+                <View style={{ gap: spacing.md }}>
+                  <TrailMap gpxUrl={gpxUrl} />
+                  <TrailMapActions
+                    wikilocUrl={data.wikilocUrl}
+                    gpxUrl={data.gpxUrl}
+                    gpxFilename={data.gpxFilename}
+                  />
+                </View>
+              )}
 
               {/* Section: Description */}
               <View>
                 <BodyLarge style={{ marginBottom: spacing.lg }}>
                   <LinkedText text={data.description} />
                 </BodyLarge>
+                <PillButton
+                  variant="secondary"
+                  onPress={() => openUrl(websiteUrl)}
+                  icon={<ExternalLink size={14} color={dark ? dsColors.white : dsColors.deep} strokeWidth={2.5} />}
+                  style={{ width: '100%' }}>
+                  {t('visitWebsite')}
+                </PillButton>
               </View>
+
+              {/* Section: Recommendations */}
+              <TrailRecommendations />
             </View>
           </ScrollView>
 
