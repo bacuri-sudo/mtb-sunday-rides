@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { Modal, Pressable, StyleSheet, View } from 'react-native';
+import { Modal, Platform, Pressable, StyleSheet, View } from 'react-native';
 import { Check, ChevronDown } from 'lucide-react-native';
 
 import { DifficultyBadge } from '@/components/DifficultyBadge';
@@ -25,6 +25,14 @@ export function DifficultyDropdown({ difficulty, options, onSelect }: Props) {
   const [anchor, setAnchor] = useState<{ x: number; y: number; width: number; height: number } | null>(null);
 
   const openMenu = () => {
+    if (Platform.OS === 'web') {
+      // Opening the modal captures the current focus (the trigger button).
+      // When the modal closes, focus is restored to that button and the
+      // browser auto-scrolls it into view, overriding any programmatic scroll
+      // (e.g. jumping up past the currently visible section). Drop focus first
+      // so nothing off-screen gets focus-restored on close.
+      (document.activeElement as HTMLElement | null)?.blur?.();
+    }
     const node = anchorRef.current;
     if (node) {
       try {

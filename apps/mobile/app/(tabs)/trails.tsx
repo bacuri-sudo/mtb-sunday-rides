@@ -30,6 +30,19 @@ const normalizeSearch = (s: string): string =>
     .replace(/[\u0300-\u036f]/g, '')
     .toLowerCase();
 
+// Climb from an element to its nearest scrollable ancestor (the element with
+// `overflow-y: auto/scroll`). Used as a fallback for the web scroll-to-section
+// logic when the RNW `getScrollableNode` API is unavailable.
+function findScrollParent(el: HTMLElement): HTMLElement | null {
+  let p = el.parentElement;
+  while (p) {
+    const overflowY = window.getComputedStyle(p).overflowY;
+    if (overflowY === 'auto' || overflowY === 'scroll') return p;
+    p = p.parentElement;
+  }
+  return null;
+}
+
 export default function TrailsScreen() {
   const { data, loading, error, refreshing, refresh, configured } =
     useSanityQuery<Trail[]>(allTrailsQuery);
@@ -75,51 +88,65 @@ export default function TrailsScreen() {
     return indices;
   }, [sections]);
 
-  // Scroll to a difficulty section.
-  // On web, component refs resolve directly to the host DOM node, so we use the
-  // browser's native `scrollIntoView` (it correctly accounts for `position: sticky`,
-  // transforms, and the scroll container — this is far more robust than computing
-  // offsets manually, which is what caused the repeated "wrong position" bugs).
-  // On native we fall back to `measureLayout` against the scroll responder.
+  // Scroll to a difficulty section so its header lands at the top of the list.
+  //
+  // Web: a CSS-stuck header (`position: sticky`) that is currently pinned at
+  // the top of the viewport measures at the current scroll position. Any
+  // measurement made without neutralizing it — scrollIntoView, measureLayout —
+  // computes a target equal to the current scrollTop, so the scroll is a
+  // no-op (this is why jumping up to a section above the viewport fails). We
+  // temporarily set the header to `position: relative`, measure its natural
+  // offset against the scroll container, restore it, then jump directly via
+  // `scrollTop` (the `scrollTo` API smooth-animates and reads back stale
+  // values synchronously).
+  //
+  // Native: sticky headers are a scroll-time visual adjustment that does not
+  // affect layout coordinates, so `measureLayout` against the inner content
+  // container already returns the header's natural offset.
   const scrollToSection = (difficulty: TrailDifficulty) => {
     const scrollView = scrollRef.current;
     const headerNode = sectionRefs.current[difficulty];
     if (!scrollView || !headerNode) return;
 
     if (Platform.OS === 'web') {
-      const headerEl = headerNode as unknown as HTMLElement | null;
-      if (headerEl) {
-        headerEl.scrollIntoView({
-          block: 'start',
-          inline: 'nearest',
-          behavior: 'auto',
-        });
-      }
+      const headerEl = headerNode as unknown as HTMLElement;
+      const scrollEl =
+        (scrollView as unknown as {
+          getScrollableNode?: () => HTMLElement | null;
+        }).getScrollableNode?.() ?? findScrollParent(headerEl);
+      if (!headerEl || !scrollEl) return;
+      const previousPosition = headerEl.style.position;
+      headerEl.style.position = 'relative';
+      const target =
+        headerEl.getBoundingClientRect().top -
+        scrollEl.getBoundingClientRect().top +
+        scrollEl.scrollTop;
+      headerEl.style.position = previousPosition;
+
+      // The dropdown blurs its trigger before opening, so closing the modal
+      // restores focus to nothing and the browser won't auto-scroll a focused
+      // button back into view on top of this jump.
+      scrollEl.scrollTop = target;
       return;
     }
 
-    try {
-      const inner =
-        (scrollView as unknown as { getScrollResponder?: () => { getInnerViewNode?: () => unknown } })
-          .getScrollResponder?.()
-          ?.getInnerViewNode?.();
-      type MeasureLayout = (
-        relativeToNativeNode: unknown,
-        onFail: () => void,
-        onSuccess: (x: number, y: number, width: number, height: number) => void
-      ) => void;
-      const measure = (headerNode as unknown as { measureLayout?: MeasureLayout })
-        .measureLayout;
-      measure?.(
-        inner as never,
-        () => {},
-        (_x: number, y: number) => {
-          scrollView.scrollTo({ y, animated: true });
-        }
-      );
-    } catch {
-      /* no-op */
-    }
+    const inner = (
+      scrollView as unknown as { getInnerViewNode?: () => unknown }
+    ).getInnerViewNode?.();
+    type MeasureLayout = (
+      relativeToNativeNode: unknown,
+      onSuccess: (x: number, y: number, width: number, height: number) => void,
+      onFail: () => void
+    ) => void;
+    const measure = (headerNode as unknown as { measureLayout?: MeasureLayout })
+      .measureLayout;
+    measure?.(
+      inner as never,
+      (_x: number, y: number) => {
+        scrollView.scrollTo({ y, animated: true });
+      },
+      () => {}
+    );
   };
 
   const handleSelectDifficulty = (difficulty: TrailDifficulty) => {
