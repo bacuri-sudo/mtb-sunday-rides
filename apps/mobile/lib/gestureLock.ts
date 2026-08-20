@@ -18,6 +18,9 @@ function isCoarsePointer(): boolean {
  * - two-finger pinch: zooms in and out
  * - on desktop, click-drag still pans the map
  *
+ * Pass `{ allowSingleFingerDrag: true }` for full-screen maps (e.g. trailheads)
+ * where single-finger drag should pan the map instead of scrolling the page.
+ *
  * Leaflet's native TouchZoom supplies the two-finger behavior: its midpoint
  * translation pans the map and its distance ratio zooms. `touch-action:
  * pan-x pan-y` lets the browser keep single-finger gestures for page scrolling
@@ -25,10 +28,20 @@ function isCoarsePointer(): boolean {
  *
  * Returns a cleanup function.
  */
-export function applyGestureLock(map: LeafletMap): () => void {
+export function applyGestureLock(
+  map: LeafletMap,
+  options?: { allowSingleFingerDrag?: boolean }
+): () => void {
   const container = map.getContainer();
-  container.style.touchAction = PAN_TOUCH_ACTION;
   map.scrollWheelZoom.disable();
+
+  if (options?.allowSingleFingerDrag) {
+    // Fully interactive map: single-finger drag pans, two-finger pinch zooms.
+    container.style.touchAction = 'none';
+    return () => {};
+  }
+
+  container.style.touchAction = PAN_TOUCH_ACTION;
 
   if (!isCoarsePointer()) {
     return () => {};
@@ -42,12 +55,17 @@ export function applyGestureLock(map: LeafletMap): () => void {
   return () => {};
 }
 
-/** Inline script used by the native WebView (operates on the `map` global). */
-export const GESTURE_LOCK_JS = `(function () {
+/**
+ * Inline script used by the native WebView (operates on the `map` global).
+ * Pass `{ allowSingleFingerDrag: true }` to keep single-finger drag enabled.
+ */
+export function gestureLockScript(options?: { allowSingleFingerDrag?: boolean }): string {
+  const touchAction = options?.allowSingleFingerDrag ? 'none' : `'${PAN_TOUCH_ACTION}'`;
+  return `(function () {
   var container = document.getElementById('map');
-  container.style.touchAction = '${PAN_TOUCH_ACTION}';
+  container.style.touchAction = ${touchAction};
   map.scrollWheelZoom.disable();
-  var coarse = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
-  if (!coarse) return;
+  if (${options?.allowSingleFingerDrag ? 'false' : '(window.matchMedia && window.matchMedia(\'(pointer: coarse)\').matches)'}) return;
   map.dragging.disable();
 })();`;
+}

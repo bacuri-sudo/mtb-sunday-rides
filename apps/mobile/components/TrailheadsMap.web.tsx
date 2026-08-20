@@ -30,7 +30,7 @@ export function TrailheadsMap({ points, height }: Props) {
           attributionControl: false,
         });
         mapRef.current = map;
-        applyGestureLock(map);
+        applyGestureLock(map, { allowSingleFingerDrag: true });
         const provider = getDefaultProvider();
         L.tileLayer(provider.tileUrl, {
           maxZoom: provider.maxZoom,

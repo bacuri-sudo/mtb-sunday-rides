@@ -1,6 +1,6 @@
 import type { LatLng } from '@/lib/gpx';
 import { getDefaultProvider, type MapProvider } from '@/lib/mapProviders';
-import { GESTURE_LOCK_JS } from '@/lib/gestureLock';
+import { gestureLockScript } from '@/lib/gestureLock';
 
 export type TrailheadPoint = { name: string; lat: number; lng: number };
 
@@ -60,7 +60,7 @@ export function buildTrailMapHtml(
       html: '<svg width="28" height="36" viewBox="0 0 28 36" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M14 0C6.27 0 0 6.27 0 14c0 9.8 12 21.5 12.6 22.1a1 1 0 0 0 1.4 0C15 35.5 28 23.8 28 14 28 6.27 21.73 0 14 0z M14 8A6 6 0 1 0 14 20A6 6 0 1 0 14 8Z" fill="#1d6ea5"/></svg>'
     })
   }).addTo(map);
-  ${GESTURE_LOCK_JS}
+  ${gestureLockScript()}
 </script>
 </body>
 </html>`;
@@ -169,7 +169,7 @@ export function buildTrailheadsMapHtml(
   }
   map.on('moveend zoomend', function () { setTimeout(hideOverlapping, 0); });
   setTimeout(hideOverlapping, 60);
-  ${GESTURE_LOCK_JS}
+  ${gestureLockScript({ allowSingleFingerDrag: true })}
 </script>
 </body>
 </html>`;

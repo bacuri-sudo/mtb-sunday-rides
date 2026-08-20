@@ -12,6 +12,69 @@ type Props = {
   placeholder: string;
 };
 
+function ClearButton({
+  onPress,
+  dark,
+}: {
+  onPress: () => void;
+  dark: boolean;
+}) {
+  if (Platform.OS !== 'web') {
+    return (
+      <Pressable
+        onPress={onPress}
+        hitSlop={8}
+        accessibilityRole="button"
+        accessibilityLabel="Clear search"
+        style={({ pressed }) =>
+          flatStyle({
+            width: 26,
+            height: 26,
+            borderRadius: radii.full,
+            alignItems: 'center',
+            justifyContent: 'center',
+            backgroundColor: dark ? dsColors.olive : dsColors.ice,
+            transform: pressed ? [{ scale: 0.9 }] : [],
+          })
+        }>
+        <X size={16} color={dark ? dsColors.white : dsColors.deep} />
+      </Pressable>
+    );
+  }
+
+  return (
+    <div
+      onClick={onPress}
+      role="button"
+      aria-label="Clear search"
+      style={{
+        width: 26,
+        height: 26,
+        borderRadius: radii.full,
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        backgroundColor: dark ? dsColors.olive : dsColors.ice,
+        cursor: 'pointer',
+        flexShrink: 0,
+      }}>
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="16"
+        height="16"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke={dark ? dsColors.white : dsColors.deep}
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round">
+        <line x1="18" y1="6" x2="6" y2="18" />
+        <line x1="6" y1="6" x2="18" y2="18" />
+      </svg>
+    </div>
+  );
+}
+
 export function TrailSearchInput({ value, onChangeText, placeholder }: Props) {
   const colorScheme = useColorScheme();
   const dark = colorScheme === 'dark';
@@ -44,6 +107,11 @@ export function TrailSearchInput({ value, onChangeText, placeholder }: Props) {
       </Pressable>
     );
   }
+
+  const handleClear = () => {
+    onChangeText('');
+    setFocused(false);
+  };
 
   return (
     <View
@@ -82,29 +150,7 @@ export function TrailSearchInput({ value, onChangeText, placeholder }: Props) {
           if (value.length === 0) setFocused(false);
         }}
       />
-      {value.length > 0 && (
-        <Pressable
-          onPress={() => {
-            onChangeText('');
-            setFocused(false);
-          }}
-          hitSlop={8}
-          accessibilityRole="button"
-          accessibilityLabel="Clear search"
-          style={({ pressed }) =>
-            flatStyle({
-              width: 26,
-              height: 26,
-              borderRadius: radii.full,
-              alignItems: 'center',
-              justifyContent: 'center',
-              backgroundColor: dark ? dsColors.olive : dsColors.ice,
-              transform: pressed ? [{ scale: 0.9 }] : [],
-            })
-          }>
-          <X size={16} color={dark ? dsColors.white : dsColors.deep} />
-        </Pressable>
-      )}
+      {value.length > 0 && <ClearButton onPress={handleClear} dark={dark} />}
     </View>
   );
 }
