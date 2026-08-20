@@ -117,6 +117,7 @@ export function TrailSearchInput({ value, onChangeText, placeholder }: Props) {
     <View
       style={{
         flex: 1,
+        minWidth: 0,
         flexDirection: 'row',
         alignItems: 'center',
         gap: spacing.sm,
@@ -132,6 +133,7 @@ export function TrailSearchInput({ value, onChangeText, placeholder }: Props) {
         autoFocus
         style={{
           flex: 1,
+          minWidth: 0,
           fontFamily: fonts.mono,
           fontSize: Platform.OS === 'web' ? 16 : 12,
           color: dark ? dsColors.white : dsColors.deep,
