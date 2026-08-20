@@ -98,7 +98,7 @@ export function TrailSearchInput({ value, onChangeText, placeholder }: Props) {
               borderRadius: radii.full,
               alignItems: 'center',
               justifyContent: 'center',
-              backgroundColor: dark ? 'rgba(255,255,255,0.15)' : 'rgba(0,0,0,0.1)',
+              backgroundColor: dark ? dsColors.olive : dsColors.ice,
               transform: pressed ? [{ scale: 0.9 }] : [],
             })
           }>
