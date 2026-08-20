@@ -65,7 +65,7 @@ export function TrailSearchInput({ value, onChangeText, placeholder }: Props) {
         style={{
           flex: 1,
           fontFamily: fonts.mono,
-          fontSize: 12,
+          fontSize: Platform.OS === 'web' ? 16 : 12,
           color: dark ? dsColors.white : dsColors.deep,
           paddingVertical: 0,
           ...(Platform.OS === 'web'
