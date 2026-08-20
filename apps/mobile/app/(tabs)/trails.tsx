@@ -46,6 +46,7 @@ export default function TrailsScreen() {
 
   const scrollRef = useRef<ScrollView>(null);
   const sectionRefs = useRef<Partial<Record<string, RNView | null>>>({});
+  const firstTrailRefs = useRef<Partial<Record<string, RNView | null>>>({});
 
   const sections: Section[] = difficultyOrder
     .map((d) => {
@@ -76,32 +77,34 @@ export default function TrailsScreen() {
   }, [sections]);
 
   // Scroll to a difficulty section.
-  // On web, component refs resolve directly to the host DOM node, so we use the
-  // browser's native `scrollIntoView` (it correctly accounts for `position: sticky`,
-  // transforms, and the scroll container — this is far more robust than computing
-  // offsets manually, which is what caused the repeated "wrong position" bugs).
-  // On native we fall back to `measureLayout` against the scroll responder.
+  // On web, component refs resolve directly to the host DOM node. We scroll the
+  // *first trail* of the section (not the header) into view, leaving a scroll
+  // margin equal to the sticky header's height so the first card is fully visible
+  // below the pinned header. `scrollIntoView` accounts for `position: sticky`,
+  // transforms, and the scroll container natively — far more robust than manual
+  // offset math. On native we fall back to `measureLayout`.
   const scrollToSection = (difficulty: TrailDifficulty) => {
     const scrollView = scrollRef.current;
     const headerNode = sectionRefs.current[difficulty];
-    if (!scrollView || !headerNode) return;
+    const firstTrailNode = firstTrailRefs.current[difficulty];
+    if (!scrollView || (!firstTrailNode && !headerNode)) return;
 
     if (Platform.OS === 'web') {
       const headerEl = headerNode as unknown as HTMLElement | null;
-      if (headerEl) {
-        const prev = headerEl.style.position;
-        // Neutralise `position: sticky` so scrollIntoView measures the header's
-        // *static* position. Without this, a header that has already scrolled past
-        // (e.g. scrolling up to "Easy" from "Hard") is stuck at `top: 0`, so
-        // scrollIntoView treats it as already at block-start and short-circuits —
-        // which is why upward scrolls did nothing.
-        headerEl.style.position = 'relative';
-        headerEl.scrollIntoView({
+      const trailEl = firstTrailNode as unknown as HTMLElement | null;
+      const target = trailEl ?? headerEl;
+      if (target) {
+        const prevMargin = target.style.scrollMarginTop;
+        // Offset by the sticky header height so the first trail card isn't tucked
+        // under the pinned header.
+        const headerH = headerEl?.offsetHeight ?? 0;
+        target.style.scrollMarginTop = `${headerH + 8}px`;
+        target.scrollIntoView({
           block: 'start',
           inline: 'nearest',
           behavior: 'auto',
         });
-        headerEl.style.position = prev;
+        target.style.scrollMarginTop = prevMargin;
       }
       return;
     }
@@ -111,12 +114,13 @@ export default function TrailsScreen() {
         (scrollView as unknown as { getScrollResponder?: () => { getInnerViewNode?: () => unknown } })
           .getScrollResponder?.()
           ?.getInnerViewNode?.();
+      const node = firstTrailNode ?? headerNode;
       type MeasureLayout = (
         relativeToNativeNode: unknown,
         onFail: () => void,
         onSuccess: (x: number, y: number, width: number, height: number) => void
       ) => void;
-      const measure = (headerNode as unknown as { measureLayout?: MeasureLayout })
+      const measure = (node as unknown as { measureLayout?: MeasureLayout })
         .measureLayout;
       measure?.(
         inner as never,
@@ -196,9 +200,21 @@ export default function TrailsScreen() {
                     onSelect={handleSelectDifficulty}
                   />
                 </RNView>,
-                ...section.data.map((trail) => (
-                  <TrailListItem key={trail._id} trail={trail} />
-                )),
+                ...section.data.map((trail, i) => {
+                  const item = <TrailListItem key={trail._id} trail={trail} />;
+                  if (i === 0) {
+                    return (
+                      <RNView
+                        key={trail._id}
+                        ref={(node) => {
+                          firstTrailRefs.current[section.difficulty] = node;
+                        }}>
+                        {item}
+                      </RNView>
+                    );
+                  }
+                  return item;
+                }),
               ])
             )}
           </ScrollView>
