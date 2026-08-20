@@ -59,8 +59,9 @@ export const ride = defineType({
       status: 'status',
     },
     prepare({ date, trailName, status }) {
+      const [year, month, day] = (date ?? '').slice(0, 10).split('-').map(Number);
       const formattedDate = date
-        ? new Date(date).toLocaleDateString(undefined, {
+        ? new Date(year, month - 1, day).toLocaleDateString(undefined, {
             dateStyle: 'medium',
           })
         : 'No date';

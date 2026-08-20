@@ -18,8 +18,13 @@ export function formatDuration(minutes: number): string {
   return `${hours}h ${mins}min`;
 }
 
+function parseDateOnly(isoDate: string): Date {
+  const [year, month, day] = isoDate.slice(0, 10).split('-').map(Number);
+  return new Date(year, month - 1, day);
+}
+
 export function formatRideDate(isoDate: string, language: 'pt' | 'en' = 'en'): string {
-  const date = new Date(isoDate);
+  const date = parseDateOnly(isoDate);
   if (language === 'pt') {
     return date.toLocaleString('pt-BR', {
       day: '2-digit',
@@ -34,7 +39,7 @@ export function formatRideDate(isoDate: string, language: 'pt' | 'en' = 'en'): s
 }
 
 export function formatMonthHeader(isoDate: string, language: 'pt' | 'en' = 'en'): string {
-  const date = new Date(isoDate);
+  const date = parseDateOnly(isoDate);
   const locale = language === 'pt' ? 'pt-BR' : 'en-US';
   return date.toLocaleString(locale, {
     month: 'long',
@@ -43,7 +48,7 @@ export function formatMonthHeader(isoDate: string, language: 'pt' | 'en' = 'en')
 }
 
 export function formatRideDateShort(isoDate: string): string {
-  const date = new Date(isoDate);
+  const date = parseDateOnly(isoDate);
   return date.toLocaleString(undefined, {
     weekday: 'short',
     day: 'numeric',

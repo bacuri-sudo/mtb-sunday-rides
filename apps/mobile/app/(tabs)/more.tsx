@@ -19,6 +19,7 @@ export default function MoreScreen() {
   const sections: Section[] = [
     { slug: 'recommendations', title: t('recommendations'), content: t('recommendationsDesc') },
     { slug: 'how-to-participate', title: t('howToParticipate'), content: t('howToParticipateDesc') },
+    { slug: 'trailheads', title: t('trailheads'), content: t('trailheadsDesc') },
     { slug: 'about', title: t('about'), content: t('aboutDesc') },
     { slug: 'contact', title: t('contactAndCoordination'), content: t('contactAndCoordinationDesc') },
     { slug: 'responsibility-terms', title: t('responsibilityTerms'), content: t('responsibilityTermsDesc') },

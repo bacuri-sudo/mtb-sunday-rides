@@ -18,6 +18,8 @@ export const pt: Translations = {
   rebasDoCerrado: 'Rebas do Cerrado',
   noTrailsYet: 'Nenhuma trilha ainda',
   noTrailsYetHint: 'Sem trilhas no catálogo.',
+  searchTrails: 'Buscar trilhas',
+  noSearchResults: 'Nenhuma trilha corresponde à sua busca',
 
   // More screen
   moreTitle: 'Outros',
@@ -31,6 +33,8 @@ export const pt: Translations = {
   languageEnglish: 'Inglês',
   recommendations: 'Recomendações',
   recommendationsDesc: 'Dicas e recomendações para suas pedaladas.',
+  trailheads: 'Pontos de Encontro',
+  trailheadsDesc: 'Mapa com todos os pontos de encontro do Rebas.',
   howToParticipate: 'Como participar',
   howToParticipateDesc: 'Tudo que você precisa saber para participar das pedaladas do grupo.',
   about: 'Sobre',
@@ -56,6 +60,7 @@ export const pt: Translations = {
   navigateToTrailhead: 'Navegar para trilha',
   openOnWikiloc: 'Abrir no Wikiloc',
   downloadGpx: 'Baixar GPX',
+  visitWebsite: 'Visite o site do Rebas',
 
   // Ride list item
   navigate: 'Navegar',
