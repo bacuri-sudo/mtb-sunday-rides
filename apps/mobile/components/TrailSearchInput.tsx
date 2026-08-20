@@ -78,14 +78,16 @@ export function TrailSearchInput({ value, onChangeText, placeholder }: Props) {
         placeholderTextColor={dark ? dsColors.white60 : dsColors.terrain}
         autoCapitalize="none"
         autoCorrect={false}
-        clearButtonMode="while-editing"
         onBlur={() => {
           if (value.length === 0) setFocused(false);
         }}
       />
       {value.length > 0 && (
         <Pressable
-          onPress={() => onChangeText('')}
+          onPress={() => {
+            onChangeText('');
+            setFocused(false);
+          }}
           hitSlop={8}
           accessibilityRole="button"
           accessibilityLabel="Clear search"
@@ -96,10 +98,11 @@ export function TrailSearchInput({ value, onChangeText, placeholder }: Props) {
               borderRadius: radii.full,
               alignItems: 'center',
               justifyContent: 'center',
+              backgroundColor: dark ? 'rgba(255,255,255,0.15)' : 'rgba(0,0,0,0.1)',
               transform: pressed ? [{ scale: 0.9 }] : [],
             })
           }>
-          <X size={16} color={iconColor} />
+          <X size={16} color={dark ? dsColors.white : dsColors.deep} />
         </Pressable>
       )}
     </View>
