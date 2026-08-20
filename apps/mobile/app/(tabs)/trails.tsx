@@ -89,11 +89,19 @@ export default function TrailsScreen() {
     if (Platform.OS === 'web') {
       const headerEl = headerNode as unknown as HTMLElement | null;
       if (headerEl) {
+        const prev = headerEl.style.position;
+        // Neutralise `position: sticky` so scrollIntoView measures the header's
+        // *static* position. Without this, a header that has already scrolled past
+        // (e.g. scrolling up to "Easy" from "Hard") is stuck at `top: 0`, so
+        // scrollIntoView treats it as already at block-start and short-circuits —
+        // which is why upward scrolls did nothing.
+        headerEl.style.position = 'relative';
         headerEl.scrollIntoView({
           block: 'start',
           inline: 'nearest',
           behavior: 'auto',
         });
+        headerEl.style.position = prev;
       }
       return;
     }
