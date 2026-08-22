@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import { Pressable, Text, View } from 'react-native';
 import { MapPin } from 'lucide-react-native';
 import { useRouter } from 'expo-router';
@@ -16,7 +17,13 @@ type Props = {
   compact?: boolean;
 };
 
-export function TrailListItem({ trail, compact }: Props) {
+/**
+ * TrailListItem Component
+ *
+ * Memoized to prevent re-renders when parent list re-renders.
+ * Only updates when trail data or compact prop changes.
+ */
+function TrailListItemComponent({ trail, compact }: Props) {
   const router = useRouter();
   const slug = trailSlug(trail);
   const colorScheme = useColorScheme();
@@ -38,7 +45,8 @@ export function TrailListItem({ trail, compact }: Props) {
           },
           pressed && { opacity: 0.9 }
         )
-      }>
+      }
+    >
       {!compact ? (
         <View style={{ position: 'relative' }}>
           <TrailPhoto photoUrl={trail.photoUrl} name={trail.name} height={220} />
@@ -47,14 +55,16 @@ export function TrailListItem({ trail, compact }: Props) {
               position: 'absolute',
               bottom: spacing.md,
               left: spacing.md,
-            }}>
+            }}
+          >
             <Display
               style={{
                 color: dsColors.white,
                 textShadowOffset: { width: 2, height: 2 },
                 textShadowRadius: 0,
                 textShadowColor: dsColors.yellow,
-              }}>
+              }}
+            >
               {trail.name}
             </Display>
           </View>
@@ -68,7 +78,8 @@ export function TrailListItem({ trail, compact }: Props) {
           gap: spacing.sm,
           borderTopWidth: 4,
           borderTopColor: difficultyConfig[trail.difficulty].color,
-        }}>
+        }}
+      >
         <TrailStats
           difficulty={trail.difficulty}
           distanceKm={trail.distanceKm}
@@ -87,7 +98,8 @@ export function TrailListItem({ trail, compact }: Props) {
                 fontFamily: fonts.mono,
                 flex: 1,
               }}
-              numberOfLines={1}>
+              numberOfLines={1}
+            >
               {trail.meetingPointLabel}
             </Text>
           </View>
@@ -96,3 +108,9 @@ export function TrailListItem({ trail, compact }: Props) {
     </Pressable>
   );
 }
+
+// Memoize with custom comparison to prevent unnecessary re-renders
+export const TrailListItem = memo(TrailListItemComponent, (prevProps, nextProps) => {
+  // Only re-render if trail ID or compact prop changes
+  return prevProps.trail._id === nextProps.trail._id && prevProps.compact === nextProps.compact;
+});

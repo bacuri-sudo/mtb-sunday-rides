@@ -1,0 +1,31 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+build/
+.expo/
+.next/
+out/
+
+# Cache
+.cache/
+.npm/
+*.tsbuildinfo
+
+# Generated files
+*.generated.*
+__generated__/
+
+# Native builds
+ios/
+android/
+
+# Test coverage
+coverage/
+
+# Misc
+.DS_Store
+*.log
+.env*
+!.env.example
