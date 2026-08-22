@@ -49,6 +49,7 @@
     "web": "expo start --web",
     "export:web": "expo export --platform web",
     "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
     "clean": "rm -rf .expo node_modules/.cache"
   },
   "private": true

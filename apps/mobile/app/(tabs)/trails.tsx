@@ -1,11 +1,5 @@
 import { useMemo, useRef, useState } from 'react';
-import {
-  Animated,
-  Platform,
-  ScrollView,
-  StyleSheet,
-  View as RNView,
-} from 'react-native';
+import { Animated, Platform, ScrollView, StyleSheet, View as RNView } from 'react-native';
 
 import { View, Heading2, BodyM } from '@/components/Themed';
 import { QueryStateView } from '@/components/QueryStateView';
@@ -16,6 +10,7 @@ import { useColorScheme } from '@/components/useColorScheme';
 import { useI18n } from '@/components/I18nContext';
 import { useSanityQuery } from '@/hooks/useSanityQuery';
 import { usePullToRefresh } from '@/hooks/usePullToRefresh';
+import { useDebounce } from '@/hooks/useDebounce';
 import { allTrailsQuery } from '@/lib/sanity/queries';
 import { difficultyOrder } from '@/lib/trail';
 import type { Trail, TrailDifficulty } from '@/lib/sanity/types';
@@ -50,6 +45,10 @@ export default function TrailsScreen() {
   const { t } = useI18n();
   const [query, setQuery] = useState('');
 
+  // Debounce search query to avoid re-rendering on every keystroke
+  // This significantly improves performance for large trail lists
+  const debouncedQuery = useDebounce(query, 300);
+
   const { refreshControl, gestureProps, indicator, translateY } = usePullToRefresh({
     refreshing,
     onRefresh: refresh,
@@ -60,21 +59,26 @@ export default function TrailsScreen() {
   const scrollRef = useRef<ScrollView>(null);
   const sectionRefs = useRef<Partial<Record<string, RNView | null>>>({});
 
-  const sections: Section[] = difficultyOrder
-    .map((d) => {
-      const q = normalizeSearch(query);
-      const filtered = trails
-        .filter(
-          (t) =>
-            t.difficulty === d &&
-            (q === '' ||
-              normalizeSearch(t.name).includes(q) ||
-              normalizeSearch(t.meetingPointLabel).includes(q))
-        )
-        .sort((a, b) => a.name.localeCompare(b.name));
-      return { difficulty: d, data: filtered };
-    })
-    .filter((s) => s.data.length > 0);
+  // Use debounced query for filtering to avoid expensive recalculations on every keystroke
+  const sections: Section[] = useMemo(
+    () =>
+      difficultyOrder
+        .map(d => {
+          const q = normalizeSearch(debouncedQuery);
+          const filtered = trails
+            .filter(
+              t =>
+                t.difficulty === d &&
+                (q === '' ||
+                  normalizeSearch(t.name).includes(q) ||
+                  normalizeSearch(t.meetingPointLabel).includes(q))
+            )
+            .sort((a, b) => a.name.localeCompare(b.name));
+          return { difficulty: d, data: filtered };
+        })
+        .filter(s => s.data.length > 0),
+    [trails, debouncedQuery]
+  );
 
   // Sticky header indices (native only — on web we apply CSS sticky directly
   // so we can measure the true content offset at scroll time).
@@ -111,9 +115,11 @@ export default function TrailsScreen() {
     if (Platform.OS === 'web') {
       const headerEl = headerNode as unknown as HTMLElement;
       const scrollEl =
-        (scrollView as unknown as {
-          getScrollableNode?: () => HTMLElement | null;
-        }).getScrollableNode?.() ?? findScrollParent(headerEl);
+        (
+          scrollView as unknown as {
+            getScrollableNode?: () => HTMLElement | null;
+          }
+        ).getScrollableNode?.() ?? findScrollParent(headerEl);
       if (!headerEl || !scrollEl) return;
       const previousPosition = headerEl.style.position;
       headerEl.style.position = 'relative';
@@ -138,8 +144,7 @@ export default function TrailsScreen() {
       onSuccess: (x: number, y: number, width: number, height: number) => void,
       onFail: () => void
     ) => void;
-    const measure = (headerNode as unknown as { measureLayout?: MeasureLayout })
-      .measureLayout;
+    const measure = (headerNode as unknown as { measureLayout?: MeasureLayout }).measureLayout;
     measure?.(
       inner as never,
       (_x: number, y: number) => {
@@ -154,11 +159,7 @@ export default function TrailsScreen() {
   };
 
   return (
-    <QueryStateView
-      configured={configured}
-      loading={loading}
-      error={error}
-      onRetry={refresh}>
+    <QueryStateView configured={configured} loading={loading} error={error} onRetry={refresh}>
       <View style={styles.screen}>
         <Animated.View style={{ flex: 1, transform: [{ translateY }] }}>
           {trails.length > 0 && (
@@ -180,10 +181,9 @@ export default function TrailsScreen() {
             ]}
             showsVerticalScrollIndicator
             refreshControl={refreshControl}
-            {...(Platform.OS === 'web'
-              ? {}
-              : { stickyHeaderIndices })}
-            {...gestureProps}>
+            {...(Platform.OS === 'web' ? {} : { stickyHeaderIndices })}
+            {...gestureProps}
+          >
             {sections.length === 0 ? (
               <View style={styles.empty}>
                 <Heading2 style={{ marginBottom: spacing.sm }}>
@@ -194,10 +194,11 @@ export default function TrailsScreen() {
                 </BodyM>
               </View>
             ) : (
-              sections.flatMap((section) => [
+              // Note: Search filters are debounced by 300ms for better performance
+              sections.flatMap(section => [
                 <RNView
                   key={`header-${section.difficulty}`}
-                  ref={(node) => {
+                  ref={node => {
                     sectionRefs.current[section.difficulty] = node;
                   }}
                   style={[
@@ -208,16 +209,15 @@ export default function TrailsScreen() {
                       top: 0,
                       zIndex: 10,
                     },
-                  ]}>
+                  ]}
+                >
                   <DifficultyDropdown
                     difficulty={section.difficulty}
-                    options={sections.map((s) => s.difficulty)}
+                    options={sections.map(s => s.difficulty)}
                     onSelect={handleSelectDifficulty}
                   />
                 </RNView>,
-                ...section.data.map((trail) => (
-                  <TrailListItem key={trail._id} trail={trail} />
-                )),
+                ...section.data.map(trail => <TrailListItem key={trail._id} trail={trail} />),
               ])
             )}
           </ScrollView>

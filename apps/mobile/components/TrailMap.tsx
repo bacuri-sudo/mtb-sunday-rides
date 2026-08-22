@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { memo, useEffect, useState } from 'react';
 import { View } from 'react-native';
 import { WebView } from 'react-native-webview';
 
@@ -11,20 +11,36 @@ type Props = {
   height?: number;
 };
 
-export function TrailMap({ gpxUrl, height = 280 }: Props) {
+/**
+ * TrailMap Component with Performance Optimizations
+ *
+ * - Uses React.memo to prevent unnecessary re-renders
+ * - Caches parsed GPX data by URL
+ * - Simplifies tracks to ~250 points for faster rendering
+ * - Shows loading state during fetch/parse
+ */
+function TrailMapComponent({ gpxUrl, height = 280 }: Props) {
   const [html, setHtml] = useState<string | null>(null);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     let cancelled = false;
-    fetchGpxTrack(gpxUrl)
+    setLoading(true);
+
+    fetchGpxTrack(gpxUrl, true) // true = simplify track for performance
       .then((points: LatLng[]) => {
         if (!cancelled && points.length > 0) {
           setHtml(buildTrailMapHtml(points));
+          setLoading(false);
         }
       })
       .catch(() => {
-        // leave the map hidden if the track fails to load
+        // Leave the map hidden if the track fails to load
+        if (!cancelled) {
+          setLoading(false);
+        }
       });
+
     return () => {
       cancelled = true;
     };
@@ -45,3 +61,7 @@ export function TrailMap({ gpxUrl, height = 280 }: Props) {
     </View>
   );
 }
+
+// Memoize component to prevent re-renders when parent re-renders
+// Only re-render if gpxUrl or height changes
+export const TrailMap = memo(TrailMapComponent);

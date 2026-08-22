@@ -4,7 +4,6 @@ import { ActivityIndicator, Alert, Pressable, Text, View } from 'react-native';
 import { flatStyle } from '@/lib/styles';
 import { downloadAndShareGpx } from '@/lib/gpx';
 import { openUrl } from '@/lib/openUrl';
-import { useColorScheme } from '@/components/useColorScheme';
 import { useI18n } from '@/components/I18nContext';
 import { colors as dsColors, fonts, radii, spacing } from '@/constants/Theme';
 
@@ -49,13 +48,13 @@ export function TrailMapActions({ wikilocUrl, gpxUrl, gpxFilename }: Props) {
     <View style={{ flexDirection: 'row', gap: spacing.sm }}>
       <MapActionButton
         label={t('openOnWikiloc')}
-        icon={<WikilocIcon width={18} height={18} color={dsColors.brand} />}
+        icon={<WikilocIcon width={18} height={18} color={dsColors.white} />}
         onPress={handleWikiloc}
         disabled={!wikilocUrl}
       />
       <MapActionButton
         label={t('downloadGpx')}
-        icon={<GpxIcon width={18} height={18} color={dsColors.brand} />}
+        icon={<GpxIcon width={18} height={18} color={dsColors.white} />}
         onPress={handleGpx}
         disabled={!gpxUrl}
         loading={gpxLoading}
@@ -77,14 +76,10 @@ function MapActionButton({
   disabled?: boolean;
   loading?: boolean;
 }) {
-  const colorScheme = useColorScheme();
-  const dark = colorScheme === 'dark';
   const muted = disabled || loading;
-  const accent = dark ? dsColors.yellow : dsColors.deep;
-  const iconColor = dark ? dsColors.yellow : dsColors.brand;
   const clonedIcon =
     isValidElement<{ color?: string }>(icon) && typeof icon.type === 'function'
-      ? cloneElement(icon, { color: muted ? dsColors.terrain : iconColor })
+      ? cloneElement(icon, { color: muted ? dsColors.terrain : dsColors.white })
       : icon;
 
   return (
@@ -95,7 +90,7 @@ function MapActionButton({
           height: 42,
           borderRadius: radii.full,
           borderWidth: 1,
-          borderColor: accent,
+          borderColor: dsColors.yellow,
           backgroundColor: 'transparent',
           flexDirection: 'row',
           alignItems: 'center',
@@ -108,12 +103,9 @@ function MapActionButton({
       onPress={onPress}
       disabled={muted}
       accessibilityLabel={label}
-      accessibilityRole="button">
-      {loading ? (
-        <ActivityIndicator color={accent} />
-      ) : (
-        clonedIcon
-      )}
+      accessibilityRole="button"
+    >
+      {loading ? <ActivityIndicator color={dsColors.white} /> : clonedIcon}
       <Text
         style={{
           fontFamily: fonts.mono,
@@ -122,8 +114,9 @@ function MapActionButton({
           fontWeight: '700',
           textTransform: 'uppercase',
           letterSpacing: 0.8,
-          color: accent,
-        }}>
+          color: dsColors.white,
+        }}
+      >
         {label}
       </Text>
     </Pressable>

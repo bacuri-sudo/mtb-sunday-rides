@@ -2,38 +2,63 @@ import * as FileSystem from 'expo-file-system/legacy';
 import * as Sharing from 'expo-sharing';
 import { Linking, Platform } from 'react-native';
 
+import { buildCacheKey, readCache, writeCache } from './queryCache';
+import { parseGpxTrackWithCache, simplifyTrackAdaptive } from './gpxParser';
+
 export type LatLng = {
   lat: number;
   lng: number;
 };
 
-export async function fetchGpxTrack(url: string): Promise<LatLng[]> {
-  const response = await fetch(url);
-  if (!response.ok) {
-    throw new Error(`Failed to load GPX (${response.status})`);
-  }
-  const text = await response.text();
-  return parseGpxTrack(text);
-}
+/**
+ * Fetch and parse GPX track from URL with caching and simplification
+ *
+ * Performance optimizations:
+ * - Caches parsed results by URL
+ * - Simplifies tracks to ~200-300 points for faster rendering
+ * - Uses optimized regex parser instead of DOM parsing
+ *
+ * @param url - GPX file URL
+ * @param simplify - Whether to simplify the track (default: true)
+ * @returns Array of lat/lng points
+ */
+export async function fetchGpxTrack(url: string, simplify: boolean = true): Promise<LatLng[]> {
+  const cacheKey = buildCacheKey('gpx', url);
 
-export function parseGpxTrack(gpx: string): LatLng[] {
-  const points: LatLng[] = [];
-  const trkptRegex = /<trkpt\b[^>]*>/g;
-  let match: RegExpExecArray | null;
-  while ((match = trkptRegex.exec(gpx)) !== null) {
-    const lat = match[0].match(/lat=["']([-+0-9.]+)["']/);
-    const lng = match[0].match(/lon=["']([-+0-9.]+)["']/);
-    if (lat && lng) {
-      points.push({ lat: parseFloat(lat[1]), lng: parseFloat(lng[1]) });
+  try {
+    const response = await fetch(url);
+    if (!response.ok) {
+      throw new Error(`Failed to load GPX (${response.status})`);
     }
+    const text = await response.text();
+
+    // Parse with caching (uses URL as cache key)
+    const points = parseGpxTrackWithCache(text, url);
+
+    const finalPoints =
+      simplify && points.length > 300 ? simplifyTrackAdaptive(points, 250) : points;
+
+    writeCache(cacheKey, finalPoints);
+
+    return finalPoints;
+  } catch (err) {
+    const cached = await readCache<LatLng[]>(cacheKey);
+    if (cached && Array.isArray(cached.data) && cached.data.length > 0) {
+      return cached.data;
+    }
+    throw err;
   }
-  return points;
 }
 
-export async function downloadAndShareGpx(
-  url: string,
-  filename?: string | null
-): Promise<void> {
+/**
+ * Legacy parse function for backwards compatibility
+ * Uses the new optimized parser under the hood
+ */
+export function parseGpxTrack(gpx: string): LatLng[] {
+  return parseGpxTrackWithCache(gpx);
+}
+
+export async function downloadAndShareGpx(url: string, filename?: string | null): Promise<void> {
   const safeName = (filename ?? 'trail.gpx').replace(/[^\w.-]/g, '_');
 
   if (Platform.OS === 'web') {
