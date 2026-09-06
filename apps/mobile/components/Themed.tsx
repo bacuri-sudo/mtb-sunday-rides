@@ -62,10 +62,16 @@ type TypographyProps = TextProps & {
 };
 
 function createTypographyComponent(
-  preset: typeof typography[keyof typeof typography],
+  preset: (typeof typography)[keyof typeof typography],
   colorKey: keyof typeof Colors.light & keyof typeof Colors.dark = 'text'
 ) {
-  return function TypographyComponent({ style, color, lightColor, darkColor, ...props }: TypographyProps) {
+  return function TypographyComponent({
+    style,
+    color,
+    lightColor,
+    darkColor,
+    ...props
+  }: TypographyProps) {
     const themeColor = useThemeColor({ light: lightColor, dark: darkColor }, colorKey);
     const presetStyle: TextStyle = {
       fontFamily: preset.fontFamily,
@@ -78,11 +84,7 @@ function createTypographyComponent(
     };
     return (
       <DefaultText
-        style={[
-          presetStyle,
-          color ? { color } : undefined,
-          style as TextStyle,
-        ]}
+        style={[presetStyle, color ? { color } : undefined, style as TextStyle]}
         {...props}
       />
     );
@@ -153,15 +155,15 @@ const buttonVariants: Record<ButtonVariant, ViewStyle> = {
   ghost: {
     backgroundColor: 'transparent',
     borderWidth: 1,
-    borderColor: dsColors.terrain,
+    borderColor: dsColors.ice,
     paddingHorizontal: 16,
   },
 };
 
 const buttonTextVariants: Record<ButtonVariant, { default: string }> = {
   primary: { default: dsColors.deep },
-  secondary: { default: dsColors.white },
-  ghost: { default: dsColors.ice },
+  secondary: { default: dsColors.yellow },
+  ghost: { default: dsColors.terrain },
 };
 
 export function PillButton({
@@ -172,9 +174,7 @@ export function PillButton({
   children,
   ...props
 }: ButtonProps) {
-  const colorScheme = useColorScheme();
-  const textColor =
-    variant === 'secondary' ? Colors[colorScheme].text : buttonTextVariants[variant].default;
+  const textColor = buttonTextVariants[variant].default;
 
   return (
     <Pressable
@@ -186,7 +186,8 @@ export function PillButton({
         props.disabled && { opacity: 0.35 },
         style,
       ]}
-      {...props}>
+      {...props}
+    >
       {icon}
       <DefaultText
         style={{
@@ -197,7 +198,8 @@ export function PillButton({
           textTransform: 'uppercase',
           letterSpacing: 0.8,
           color: textColor,
-        }}>
+        }}
+      >
         {children}
       </DefaultText>
     </Pressable>
