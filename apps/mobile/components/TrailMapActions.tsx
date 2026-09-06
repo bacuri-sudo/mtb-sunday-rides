@@ -48,13 +48,13 @@ export function TrailMapActions({ wikilocUrl, gpxUrl, gpxFilename }: Props) {
     <View style={{ flexDirection: 'row', gap: spacing.sm }}>
       <MapActionButton
         label={t('openOnWikiloc')}
-        icon={<WikilocIcon width={18} height={18} color={dsColors.white} />}
+        icon={<WikilocIcon width={18} height={18} color={dsColors.yellow} />}
         onPress={handleWikiloc}
         disabled={!wikilocUrl}
       />
       <MapActionButton
         label={t('downloadGpx')}
-        icon={<GpxIcon width={18} height={18} color={dsColors.white} />}
+        icon={<GpxIcon width={18} height={18} color={dsColors.yellow} />}
         onPress={handleGpx}
         disabled={!gpxUrl}
         loading={gpxLoading}
@@ -79,7 +79,7 @@ function MapActionButton({
   const muted = disabled || loading;
   const clonedIcon =
     isValidElement<{ color?: string }>(icon) && typeof icon.type === 'function'
-      ? cloneElement(icon, { color: muted ? dsColors.terrain : dsColors.white })
+      ? cloneElement(icon, { color: muted ? dsColors.terrain : dsColors.yellow })
       : icon;
 
   return (
@@ -105,7 +105,7 @@ function MapActionButton({
       accessibilityLabel={label}
       accessibilityRole="button"
     >
-      {loading ? <ActivityIndicator color={dsColors.white} /> : clonedIcon}
+      {loading ? <ActivityIndicator color={dsColors.yellow} /> : clonedIcon}
       <Text
         style={{
           fontFamily: fonts.mono,
@@ -114,7 +114,7 @@ function MapActionButton({
           fontWeight: '700',
           textTransform: 'uppercase',
           letterSpacing: 0.8,
-          color: dsColors.white,
+          color: muted ? dsColors.terrain : dsColors.yellow,
         }}
       >
         {label}

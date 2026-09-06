@@ -9,24 +9,15 @@ import { googleMapsDirectionsUrl } from '@/lib/maps';
 import { openUrl } from '@/lib/openUrl';
 import type { Trail } from '@/lib/sanity/types';
 import { PillButton } from '@/components/Themed';
-import { useColorScheme } from '@/components/useColorScheme';
 import { useI18n } from '@/components/I18nContext';
 import { colors as dsColors, radii, spacing } from '@/constants/Theme';
 
 import WikilocIcon from '@/assets/icons/wikiloc.svg';
 import GpxIcon from '@/assets/icons/gpx.svg';
 
-type Props = Pick<
-  Trail,
-  'meetingPoint' | 'wikilocUrl' | 'gpxUrl' | 'gpxFilename'
->;
+type Props = Pick<Trail, 'meetingPoint' | 'wikilocUrl' | 'gpxUrl' | 'gpxFilename'>;
 
-export function TrailActions({
-  meetingPoint,
-  wikilocUrl,
-  gpxUrl,
-  gpxFilename,
-}: Props) {
+export function TrailActions({ meetingPoint, wikilocUrl, gpxUrl, gpxFilename }: Props) {
   const [gpxLoading, setGpxLoading] = useState(false);
   const { t } = useI18n();
 
@@ -88,7 +79,8 @@ function NavigateButton({ label, onPress }: { label: string; onPress: () => void
       variant="primary"
       onPress={onPress}
       icon={<MapPin size={14} color={dsColors.deep} strokeWidth={2.5} />}
-      style={{ flex: 1 }}>
+      style={{ flex: 1 }}
+    >
       {label}
     </PillButton>
   );
@@ -107,9 +99,8 @@ function IconActionButton({
   loading?: boolean;
   disabled?: boolean;
 }) {
-  const colorScheme = useColorScheme();
   const muted = disabled || loading;
-  const iconColor = colorScheme === 'dark' ? dsColors.ice : dsColors.brand;
+  const iconColor = dsColors.yellow;
   const clonedIcon =
     isValidElement<{ color?: string }>(icon) && typeof icon.type === 'function'
       ? cloneElement(icon, { color: muted ? dsColors.terrain : iconColor })
@@ -118,30 +109,25 @@ function IconActionButton({
   return (
     <Pressable
       style={({ pressed }) =>
-        flatStyle(
-          {
-            width: 38,
-            height: 38,
-            borderRadius: radii.full,
-            borderWidth: 1,
-            borderColor: colorScheme === 'dark' ? dsColors.yellow : dsColors.deep,
-            backgroundColor: 'transparent',
-            alignItems: 'center',
-            justifyContent: 'center',
-            opacity: muted ? 0.35 : 1,
-            transform: pressed && !muted ? [{ scale: 0.95 }] : [],
-          }
-        )
+        flatStyle({
+          width: 38,
+          height: 38,
+          borderRadius: radii.full,
+          borderWidth: 1,
+          borderColor: dsColors.yellow,
+          backgroundColor: 'transparent',
+          alignItems: 'center',
+          justifyContent: 'center',
+          opacity: muted ? 0.35 : 1,
+          transform: pressed && !muted ? [{ scale: 0.95 }] : [],
+        })
       }
       onPress={onPress}
       disabled={muted}
       accessibilityLabel={label}
-      accessibilityRole="button">
-      {loading ? (
-        <ActivityIndicator color={iconColor} />
-      ) : (
-        clonedIcon
-      )}
+      accessibilityRole="button"
+    >
+      {loading ? <ActivityIndicator color={iconColor} /> : clonedIcon}
     </Pressable>
   );
 }
