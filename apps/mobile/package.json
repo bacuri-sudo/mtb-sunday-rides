@@ -8,6 +8,7 @@
     "@sanity/client": "^7.6.0",
     "agentation": "^3.0.2",
     "expo": "~57.0.7",
+    "expo-clipboard": "~57.0.1",
     "expo-constants": "~57.0.6",
     "expo-file-system": "~57.0.1",
     "expo-font": "~57.0.1",

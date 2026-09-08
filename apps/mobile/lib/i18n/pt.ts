@@ -62,7 +62,7 @@ export const pt: Translations = {
   openOnWikiloc: 'Abrir no Wikiloc',
   downloadGpx: 'Baixar GPX',
   visitWebsite: 'Visite o site do Rebas',
-  share: 'Compartilhar',
+  copyLink: 'Copiar link',
 
   // Ride list item
   navigate: 'Navegar',
@@ -99,7 +99,8 @@ export const pt: Translations = {
   gpxUnavailable: 'GPX indisponível',
   noGpxFile: 'Nenhum arquivo GPX enviado para esta trilha ainda.',
   couldNotDownloadGpx: 'Não foi possível baixar o arquivo GPX.',
-  couldNotShare: 'Não foi possível compartilhar esta trilha.',
+  couldNotCopyLink: 'Não foi possível copiar o link.',
+  linkCopied: 'Link copiado',
 
   // Difficulty labels
   difficultyEasy: 'Fácil',

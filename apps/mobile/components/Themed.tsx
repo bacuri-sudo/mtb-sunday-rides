@@ -2,7 +2,7 @@
  * Santa Rita Design System — Themed Components
  * Light/Dark mode aware Text and View with typography presets.
  */
-import type { ReactNode } from 'react';
+import { cloneElement, isValidElement, type ReactElement, type ReactNode } from 'react';
 import {
   ActivityIndicator,
   Pressable,
@@ -168,6 +168,10 @@ const buttonTextVariants: Record<ButtonVariant, { default: string }> = {
   ghost: { default: dsColors.terrain },
 };
 
+function buttonForeground(variant: ButtonVariant, theme: 'light' | 'dark'): string {
+  return variant === 'secondary' ? Colors[theme].text : buttonTextVariants[variant].default;
+}
+
 export function PillButton({
   variant = 'primary',
   size = 'md',
@@ -178,8 +182,7 @@ export function PillButton({
   ...props
 }: ButtonProps) {
   const theme = useColorScheme();
-  const textColor =
-    variant === 'secondary' ? Colors[theme].text : buttonTextVariants[variant].default;
+  const textColor = buttonForeground(variant, theme);
   const isDisabled = props.disabled || loading;
 
   return (
@@ -210,6 +213,71 @@ export function PillButton({
       >
         {children}
       </DefaultText>
+    </Pressable>
+  );
+}
+
+// ─── Icon Button component ────────────────────────────────────────────────
+type IconButtonProps = PressableProps & {
+  variant?: ButtonVariant;
+  size?: ButtonSize;
+  loading?: boolean;
+  style?: ViewStyle;
+  children: ReactNode;
+};
+
+const iconButtonBase: ViewStyle = {
+  alignItems: 'center',
+  justifyContent: 'center',
+  borderRadius: radii.full,
+};
+
+const iconButtonSizes: Record<ButtonSize, ViewStyle> = {
+  sm: { width: 32, height: 32 },
+  md: { width: 38, height: 38 },
+};
+
+const iconButtonVariants: Record<ButtonVariant, ViewStyle> = {
+  primary: { backgroundColor: dsColors.yellow },
+  secondary: { borderWidth: 1, borderColor: dsColors.yellow },
+  ghost: { borderWidth: 1, borderColor: dsColors.ice },
+};
+
+const iconForeground: Record<ButtonVariant, string> = {
+  primary: dsColors.deep,
+  secondary: dsColors.yellow,
+  ghost: dsColors.terrain,
+};
+
+export function IconButton({
+  variant = 'primary',
+  size = 'md',
+  loading,
+  style,
+  children,
+  ...props
+}: IconButtonProps) {
+  const color = iconForeground[variant];
+  const isDisabled = props.disabled || loading;
+  const icon = isValidElement(children)
+    ? cloneElement(children as ReactElement<{ color?: string }>, { color })
+    : children;
+
+  return (
+    <Pressable
+      {...props}
+      style={({ pressed }) => [
+        iconButtonBase,
+        iconButtonSizes[size],
+        iconButtonVariants[variant],
+        pressed && !isDisabled && { transform: [{ scale: 0.95 }] },
+        isDisabled && { opacity: 0.35 },
+        style,
+      ]}
+      disabled={isDisabled}
+      accessibilityRole="button"
+    >
+      {loading ? <ActivityIndicator color={color} /> : icon}
     </Pressable>
   );
 }
