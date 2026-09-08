@@ -1,10 +1,11 @@
 import { cloneElement, isValidElement, useState, type ReactNode } from 'react';
 import { ActivityIndicator, Alert, Pressable, View } from 'react-native';
-import { MapPin } from 'lucide-react-native';
+import { MapPin, Share as ShareIcon } from 'lucide-react-native';
 
 import { flatStyle } from '@/lib/styles';
 
 import { downloadAndShareGpx } from '@/lib/gpx';
+import { shareTrail } from '@/lib/share';
 import { googleMapsDirectionsUrl } from '@/lib/maps';
 import { openUrl } from '@/lib/openUrl';
 import type { Trail } from '@/lib/sanity/types';
@@ -12,12 +13,11 @@ import { PillButton } from '@/components/Themed';
 import { useI18n } from '@/components/I18nContext';
 import { colors as dsColors, radii, spacing } from '@/constants/Theme';
 
-import WikilocIcon from '@/assets/icons/wikiloc.svg';
 import GpxIcon from '@/assets/icons/gpx.svg';
 
-type Props = Pick<Trail, 'meetingPoint' | 'wikilocUrl' | 'gpxUrl' | 'gpxFilename'>;
+type Props = Pick<Trail, 'meetingPoint' | 'gpxUrl' | 'gpxFilename' | 'name'> & { slug: string };
 
-export function TrailActions({ meetingPoint, wikilocUrl, gpxUrl, gpxFilename }: Props) {
+export function TrailActions({ meetingPoint, gpxUrl, gpxFilename, name, slug }: Props) {
   const [gpxLoading, setGpxLoading] = useState(false);
   const { t } = useI18n();
 
@@ -29,11 +29,11 @@ export function TrailActions({ meetingPoint, wikilocUrl, gpxUrl, gpxFilename }: 
     }
   }
 
-  async function handleWikiloc() {
+  async function handleShare() {
     try {
-      await openUrl(wikilocUrl);
+      await shareTrail(slug, name);
     } catch {
-      Alert.alert(t('error'), t('couldNotOpenWikiloc'));
+      Alert.alert(t('error'), t('couldNotShare'));
     }
   }
 
@@ -56,10 +56,9 @@ export function TrailActions({ meetingPoint, wikilocUrl, gpxUrl, gpxFilename }: 
     <View style={{ flexDirection: 'row', gap: spacing.sm, alignItems: 'center' }}>
       <NavigateButton label={t('navigateToTrailhead')} onPress={handleMaps} />
       <IconActionButton
-        label={t('openOnWikiloc')}
-        onPress={handleWikiloc}
-        disabled={!wikilocUrl}
-        icon={<WikilocIcon width={22} height={22} color={dsColors.deep} />}
+        label={t('share')}
+        onPress={handleShare}
+        icon={<ShareIcon size={22} color={dsColors.deep} strokeWidth={2.5} />}
       />
       <IconActionButton
         label={t('downloadGpx')}

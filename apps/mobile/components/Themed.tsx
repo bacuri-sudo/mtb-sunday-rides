@@ -4,6 +4,7 @@
  */
 import type { ReactNode } from 'react';
 import {
+  ActivityIndicator,
   Pressable,
   Text as DefaultText,
   View as DefaultView,
@@ -120,6 +121,7 @@ type ButtonProps = PressableProps & {
   variant?: ButtonVariant;
   size?: ButtonSize;
   icon?: ReactNode;
+  loading?: boolean;
   style?: ViewStyle;
   children: string;
 };
@@ -170,6 +172,7 @@ export function PillButton({
   variant = 'primary',
   size = 'md',
   icon,
+  loading,
   style,
   children,
   ...props
@@ -177,20 +180,23 @@ export function PillButton({
   const theme = useColorScheme();
   const textColor =
     variant === 'secondary' ? Colors[theme].text : buttonTextVariants[variant].default;
+  const isDisabled = props.disabled || loading;
 
   return (
     <Pressable
+      {...props}
       style={({ pressed }) => [
         buttonBase,
         buttonVariants[variant],
         buttonSizes[size],
-        pressed && { transform: [{ scale: 0.98 }] },
-        props.disabled && { opacity: 0.35 },
+        pressed && !isDisabled && { transform: [{ scale: 0.98 }] },
+        isDisabled && { opacity: 0.35 },
         style,
       ]}
-      {...props}
+      disabled={isDisabled}
+      accessibilityRole="button"
     >
-      {icon}
+      {loading ? <ActivityIndicator color={textColor} /> : icon}
       <DefaultText
         style={{
           fontFamily: fonts.mono,

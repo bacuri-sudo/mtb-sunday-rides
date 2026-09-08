@@ -1,11 +1,11 @@
-import { cloneElement, isValidElement, useState, type ReactNode } from 'react';
-import { ActivityIndicator, Alert, Pressable, Text, View } from 'react-native';
+import { useState } from 'react';
+import { Alert, View } from 'react-native';
 
-import { flatStyle } from '@/lib/styles';
 import { downloadAndShareGpx } from '@/lib/gpx';
 import { openUrl } from '@/lib/openUrl';
 import { useI18n } from '@/components/I18nContext';
-import { colors as dsColors, fonts, radii, spacing } from '@/constants/Theme';
+import { PillButton } from '@/components/Themed';
+import { colors as dsColors, spacing } from '@/constants/Theme';
 
 import WikilocIcon from '@/assets/icons/wikiloc.svg';
 import GpxIcon from '@/assets/icons/gpx.svg';
@@ -46,79 +46,25 @@ export function TrailMapActions({ wikilocUrl, gpxUrl, gpxFilename }: Props) {
 
   return (
     <View style={{ flexDirection: 'row', gap: spacing.sm }}>
-      <MapActionButton
-        label={t('openOnWikiloc')}
+      <PillButton
+        variant="secondary"
+        style={{ flex: 1 }}
         icon={<WikilocIcon width={18} height={18} color={dsColors.yellow} />}
         onPress={handleWikiloc}
         disabled={!wikilocUrl}
-      />
-      <MapActionButton
-        label={t('downloadGpx')}
+      >
+        {t('openOnWikiloc')}
+      </PillButton>
+      <PillButton
+        variant="secondary"
+        style={{ flex: 1 }}
         icon={<GpxIcon width={18} height={18} color={dsColors.yellow} />}
         onPress={handleGpx}
         disabled={!gpxUrl}
         loading={gpxLoading}
-      />
-    </View>
-  );
-}
-
-function MapActionButton({
-  label,
-  icon,
-  onPress,
-  disabled,
-  loading,
-}: {
-  label: string;
-  icon: ReactNode;
-  onPress: () => void;
-  disabled?: boolean;
-  loading?: boolean;
-}) {
-  const muted = disabled || loading;
-  const clonedIcon =
-    isValidElement<{ color?: string }>(icon) && typeof icon.type === 'function'
-      ? cloneElement(icon, { color: muted ? dsColors.terrain : dsColors.yellow })
-      : icon;
-
-  return (
-    <Pressable
-      style={({ pressed }) =>
-        flatStyle({
-          flex: 1,
-          height: 42,
-          borderRadius: radii.full,
-          borderWidth: 1,
-          borderColor: dsColors.yellow,
-          backgroundColor: 'transparent',
-          flexDirection: 'row',
-          alignItems: 'center',
-          justifyContent: 'center',
-          gap: spacing.sm,
-          opacity: muted ? 0.35 : 1,
-          transform: pressed && !muted ? [{ scale: 0.97 }] : [],
-        })
-      }
-      onPress={onPress}
-      disabled={muted}
-      accessibilityLabel={label}
-      accessibilityRole="button"
-    >
-      {loading ? <ActivityIndicator color={dsColors.yellow} /> : clonedIcon}
-      <Text
-        style={{
-          fontFamily: fonts.mono,
-          fontSize: 12,
-          lineHeight: 12,
-          fontWeight: '700',
-          textTransform: 'uppercase',
-          letterSpacing: 0.8,
-          color: muted ? dsColors.terrain : dsColors.yellow,
-        }}
       >
-        {label}
-      </Text>
-    </Pressable>
+        {t('downloadGpx')}
+      </PillButton>
+    </View>
   );
 }

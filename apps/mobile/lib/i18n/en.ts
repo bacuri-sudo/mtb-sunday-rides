@@ -40,7 +40,8 @@ export const en = {
   contactAndCoordination: 'Contact and coordination',
   contactAndCoordinationDesc: 'Get in touch with the organizers.',
   responsibilityTerms: 'Terms of Responsibility',
-  responsibilityTermsDesc: 'As there are risks involved in mountain biking, read our Terms of Responsibility before riding with us.',
+  responsibilityTermsDesc:
+    'As there are risks involved in mountain biking, read our Terms of Responsibility before riding with us.',
   store: 'Store',
   storeDesc: 'Rebas do Cerrado online store.',
 
@@ -59,6 +60,7 @@ export const en = {
   openOnWikiloc: 'Open on Wikiloc',
   downloadGpx: 'Download GPX',
   visitWebsite: 'Visit the Rebas website',
+  share: 'Share',
 
   // Ride list item
   navigate: 'Navigate',
@@ -73,7 +75,8 @@ export const en = {
 
   // Config required
   sanityNotConfigured: 'Sanity not configured',
-  sanityConfigHint: 'Copy apps/mobile/.env.example to .env and set EXPO_PUBLIC_SANITY_PROJECT_ID to your Sanity project ID.',
+  sanityConfigHint:
+    'Copy apps/mobile/.env.example to .env and set EXPO_PUBLIC_SANITY_PROJECT_ID to your Sanity project ID.',
 
   // Not found
   pageNotFound: 'Page not found',
@@ -94,6 +97,7 @@ export const en = {
   gpxUnavailable: 'GPX unavailable',
   noGpxFile: 'No GPX file uploaded for this trail yet.',
   couldNotDownloadGpx: 'Could not download the GPX file.',
+  couldNotShare: 'Could not share this trail.',
 
   // Difficulty labels
   difficultyEasy: 'Easy',

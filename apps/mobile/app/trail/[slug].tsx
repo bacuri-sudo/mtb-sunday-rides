@@ -240,9 +240,10 @@ export default function TrailDetailScreen() {
             >
               <TrailActions
                 meetingPoint={data.meetingPoint}
-                wikilocUrl={data.wikilocUrl}
                 gpxUrl={data.gpxUrl}
                 gpxFilename={data.gpxFilename}
+                name={data.name}
+                slug={slugValue}
               />
             </View>
           </View>
