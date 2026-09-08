@@ -174,7 +174,9 @@ export function PillButton({
   children,
   ...props
 }: ButtonProps) {
-  const textColor = buttonTextVariants[variant].default;
+  const theme = useColorScheme();
+  const textColor =
+    variant === 'secondary' ? Colors[theme].text : buttonTextVariants[variant].default;
 
   return (
     <Pressable
