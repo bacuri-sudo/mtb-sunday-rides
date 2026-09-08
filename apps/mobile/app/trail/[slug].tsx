@@ -242,7 +242,6 @@ export default function TrailDetailScreen() {
                 meetingPoint={data.meetingPoint}
                 gpxUrl={data.gpxUrl}
                 gpxFilename={data.gpxFilename}
-                name={data.name}
                 slug={slugValue}
               />
             </View>

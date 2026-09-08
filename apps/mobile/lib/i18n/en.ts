@@ -60,7 +60,7 @@ export const en = {
   openOnWikiloc: 'Open on Wikiloc',
   downloadGpx: 'Download GPX',
   visitWebsite: 'Visit the Rebas website',
-  share: 'Share',
+  copyLink: 'Copy link',
 
   // Ride list item
   navigate: 'Navigate',
@@ -97,7 +97,8 @@ export const en = {
   gpxUnavailable: 'GPX unavailable',
   noGpxFile: 'No GPX file uploaded for this trail yet.',
   couldNotDownloadGpx: 'Could not download the GPX file.',
-  couldNotShare: 'Could not share this trail.',
+  couldNotCopyLink: 'Could not copy the link.',
+  linkCopied: 'Link copied',
 
   // Difficulty labels
   difficultyEasy: 'Easy',

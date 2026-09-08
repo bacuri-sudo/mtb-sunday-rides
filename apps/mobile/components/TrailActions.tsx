@@ -1,25 +1,31 @@
-import { cloneElement, isValidElement, useState, type ReactNode } from 'react';
-import { ActivityIndicator, Alert, Pressable, View } from 'react-native';
-import { MapPin, Share as ShareIcon } from 'lucide-react-native';
+import { useEffect, useRef, useState } from 'react';
+import { Alert, View } from 'react-native';
+import { Check, Copy, MapPin } from 'lucide-react-native';
 
-import { flatStyle } from '@/lib/styles';
-
+import { copyTrailLink } from '@/lib/clipboard';
 import { downloadAndShareGpx } from '@/lib/gpx';
-import { shareTrail } from '@/lib/share';
 import { googleMapsDirectionsUrl } from '@/lib/maps';
 import { openUrl } from '@/lib/openUrl';
 import type { Trail } from '@/lib/sanity/types';
-import { PillButton } from '@/components/Themed';
+import { IconButton, PillButton } from '@/components/Themed';
 import { useI18n } from '@/components/I18nContext';
-import { colors as dsColors, radii, spacing } from '@/constants/Theme';
+import { colors as dsColors, spacing } from '@/constants/Theme';
 
 import GpxIcon from '@/assets/icons/gpx.svg';
 
-type Props = Pick<Trail, 'meetingPoint' | 'gpxUrl' | 'gpxFilename' | 'name'> & { slug: string };
+type Props = Pick<Trail, 'meetingPoint' | 'gpxUrl' | 'gpxFilename'> & { slug: string };
 
-export function TrailActions({ meetingPoint, gpxUrl, gpxFilename, name, slug }: Props) {
+export function TrailActions({ meetingPoint, gpxUrl, gpxFilename, slug }: Props) {
   const [gpxLoading, setGpxLoading] = useState(false);
+  const [copied, setCopied] = useState(false);
+  const copyTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const { t } = useI18n();
+
+  useEffect(() => {
+    return () => {
+      if (copyTimer.current) clearTimeout(copyTimer.current);
+    };
+  }, []);
 
   async function handleMaps() {
     try {
@@ -29,11 +35,14 @@ export function TrailActions({ meetingPoint, gpxUrl, gpxFilename, name, slug }: 
     }
   }
 
-  async function handleShare() {
+  async function handleCopy() {
     try {
-      await shareTrail(slug, name);
+      await copyTrailLink(slug);
+      setCopied(true);
+      if (copyTimer.current) clearTimeout(copyTimer.current);
+      copyTimer.current = setTimeout(() => setCopied(false), 1600);
     } catch {
-      Alert.alert(t('error'), t('couldNotShare'));
+      Alert.alert(t('error'), t('couldNotCopyLink'));
     }
   }
 
@@ -55,18 +64,22 @@ export function TrailActions({ meetingPoint, gpxUrl, gpxFilename, name, slug }: 
   return (
     <View style={{ flexDirection: 'row', gap: spacing.sm, alignItems: 'center' }}>
       <NavigateButton label={t('navigateToTrailhead')} onPress={handleMaps} />
-      <IconActionButton
-        label={t('share')}
-        onPress={handleShare}
-        icon={<ShareIcon size={22} color={dsColors.deep} strokeWidth={2.5} />}
-      />
-      <IconActionButton
-        label={t('downloadGpx')}
+      <IconButton
+        variant="secondary"
+        accessibilityLabel={copied ? t('linkCopied') : t('copyLink')}
+        onPress={handleCopy}
+      >
+        {copied ? <Check size={20} strokeWidth={2.25} /> : <Copy size={20} strokeWidth={2.25} />}
+      </IconButton>
+      <IconButton
+        variant="secondary"
+        accessibilityLabel={t('downloadGpx')}
         onPress={handleGpx}
         disabled={!gpxUrl}
         loading={gpxLoading}
-        icon={<GpxIcon width={22} height={22} color={dsColors.deep} />}
-      />
+      >
+        <GpxIcon width={22} height={22} />
+      </IconButton>
     </View>
   );
 }
@@ -82,51 +95,5 @@ function NavigateButton({ label, onPress }: { label: string; onPress: () => void
     >
       {label}
     </PillButton>
-  );
-}
-
-function IconActionButton({
-  label,
-  icon,
-  onPress,
-  loading,
-  disabled,
-}: {
-  label: string;
-  icon: ReactNode;
-  onPress: () => void;
-  loading?: boolean;
-  disabled?: boolean;
-}) {
-  const muted = disabled || loading;
-  const iconColor = dsColors.yellow;
-  const clonedIcon =
-    isValidElement<{ color?: string }>(icon) && typeof icon.type === 'function'
-      ? cloneElement(icon, { color: muted ? dsColors.terrain : iconColor })
-      : icon;
-
-  return (
-    <Pressable
-      style={({ pressed }) =>
-        flatStyle({
-          width: 38,
-          height: 38,
-          borderRadius: radii.full,
-          borderWidth: 1,
-          borderColor: dsColors.yellow,
-          backgroundColor: 'transparent',
-          alignItems: 'center',
-          justifyContent: 'center',
-          opacity: muted ? 0.35 : 1,
-          transform: pressed && !muted ? [{ scale: 0.95 }] : [],
-        })
-      }
-      onPress={onPress}
-      disabled={muted}
-      accessibilityLabel={label}
-      accessibilityRole="button"
-    >
-      {loading ? <ActivityIndicator color={iconColor} /> : clonedIcon}
-    </Pressable>
   );
 }
