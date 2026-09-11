@@ -14,6 +14,66 @@ export type GpxPoint = LatLng & {
   ele?: number;
 };
 
+/** Low / high endpoints of the elevation gradient used across charts and maps. */
+export const ELEVATION_LOW = '#538FFF';
+export const ELEVATION_HIGH = '#FF46A9';
+
+function hexToRgb(hex: string): [number, number, number] {
+  const h = hex.replace('#', '');
+  return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)];
+}
+
+function rgbToHex(r: number, g: number, b: number): string {
+  return `#${[r, g, b].map(v => Math.round(v).toString(16).padStart(2, '0')).join('')}`;
+}
+
+/** Lerp between the low (#538FFF) and high (#FF46A9) elevation colors, t in [0..1]. */
+export function lerpElevationColor(t: number): string {
+  const clamped = Math.max(0, Math.min(1, t));
+  const [r1, g1, b1] = hexToRgb(ELEVATION_LOW);
+  const [r2, g2, b2] = hexToRgb(ELEVATION_HIGH);
+  return rgbToHex(r1 + (r2 - r1) * clamped, g1 + (g2 - g1) * clamped, b1 + (b2 - b1) * clamped);
+}
+
+/** Map an elevation value to the gradient color given the track's min/max. */
+export function elevationColor(ele: number, eMin: number, eMax: number): string {
+  return lerpElevationColor(eMax > eMin ? (ele - eMin) / (eMax - eMin) : 0.5);
+}
+
+/**
+ * Min/max elevation across a track plus a resolver for points without an
+ * <ele>, which inherit the nearest known elevation (falls back to eMin).
+ */
+export function elevationRange(points: GpxPoint[]): {
+  eMin: number;
+  eMax: number;
+  eleOf: (p: GpxPoint) => number;
+} {
+  let carry: number | undefined;
+  let eMin = Infinity;
+  let eMax = -Infinity;
+  for (const p of points) {
+    if (p.ele != null) {
+      carry = p.ele;
+      if (p.ele < eMin) eMin = p.ele;
+      if (p.ele > eMax) eMax = p.ele;
+    }
+  }
+  if (!Number.isFinite(eMin)) {
+    eMin = 0;
+    eMax = 0;
+    return { eMin, eMax, eleOf: () => 0 };
+  }
+  const known = { eMin, eMax, carry: eMin };
+  const eleOf = (p: GpxPoint): number => {
+    if (p.ele != null) {
+      known.carry = p.ele;
+    }
+    return known.carry;
+  };
+  return { eMin, eMax, eleOf };
+}
+
 /** Great-circle distance between two points, in kilometers. */
 export function haversineKm(a: LatLng, b: LatLng): number {
   const toRad = (deg: number) => (deg * Math.PI) / 180;

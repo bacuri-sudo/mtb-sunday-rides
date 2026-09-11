@@ -4,7 +4,7 @@ import type { Map as LeafletMap } from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 
 import { radii } from '@/constants/Theme';
-import { fetchGpxTrack } from '@/lib/gpx';
+import { elevationColor, elevationRange, fetchGpxTrack, type GpxPoint } from '@/lib/gpx';
 import { getDefaultProvider } from '@/lib/mapProviders';
 import { applyGestureLock } from '@/lib/gestureLock';
 
@@ -13,7 +13,7 @@ type Props = {
   height?: number;
 };
 
-export function TrailMap({ gpxUrl, height = 280 }: Props) {
+export function TrailMap({ gpxUrl, height = 240 }: Props) {
   const containerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<LeafletMap | null>(null);
 
@@ -38,10 +38,32 @@ export function TrailMap({ gpxUrl, height = 280 }: Props) {
           detectRetina: provider.retina,
           attribution: provider.attribution,
         }).addTo(map);
-        L.polyline(
-          points.map((p) => [p.lat, p.lng]),
-          { color: '#dde2e4', weight: 4, opacity: 0.9 }
-        ).addTo(map);
+
+        const { eMin, eMax, eleOf } = elevationRange(points);
+        if (eMax > eMin) {
+          for (let i = 0; i < points.length - 1; i++) {
+            const a = points[i];
+            const b = points[i + 1];
+            L.polyline(
+              [
+                [a.lat, a.lng],
+                [b.lat, b.lng],
+              ],
+              {
+                color: elevationColor((eleOf(a) + eleOf(b)) / 2, eMin, eMax),
+                weight: 4,
+                opacity: 0.9,
+                lineJoin: 'round',
+                lineCap: 'round',
+              }
+            ).addTo(map);
+          }
+        } else {
+          L.polyline(
+            points.map(p => [p.lat, p.lng]),
+            { color: '#dde2e4', weight: 4, opacity: 0.9 }
+          ).addTo(map);
+        }
         L.marker([points[0].lat, points[0].lng], {
           icon: L.divIcon({
             className: '',
@@ -50,7 +72,7 @@ export function TrailMap({ gpxUrl, height = 280 }: Props) {
             html: startPinSvg,
           }),
         }).addTo(map);
-        map.fitBounds(points.map((p) => [p.lat, p.lng]));
+        map.fitBounds(points.map(p => [p.lat, p.lng]));
       } catch {
         // leave the map empty if the track fails to load
       }
@@ -71,5 +93,5 @@ export function TrailMap({ gpxUrl, height = 280 }: Props) {
 }
 
 const startPinSvg = `<svg width="28" height="36" viewBox="0 0 28 36" xmlns="http://www.w3.org/2000/svg">
-  <path fill-rule="evenodd" d="M14 0C6.27 0 0 6.27 0 14c0 9.8 12 21.5 12.6 22.1a1 1 0 0 0 1.4 0C15 35.5 28 23.8 28 14 28 6.27 21.73 0 14 0z M14 8A6 6 0 1 0 14 20A6 6 0 1 0 14 8Z" fill="#1d6ea5"/>
+  <path fill-rule="evenodd" d="M14 0C6.27 0 0 6.27 0 14c0 9.8 12 21.5 12.6 22.1a1 1 0 0 0 1.4 0C15 35.5 28 23.8 28 14 28 6.27 21.73 0 14 0z M14 8A6 6 0 1 0 14 20A6 6 0 1 0 14 8Z" fill="#ffffff" stroke="rgba(22,27,19,0.35)" stroke-width="1.5"/>
 </svg>`;

@@ -3,7 +3,7 @@ import { View } from 'react-native';
 import { WebView } from 'react-native-webview';
 
 import { radii } from '@/constants/Theme';
-import { fetchGpxTrack, type LatLng } from '@/lib/gpx';
+import { fetchGpxTrack, type GpxPoint } from '@/lib/gpx';
 import { buildTrailMapHtml } from '@/lib/leafletHtml';
 
 type Props = {
@@ -28,7 +28,7 @@ function TrailMapComponent({ gpxUrl, height = 240 }: Props) {
     setLoading(true);
 
     fetchGpxTrack(gpxUrl, true) // true = simplify track for performance
-      .then((points: LatLng[]) => {
+      .then((points: GpxPoint[]) => {
         if (!cancelled && points.length > 0) {
           setHtml(buildTrailMapHtml(points));
           setLoading(false);

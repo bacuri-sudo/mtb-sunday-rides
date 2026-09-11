@@ -1,4 +1,4 @@
-import type { LatLng } from '@/lib/gpx';
+import { elevationRange, elevationColor, type GpxPoint } from '@/lib/gpx';
 import { getDefaultProvider, type MapProvider } from '@/lib/mapProviders';
 import { gestureLockScript } from '@/lib/gestureLock';
 
@@ -26,10 +26,19 @@ export function trailheadMarkerHtml(name: string): string {
 }
 
 export function buildTrailMapHtml(
-  points: LatLng[],
+  points: GpxPoint[],
   provider: MapProvider = getDefaultProvider()
 ): string {
   const coords = JSON.stringify(points.map(p => [p.lat, p.lng]));
+  const { eMin, eMax, eleOf } = elevationRange(points);
+  const hasElevation = eMax > eMin;
+  const segments = hasElevation
+    ? points.slice(0, -1).map((a, i) => {
+        const b = points[i + 1];
+        return [a.lat, a.lng, b.lat, b.lng, elevationColor((eleOf(a) + eleOf(b)) / 2, eMin, eMax)];
+      })
+    : [];
+  const segmentsJson = JSON.stringify(segments);
   const retinaOption = provider.retina ? ', detectRetina: true' : '';
   return `<!DOCTYPE html>
 <html lang="en">
@@ -47,17 +56,26 @@ export function buildTrailMapHtml(
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
   var points = ${coords};
+  var segments = ${segmentsJson};
   var map = L.map('map', { zoomControl: false, attributionControl: false }).fitBounds(points);
   L.tileLayer('${provider.tileUrl}', {
     maxZoom: ${provider.maxZoom}${retinaOption}
   }).addTo(map);
-  L.polyline(points, { color: '#dde2e4', weight: 4, opacity: 0.9 }).addTo(map);
+  if (${hasElevation.toString()}) {
+    segments.forEach(function (s) {
+      L.polyline([[s[0], s[1]], [s[2], s[3]]], {
+        color: s[4], weight: 4, opacity: 0.9, lineJoin: 'round', lineCap: 'round'
+      }).addTo(map);
+    });
+  } else {
+    L.polyline(points, { color: '#dde2e4', weight: 4, opacity: 0.9 }).addTo(map);
+  }
   L.marker([points[0][0], points[0][1]], {
     icon: L.divIcon({
       className: '',
       iconSize: [28, 36],
       iconAnchor: [14, 34],
-      html: '<svg width="28" height="36" viewBox="0 0 28 36" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M14 0C6.27 0 0 6.27 0 14c0 9.8 12 21.5 12.6 22.1a1 1 0 0 0 1.4 0C15 35.5 28 23.8 28 14 28 6.27 21.73 0 14 0z M14 8A6 6 0 1 0 14 20A6 6 0 1 0 14 8Z" fill="#1d6ea5"/></svg>'
+      html: '<svg width="28" height="36" viewBox="0 0 28 36" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M14 0C6.27 0 0 6.27 0 14c0 9.8 12 21.5 12.6 22.1a1 1 0 0 0 1.4 0C15 35.5 28 23.8 28 14 28 6.27 21.73 0 14 0z M14 8A6 6 0 1 0 14 20A6 6 0 1 0 14 8Z" fill="#ffffff" stroke="rgba(22,27,19,0.35)" stroke-width="1.5"/></svg>'
     })
   }).addTo(map);
   var fitting = false;
