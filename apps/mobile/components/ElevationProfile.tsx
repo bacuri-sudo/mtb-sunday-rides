@@ -176,6 +176,10 @@ function ProfileChart({
           <Stop offset="0" stopColor={dsColors.brand} stopOpacity={0.4} />
           <Stop offset="1" stopColor={dsColors.brand} stopOpacity={0.02} />
         </LinearGradient>
+        <LinearGradient id="profileStroke" x1="0" y1="0" x2="0" y2="1">
+          <Stop offset="0" stopColor="#FF46A9" />
+          <Stop offset="1" stopColor="#538FFF" />
+        </LinearGradient>
       </Defs>
 
       {gridlines.map((g, i) => (
@@ -191,7 +195,13 @@ function ProfileChart({
       ))}
 
       <Path d={area} fill="url(#profileFill)" />
-      <Path d={line} fill="none" stroke={dsColors.yellow} strokeWidth={2} strokeLinejoin="round" />
+      <Path
+        d={line}
+        fill="none"
+        stroke="url(#profileStroke)"
+        strokeWidth={2}
+        strokeLinejoin="round"
+      />
 
       {gridlines.map((g, i) => (
         <SvgText
