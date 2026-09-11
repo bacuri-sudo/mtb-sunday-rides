@@ -19,7 +19,7 @@ type Props = {
  * - Simplifies tracks to ~250 points for faster rendering
  * - Shows loading state during fetch/parse
  */
-function TrailMapComponent({ gpxUrl, height = 280 }: Props) {
+function TrailMapComponent({ gpxUrl, height = 240 }: Props) {
   const [html, setHtml] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
 

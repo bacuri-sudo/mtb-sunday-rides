@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Alert, View } from 'react-native';
+import { Alert, useWindowDimensions, View } from 'react-native';
 
 import { downloadAndShareGpx } from '@/lib/gpx';
 import { openUrl } from '@/lib/openUrl';
@@ -18,7 +18,9 @@ type Props = {
 
 export function TrailMapActions({ wikilocUrl, gpxUrl, gpxFilename }: Props) {
   const { t } = useI18n();
+  const { width } = useWindowDimensions();
   const [gpxLoading, setGpxLoading] = useState(false);
+  const stacked = width < 768;
 
   async function handleWikiloc() {
     if (!wikilocUrl) return;
@@ -45,10 +47,10 @@ export function TrailMapActions({ wikilocUrl, gpxUrl, gpxFilename }: Props) {
   }
 
   return (
-    <View style={{ flexDirection: 'row', gap: spacing.sm }}>
+    <View style={{ flexDirection: stacked ? 'column' : 'row', gap: spacing.sm }}>
       <PillButton
         variant="secondary"
-        style={{ flex: 1 }}
+        style={{ flex: 1, width: stacked ? '100%' : undefined }}
         icon={<WikilocIcon width={18} height={18} color={dsColors.yellow} />}
         onPress={handleWikiloc}
         disabled={!wikilocUrl}

@@ -29,7 +29,7 @@ export function buildTrailMapHtml(
   points: LatLng[],
   provider: MapProvider = getDefaultProvider()
 ): string {
-  const coords = JSON.stringify(points.map((p) => [p.lat, p.lng]));
+  const coords = JSON.stringify(points.map(p => [p.lat, p.lng]));
   const retinaOption = provider.retina ? ', detectRetina: true' : '';
   return `<!DOCTYPE html>
 <html lang="en">
@@ -60,6 +60,21 @@ export function buildTrailMapHtml(
       html: '<svg width="28" height="36" viewBox="0 0 28 36" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M14 0C6.27 0 0 6.27 0 14c0 9.8 12 21.5 12.6 22.1a1 1 0 0 0 1.4 0C15 35.5 28 23.8 28 14 28 6.27 21.73 0 14 0z M14 8A6 6 0 1 0 14 20A6 6 0 1 0 14 8Z" fill="#1d6ea5"/></svg>'
     })
   }).addTo(map);
+  var fitting = false;
+  var fit = function () {
+    if (fitting) return;
+    fitting = true;
+    map.invalidateSize(true);
+    map.fitBounds(points, { padding: [10, 10], maxZoom: 16 });
+    setTimeout(function () { fitting = false; }, 60);
+  };
+  window.addEventListener('load', fit);
+  window.addEventListener('resize', fit);
+  try {
+    if (window.ResizeObserver) {
+      new ResizeObserver(function () { setTimeout(fit, 30); }).observe(document.getElementById('map'));
+    }
+  } catch (e) {}
   ${gestureLockScript()}
 </script>
 </body>
@@ -70,7 +85,7 @@ export function buildTrailheadsMapHtml(
   points: TrailheadPoint[],
   provider: MapProvider = getDefaultProvider()
 ): string {
-  const markers = JSON.stringify(points.map((p) => ({ name: p.name, lat: p.lat, lng: p.lng })));
+  const markers = JSON.stringify(points.map(p => ({ name: p.name, lat: p.lat, lng: p.lng })));
   const retinaOption = provider.retina ? ', detectRetina: true' : '';
   return `<!DOCTYPE html>
 <html lang="en">
@@ -169,6 +184,25 @@ export function buildTrailheadsMapHtml(
   }
   map.on('moveend zoomend', function () { setTimeout(hideOverlapping, 0); });
   setTimeout(hideOverlapping, 60);
+  var fitting = false;
+  var fit = function () {
+    if (fitting) return;
+    fitting = true;
+    map.invalidateSize(true);
+    if (points.length === 1) {
+      map.setView([points[0].lat, points[0].lng], 15);
+    } else {
+      map.fitBounds(bounds, { padding: [40, 40] });
+    }
+    setTimeout(function () { fitting = false; }, 60);
+  };
+  window.addEventListener('load', fit);
+  window.addEventListener('resize', fit);
+  try {
+    if (window.ResizeObserver) {
+      new ResizeObserver(function () { setTimeout(fit, 30); }).observe(document.getElementById('map'));
+    }
+  } catch (e) {}
   ${gestureLockScript({ allowSingleFingerDrag: true })}
 </script>
 </body>
