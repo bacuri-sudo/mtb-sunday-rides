@@ -14,6 +14,7 @@ import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import { ExternalLink, MapPin } from 'lucide-react-native';
 
 import { QueryStateView } from '@/components/QueryStateView';
+import { ElevationProfile } from '@/components/ElevationProfile';
 import { TrailActions } from '@/components/TrailActions';
 import { TrailMap } from '@/components/TrailMap';
 import { TrailMapActions } from '@/components/TrailMapActions';
@@ -192,6 +193,7 @@ export default function TrailDetailScreen() {
                 {gpxUrl && (
                   <View style={{ gap: spacing.md }}>
                     <TrailMap gpxUrl={gpxUrl} />
+                    <ElevationProfile gpxUrl={gpxUrl} />
                     <TrailMapActions
                       wikilocUrl={data.wikilocUrl}
                       gpxUrl={data.gpxUrl}

@@ -56,6 +56,7 @@ export const pt: Translations = {
   climb: 'Altimetria',
   start: 'Início',
   eta: 'Duração',
+  elevationProfile: 'Perfil de elevação',
 
   // Trail actions
   navigateToTrailhead: 'Navegar para trilha',

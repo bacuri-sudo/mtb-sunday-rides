@@ -54,6 +54,7 @@ export const en = {
   climb: 'Climb',
   start: 'Start',
   eta: 'ETA',
+  elevationProfile: 'Elevation profile',
 
   // Trail actions
   navigateToTrailhead: 'Navigate to trailhead',

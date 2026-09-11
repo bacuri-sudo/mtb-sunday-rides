@@ -1,4 +1,4 @@
-import { LatLng } from './gpx';
+import { GpxPoint } from './gpx';
 
 /**
  * GPX Parser with performance optimizations
@@ -9,7 +9,7 @@ import { LatLng } from './gpx';
  */
 
 // In-memory cache for parsed GPX tracks
-const gpxCache = new Map<string, LatLng[]>();
+const gpxCache = new Map<string, GpxPoint[]>();
 
 // Maximum number of cached items (prevent memory growth)
 const MAX_CACHE_SIZE = 20;
@@ -24,7 +24,7 @@ const MAX_CACHE_SIZE = 20;
  * @param cacheKey - Optional cache key (defaults to hash of gpx string)
  * @returns Array of lat/lng points
  */
-export function parseGpxTrackWithCache(gpx: string, cacheKey?: string): LatLng[] {
+export function parseGpxTrackWithCache(gpx: string, cacheKey?: string): GpxPoint[] {
   const key = cacheKey ?? hashString(gpx);
 
   // Return cached result if available
@@ -54,21 +54,50 @@ export function parseGpxTrackWithCache(gpx: string, cacheKey?: string): LatLng[]
  * More efficient than DOM parsing for simple track extraction.
  * Uses a single pass through the string.
  */
-function parseGpxTrackFast(gpx: string): LatLng[] {
-  const points: LatLng[] = [];
-  const trkptRegex = /<trkpt\s+lat=["']([^"']+)["']\s+lon=["']([^"']+)["']/g;
+function parseGpxTrackFast(gpx: string): GpxPoint[] {
+  const points: GpxPoint[] = [];
+  // Matches an entire <trkpt> element (with body or self-closing) so the
+  // contained <ele> can be captured alongside lat/lon.
+  const trkptRegex = /<trkpt\b[^>]*>([\s\S]*?)<\/trkpt>|<trkpt\b[^>]*\/>/g;
   let match: RegExpExecArray | null;
 
   while ((match = trkptRegex.exec(gpx)) !== null) {
-    const lat = parseFloat(match[1]);
-    const lng = parseFloat(match[2]);
+    const lat = parseAttr(match[0], 'lat');
+    const lng = parseAttr(match[0], 'lon');
 
-    if (!isNaN(lat) && !isNaN(lng)) {
-      points.push({ lat, lng });
+    if (isNaN(lat) || isNaN(lng)) {
+      continue;
     }
+
+    let ele: number | undefined;
+    if (match[1]) {
+      const eleMatch = match[1].match(/<ele>\s*([^<\s][^<]*?)\s*<\/ele>/i);
+      if (eleMatch) {
+        const value = parseFloat(eleMatch[1]);
+        if (!isNaN(value)) {
+          ele = value;
+        }
+      }
+    }
+
+    const point: GpxPoint = { lat, lng };
+    if (ele !== undefined) {
+      point.ele = ele;
+    }
+    points.push(point);
   }
 
   return points;
+}
+
+/**
+ * Extract a named attribute value from a GPX element tag.
+ * Attribute order/quoting is normalized so "lat=..." and "lon=..." resolve
+ * regardless of their position or quote style.
+ */
+function parseAttr(tag: string, name: string): number {
+  const match = tag.match(new RegExp(`\\b${name}\\s*=\\s*["']([^"']+)["']`, 'i'));
+  return match ? parseFloat(match[1]) : NaN;
 }
 
 /**
@@ -88,7 +117,7 @@ function parseGpxTrackFast(gpx: string): LatLng[] {
  * const simplified = simplifyTrack(points, 0.0001); // ~500 points
  * ```
  */
-export function simplifyTrack(points: LatLng[], tolerance: number = 0.0001): LatLng[] {
+export function simplifyTrack(points: GpxPoint[], tolerance: number = 0.0001): GpxPoint[] {
   if (points.length <= 2) return points;
   return douglasPeucker(points, tolerance);
 }
@@ -98,7 +127,7 @@ export function simplifyTrack(points: LatLng[], tolerance: number = 0.0001): Lat
  *
  * Recursively removes points that don't significantly affect the line shape.
  */
-function douglasPeucker(points: LatLng[], tolerance: number): LatLng[] {
+function douglasPeucker(points: GpxPoint[], tolerance: number): GpxPoint[] {
   if (points.length <= 2) return points;
 
   // Find point with maximum distance from line
@@ -130,7 +159,7 @@ function douglasPeucker(points: LatLng[], tolerance: number): LatLng[] {
 /**
  * Calculate perpendicular distance from point to line segment
  */
-function perpendicularDistance(point: LatLng, lineStart: LatLng, lineEnd: LatLng): number {
+function perpendicularDistance(point: GpxPoint, lineStart: GpxPoint, lineEnd: GpxPoint): number {
   const dx = lineEnd.lng - lineStart.lng;
   const dy = lineEnd.lat - lineStart.lat;
 
@@ -144,7 +173,7 @@ function perpendicularDistance(point: LatLng, lineStart: LatLng, lineEnd: LatLng
 
   // Clamp to line segment
   const clamped = Math.max(0, Math.min(1, u));
-  const closest: LatLng = {
+  const closest: GpxPoint = {
     lat: lineStart.lat + clamped * dy,
     lng: lineStart.lng + clamped * dx,
   };
@@ -156,7 +185,7 @@ function perpendicularDistance(point: LatLng, lineStart: LatLng, lineEnd: LatLng
  * Calculate Euclidean distance between two points
  * (Simplified for small areas; not geodesic)
  */
-function distance(p1: LatLng, p2: LatLng): number {
+function distance(p1: GpxPoint, p2: GpxPoint): number {
   const dx = p2.lng - p1.lng;
   const dy = p2.lat - p1.lat;
   return Math.sqrt(dx * dx + dy * dy);
@@ -205,7 +234,7 @@ export function getGpxCacheStats() {
  * @param targetPoints - Desired number of points (default: 200)
  * @returns Simplified track
  */
-export function simplifyTrackAdaptive(points: LatLng[], targetPoints: number = 200): LatLng[] {
+export function simplifyTrackAdaptive(points: GpxPoint[], targetPoints: number = 200): GpxPoint[] {
   if (points.length <= targetPoints) return points;
 
   // Start with a reasonable tolerance

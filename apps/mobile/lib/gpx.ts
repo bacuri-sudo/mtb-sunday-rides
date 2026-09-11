@@ -10,6 +10,21 @@ export type LatLng = {
   lng: number;
 };
 
+export type GpxPoint = LatLng & {
+  ele?: number;
+};
+
+/** Great-circle distance between two points, in kilometers. */
+export function haversineKm(a: LatLng, b: LatLng): number {
+  const toRad = (deg: number) => (deg * Math.PI) / 180;
+  const dLat = toRad(b.lat - a.lat);
+  const dLng = toRad(b.lng - a.lng);
+  const s =
+    Math.sin(dLat / 2) ** 2 +
+    Math.cos(toRad(a.lat)) * Math.cos(toRad(b.lat)) * Math.sin(dLng / 2) ** 2;
+  return 6371 * 2 * Math.atan2(Math.sqrt(s), Math.sqrt(1 - s));
+}
+
 /**
  * Fetch and parse GPX track from URL with caching and simplification
  *
@@ -22,8 +37,10 @@ export type LatLng = {
  * @param simplify - Whether to simplify the track (default: true)
  * @returns Array of lat/lng points
  */
-export async function fetchGpxTrack(url: string, simplify: boolean = true): Promise<LatLng[]> {
-  const cacheKey = buildCacheKey('gpx', url);
+export async function fetchGpxTrack(url: string, simplify: boolean = true): Promise<GpxPoint[]> {
+  // Namespace bumped to "gpxTrack:v2" so cache entries written before elevation
+  // support (lat/lng only) are not reused by the elevation profile.
+  const cacheKey = buildCacheKey('gpxTrack:v2', url);
 
   try {
     const response = await fetch(url);
@@ -42,7 +59,7 @@ export async function fetchGpxTrack(url: string, simplify: boolean = true): Prom
 
     return finalPoints;
   } catch (err) {
-    const cached = await readCache<LatLng[]>(cacheKey);
+    const cached = await readCache<GpxPoint[]>(cacheKey);
     if (cached && Array.isArray(cached.data) && cached.data.length > 0) {
       return cached.data;
     }
@@ -54,7 +71,7 @@ export async function fetchGpxTrack(url: string, simplify: boolean = true): Prom
  * Legacy parse function for backwards compatibility
  * Uses the new optimized parser under the hood
  */
-export function parseGpxTrack(gpx: string): LatLng[] {
+export function parseGpxTrack(gpx: string): GpxPoint[] {
   return parseGpxTrackWithCache(gpx);
 }
 
