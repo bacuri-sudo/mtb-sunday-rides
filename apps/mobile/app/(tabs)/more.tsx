@@ -1,3 +1,4 @@
+import { useMemo, useState } from 'react';
 import { Linking, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { ExternalLink, Monitor, Moon, Sun } from 'lucide-react-native';
 import { useRouter } from 'expo-router';
@@ -43,6 +44,24 @@ export default function MoreScreen() {
     { value: 'dark' as const, icon: Moon, label: t('dark') },
     { value: 'system' as const, icon: Monitor, label: t('system') },
   ];
+
+  const [themeRowWidth, setThemeRowWidth] = useState<number | null>(null);
+  const iconsFit = useMemo(() => {
+    if (themeRowWidth == null) return true;
+    const LABEL_PX_PER_CHAR = 8; // Space Mono 12px + 0.8 letter-spacing
+    const BUTTON_PAD_X = 60; // widest pill padding (primary sm) + buffer
+    const ICON_PX = 20;
+    const ICON_GAP = 8;
+    const BUTTON_GAP = 8;
+    const labelsWidth = themeOptions.reduce(
+      (sum, o) => sum + o.label.length * LABEL_PX_PER_CHAR,
+      0
+    );
+    const buttonsWidth = labelsWidth + themeOptions.length * BUTTON_PAD_X;
+    const iconsWidth = themeOptions.length * (ICON_PX + ICON_GAP);
+    const gapsWidth = (themeOptions.length - 1) * BUTTON_GAP;
+    return buttonsWidth + iconsWidth + gapsWidth <= themeRowWidth;
+  }, [themeRowWidth]);
 
   const languageOptions = [
     { value: 'pt' as const, label: t('languagePortuguese') },
@@ -97,7 +116,10 @@ export default function MoreScreen() {
 
       <View style={styles.themeSection}>
         <Heading3>{t('appearance')}</Heading3>
-        <View style={styles.themeToggle}>
+        <View
+          style={styles.themeToggle}
+          onLayout={e => setThemeRowWidth(e.nativeEvent.layout.width)}
+        >
           {themeOptions.map(opt => {
             const Icon = opt.icon;
             const isSelected = preference === opt.value;
@@ -107,7 +129,15 @@ export default function MoreScreen() {
                 variant={isSelected ? 'primary' : 'ghost'}
                 size="sm"
                 style={{ flex: 1 }}
-                icon={<Icon size={18} stroke={isSelected ? dsColors.deep : dsColors.terrain} />}
+                icon={
+                  iconsFit ? (
+                    <Icon
+                      size={20}
+                      stroke={isSelected ? dsColors.deep : dsColors.terrain}
+                      style={{ flexShrink: 0 }}
+                    />
+                  ) : undefined
+                }
                 onPress={() => setPreference(opt.value)}
               >
                 {opt.label}
