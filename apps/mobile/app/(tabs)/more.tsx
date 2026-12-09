@@ -1,12 +1,19 @@
-import { useMemo, useState } from 'react';
-import { Linking, Pressable, ScrollView, StyleSheet, View } from 'react-native';
-import { ExternalLink, Monitor, Moon, Sun } from 'lucide-react-native';
+import { useEffect, useMemo, useState } from 'react';
+import { Linking, Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { Bell, BellOff, ExternalLink, Monitor, Moon, Sun } from 'lucide-react-native';
 import { useRouter } from 'expo-router';
 
 import { BodyM, Heading2, Heading3, PillButton } from '@/components/Themed';
 import { colors as dsColors, spacing } from '@/constants/Theme';
 import { useThemePreference } from '@/components/ThemeContext';
 import { useI18n } from '@/components/I18nContext';
+import {
+  getPushStatus,
+  subscribeToPush,
+  syncPushLanguage,
+  unsubscribeFromPush,
+  type PushStatus,
+} from '@/lib/push';
 
 type Section =
   | { slug: string; title: string; content: string }
@@ -15,7 +22,46 @@ type Section =
 export default function MoreScreen() {
   const router = useRouter();
   const { preference, setPreference } = useThemePreference();
-  const { t, preference: languagePreference, setPreference: setLanguagePreference } = useI18n();
+  const {
+    t,
+    language,
+    preference: languagePreference,
+    setPreference: setLanguagePreference,
+  } = useI18n();
+
+  const [pushStatus, setPushStatus] = useState<PushStatus>('loading');
+  const [pushBusy, setPushBusy] = useState(false);
+  const [pushError, setPushError] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (Platform.OS !== 'web') return;
+    let active = true;
+    getPushStatus().then(status => {
+      if (active) setPushStatus(status);
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  useEffect(() => {
+    if (Platform.OS !== 'web' || pushStatus !== 'subscribed') return;
+    syncPushLanguage(language);
+  }, [language, pushStatus]);
+
+  async function handleTogglePush(enable: boolean) {
+    if (pushBusy) return;
+    setPushBusy(true);
+    setPushError(null);
+    try {
+      const next = enable ? await subscribeToPush(language) : await unsubscribeFromPush();
+      setPushStatus(next);
+    } catch {
+      setPushError(t('notificationsError'));
+    } finally {
+      setPushBusy(false);
+    }
+  }
 
   const sections: Section[] = [
     { slug: 'recommendations', title: t('recommendations'), content: t('recommendationsDesc') },
@@ -166,6 +212,78 @@ export default function MoreScreen() {
           })}
         </View>
       </View>
+
+      {Platform.OS === 'web' && pushStatus !== 'loading' && pushStatus !== 'unconfigured' && (
+        <View style={styles.themeSection}>
+          <Heading3>{t('notifications')}</Heading3>
+          <BodyM
+            lightColor={dsColors.terrain}
+            darkColor={dsColors.ice}
+            style={{ marginTop: spacing.xs }}
+          >
+            {pushStatus === 'ios-install-required'
+              ? t('notificationsIosInstall')
+              : pushStatus === 'denied'
+                ? t('notificationsDenied')
+                : pushStatus === 'unsupported'
+                  ? t('notificationsUnsupported')
+                  : t('notificationsDesc')}
+          </BodyM>
+
+          {(pushStatus === 'subscribed' || pushStatus === 'unsubscribed') && (
+            <View style={styles.themeToggle}>
+              <PillButton
+                variant={pushStatus === 'subscribed' ? 'primary' : 'ghost'}
+                size="sm"
+                style={{ flex: 1 }}
+                loading={pushBusy && pushStatus === 'unsubscribed'}
+                disabled={pushBusy}
+                icon={
+                  <Bell
+                    size={18}
+                    stroke={pushStatus === 'subscribed' ? dsColors.deep : dsColors.terrain}
+                    style={{ flexShrink: 0 }}
+                  />
+                }
+                onPress={() => {
+                  if (pushStatus !== 'subscribed') handleTogglePush(true);
+                }}
+              >
+                {t('notificationsOn')}
+              </PillButton>
+              <PillButton
+                variant={pushStatus === 'unsubscribed' ? 'primary' : 'ghost'}
+                size="sm"
+                style={{ flex: 1 }}
+                loading={pushBusy && pushStatus === 'subscribed'}
+                disabled={pushBusy}
+                icon={
+                  <BellOff
+                    size={18}
+                    stroke={pushStatus === 'unsubscribed' ? dsColors.deep : dsColors.terrain}
+                    style={{ flexShrink: 0 }}
+                  />
+                }
+                onPress={() => {
+                  if (pushStatus !== 'unsubscribed') handleTogglePush(false);
+                }}
+              >
+                {t('notificationsOff')}
+              </PillButton>
+            </View>
+          )}
+
+          {pushError && (
+            <BodyM
+              lightColor={dsColors.terrain}
+              darkColor={dsColors.yellow}
+              style={{ marginTop: spacing.sm }}
+            >
+              {pushError}
+            </BodyM>
+          )}
+        </View>
+      )}
     </ScrollView>
   );
 }

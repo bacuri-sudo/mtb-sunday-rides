@@ -29,6 +29,17 @@ export const en = {
   languageAuto: 'Auto',
   languagePortuguese: 'Português',
   languageEnglish: 'English',
+  notifications: 'Notifications',
+  notificationsDesc:
+    'Get Saturday 17:30 reminders and alerts when a Sunday ride changes or is cancelled.',
+  notificationsOn: 'On',
+  notificationsOff: 'Off',
+  notificationsIosInstall:
+    'To enable notifications on iPhone, tap Share in Safari, choose "Add to Home Screen", and open the app from the Home Screen icon.',
+  notificationsDenied:
+    'Notifications are blocked. Allow them in your browser or device settings for this site.',
+  notificationsUnsupported: 'Push notifications are not supported in this browser.',
+  notificationsError: 'Could not update notification settings. Please try again.',
   recommendations: 'Recommendations',
   recommendationsDesc: 'Tips and recommendations for your rides.',
   trailheads: 'Trailheads',

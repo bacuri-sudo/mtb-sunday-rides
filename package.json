@@ -6,12 +6,16 @@
     "studio"
   ],
   "dependencies": {
+    "@sanity/client": "^8.18.0",
+    "@upstash/redis": "^1.41.1",
+    "@vercel/schedules": "^0.0.4",
     "@vercel/speed-insights": "^2.0.0",
     "expo": "~57.0.7",
     "expo-router": "~57.0.7",
     "inline-style-prefixer": "^7.0.1",
     "react": "19.2.3",
-    "react-native": "0.86.0"
+    "react-native": "0.86.0",
+    "web-push": "^4.0.0"
   },
   "scripts": {
     "mobile": "npm run start --workspace=mobile",
@@ -26,6 +30,7 @@
   },
   "version": "1.0.0",
   "devDependencies": {
+    "@types/web-push": "^3.6.4",
     "eslint": "^9.39.5",
     "husky": "^9.1.7",
     "lint-staged": "^15.2.10",

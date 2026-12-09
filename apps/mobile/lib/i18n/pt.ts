@@ -31,6 +31,17 @@ export const pt: Translations = {
   languageAuto: 'Automático',
   languagePortuguese: 'Português',
   languageEnglish: 'Inglês',
+  notifications: 'Notificações',
+  notificationsDesc:
+    'Receba lembretes aos sábados às 17h30 e avisos se uma pedalada mudar ou for cancelada.',
+  notificationsOn: 'Ativadas',
+  notificationsOff: 'Desativadas',
+  notificationsIosInstall:
+    'Para ativar notificações no iPhone, toque em Compartilhar no Safari, escolha "Adicionar à Tela de Início" e abra o app pelo ícone.',
+  notificationsDenied:
+    'As notificações estão bloqueadas. Permita-as nas configurações do navegador ou do aparelho para este site.',
+  notificationsUnsupported: 'Este navegador não suporta notificações push.',
+  notificationsError: 'Não foi possível atualizar as notificações. Tente novamente.',
   recommendations: 'Recomendações',
   recommendationsDesc: 'Dicas e recomendações para suas pedaladas.',
   trailheads: 'Pontos de Encontro',

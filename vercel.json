@@ -12,8 +12,24 @@
       "destination": "/more/[slug].html"
     },
     {
-      "source": "/(.*)",
+      "source": "/((?!api/).*)",
       "destination": "/$1.html"
     }
-  ]
+  ],
+  "functions": {
+    "api/schedules/saturday-reminder.ts": {
+      "experimentalTriggers": [
+        {
+          "type": "schedule/v1beta"
+        }
+      ]
+    }
+  },
+  "schedules": {
+    "saturday-ride-reminder": {
+      "schedule": "30 17 * * 6",
+      "timezone": "America/Sao_Paulo",
+      "function": "api/schedules/saturday-reminder"
+    }
+  }
 }
