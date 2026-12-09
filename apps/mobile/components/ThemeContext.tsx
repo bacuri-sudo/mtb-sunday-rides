@@ -94,8 +94,13 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     if (typeof document === 'undefined') return;
-    document.body.style.backgroundColor = appColors[resolved].background;
-    document.documentElement.style.backgroundColor = appColors[resolved].background;
+    const bg = appColors[resolved].background;
+    document.body.style.backgroundColor = bg;
+    document.documentElement.style.backgroundColor = bg;
+    document.documentElement.style.setProperty('--sr-bg', bg);
+    document.documentElement.style.colorScheme = resolved;
+    const themeMeta = document.querySelector('meta[name="theme-color"]');
+    if (themeMeta) themeMeta.setAttribute('content', bg);
   }, [resolved]);
 
   return (

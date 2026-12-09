@@ -30,7 +30,7 @@
       "favicon": "./assets/images/favicon.png",
       "name": "Rebas",
       "shortName": "Rebas",
-      "themeColor": "#2d6a4f",
+      "themeColor": "#ffffff",
       "backgroundColor": "#ffffff"
     },
     "plugins": [
