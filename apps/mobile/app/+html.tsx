@@ -14,7 +14,9 @@ export default function Root({ children }: { children: ReactNode }) {
         <meta charSet="utf-8" />
         <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
         <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, shrink-to-fit=no" />
-        <meta name="theme-color" content="#2d6a4f" />
+        <meta name="theme-color" content={colors.white} />
+        <meta name="apple-mobile-web-app-capable" content="yes" />
+        <meta name="apple-mobile-web-app-status-bar-style" content="default" />
 
         {/* PWA: manifest + iOS icons */}
         <link rel="manifest" href="/manifest.webmanifest" />
@@ -50,7 +52,10 @@ export default function Root({ children }: { children: ReactNode }) {
       var bg = dark ? '${colors.deep}' : '${colors.white}';
       document.documentElement.style.backgroundColor = bg;
       document.body.style.backgroundColor = bg;
+      document.documentElement.style.setProperty('--sr-bg', bg);
       document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
+      var themeMeta = document.querySelector('meta[name="theme-color"]');
+      if (themeMeta) themeMeta.setAttribute('content', bg);
     };
     apply();
     mq.addEventListener('change', apply);
@@ -74,6 +79,37 @@ const designSystemWebStyles = `:root {
   --sr-white: #ffffff;
   --sr-yellow: #f8b275;
   --sr-forest: #e2ffcc;
+  --sr-bg: #ffffff;
+}
+
+.ios-pwa-top-fix {
+  display: none;
+}
+
+@media (display-mode: standalone) {
+  #root {
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+  }
+
+  /* Satisfy iOS 26+ WebKit's standalone top-edge color sampler with a real
+     fixed opaque element so iOS doesn't paint a frosted blur above the header. */
+  .ios-pwa-top-fix {
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    height: max(env(safe-area-inset-top, 0px), 12px);
+    background-color: var(--sr-bg);
+    z-index: 2147483647;
+    pointer-events: none;
+  }
+
+  .ios-pwa-top-fix--full-bleed {
+    height: env(safe-area-inset-top, 0px);
+  }
 }
 
 /* Hide scrollbars for Expo web ScrollView */

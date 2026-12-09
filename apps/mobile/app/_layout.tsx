@@ -1,5 +1,5 @@
 import { useFonts } from 'expo-font';
-import { DarkTheme, DefaultTheme, Stack, ThemeProvider } from 'expo-router';
+import { DarkTheme, DefaultTheme, Stack, ThemeProvider, useSegments } from 'expo-router';
 import Head from 'expo-router/head';
 import * as SplashScreen from 'expo-splash-screen';
 import { useEffect } from 'react';
@@ -75,14 +75,26 @@ export default function RootLayout() {
 function RootLayoutNav() {
   const colorScheme = useColorScheme();
   const { t } = useI18n();
+  const segments = useSegments();
+  const isFullBleed = segments[0] === 'trail';
 
   return (
     <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
       {Platform.OS === 'web' && (
-        <Head>
-          <title>Rebas</title>
-          <meta name="description" content={t('metaDescription')} />
-        </Head>
+        <>
+          <Head>
+            <title>Rebas</title>
+            <meta name="description" content={t('metaDescription')} />
+          </Head>
+          <div
+            className={
+              isFullBleed
+                ? 'ios-pwa-top-fix ios-pwa-top-fix--full-bleed'
+                : 'ios-pwa-top-fix'
+            }
+            aria-hidden="true"
+          />
+        </>
       )}
       <Stack
         screenOptions={{
